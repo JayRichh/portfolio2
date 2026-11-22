@@ -3,6 +3,8 @@
 /code
 /work
 /contact
+/code/wheko
+/code/kete
 /code/ampsize
 /code/web-portfolio
 /code/cirro-iot-platform

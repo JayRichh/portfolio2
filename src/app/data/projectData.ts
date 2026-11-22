@@ -45,6 +45,155 @@ export interface Project {
 
 const rawProjects: Omit<Project, 'slug'>[] = [
   {
+    title: "WHEKO",
+    description: "Co-op open-world RPG set in New Zealand, built in Unreal Engine 5. One developer, run as an agentic studio.",
+    imgUrl: "/images/wheko-1.jpg",
+    repoUrl: "",
+    liveUrl: "",
+    updatedAt: "2026-11-22",
+    details: {
+      title: "WHEKO - Co-op New Zealand RPG in Unreal Engine 5",
+      description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. I am the only developer. Coding agents do most of the build work, and I direct them as an orchestrator. All screenshots are in-engine frames from the current alpha build, not concept art.",
+      technologies: [
+        "Unreal Engine 5",
+        "C++",
+        "Blueprints",
+        "World Partition",
+        "PCG",
+        "Python",
+        "Claude Code",
+        "Codex"
+      ],
+      features: [
+        {
+          title: "Real New Zealand look",
+          text: "Black-sand beaches, flax, cabbage trees, pohutukawa and old weatherboard baches. Each area is built against a concept board and graded beside it.",
+          image: "/images/wheko-2.jpg"
+        },
+        {
+          title: "Large streamed world",
+          text: "One world map with World Partition streaming. Terrain is imported in tiles, then painted by biome and dressed in the editor.",
+          image: "/images/wheko-4.jpg"
+        },
+        {
+          title: "Enterable buildings",
+          text: "Buildings are open, not facades. Props are placed by hand so each one reads up close.",
+          image: "/images/wheko-3.jpg"
+        },
+        {
+          title: "Agentic studio",
+          text: "Agents work in their own git worktrees and open pull requests. A second model reviews each one. Every system has a numeric verify step, and look work is proven by a frame beside its board."
+        }
+      ],
+      challenges: [
+        {
+          title: "Look is not a number",
+          text: "Agents passed checks while the world still looked wrong. The fix was a blind grader that scores frames against the board. A passing check no longer counts as done."
+        },
+        {
+          title: "Editor memory",
+          text: "Several live editors and shader workers exhausted system memory. Each editor seat now has a memory gate and a capped worker count."
+        },
+        {
+          title: "Many agents, one map",
+          text: "Parallel edits to one map conflict. One owner holds each area, and saved map content is the single source of truth."
+        }
+      ],
+      learnings: [
+        {
+          title: "Directing agents",
+          points: [
+            { text: "Orders work best as a target, the current state and the gap, not as a method." },
+            { text: "Gates in code stop regressions; written rules alone do not." }
+          ]
+        },
+        {
+          title: "Game production",
+          points: [
+            { text: "Use bought packs as shipped before writing new systems." },
+            { text: "Finish one slice to a high bar before scaling it to the whole world." }
+          ]
+        }
+      ],
+      additionalImages: [
+        "/images/wheko-1.jpg",
+        "/images/wheko-2.jpg",
+        "/images/wheko-3.jpg",
+        "/images/wheko-4.jpg",
+        "/images/wheko-5.jpg"
+      ]
+    }
+  },
+  {
+    title: "Kete",
+    description: "My agent manager. Runs Claude Code, Codex and Copilot sessions across repos and worktrees from one keyboard-first board.",
+    imgUrl: "/images/kete-01-overview.png",
+    repoUrl: "https://github.com/JayRichh/kete",
+    liveUrl: "https://github.com/JayRichh/kete/releases",
+    updatedAt: "2026-11-21",
+    details: {
+      title: "Kete - Agent Management for Coding Agents",
+      description: "Kete is the tool I built to run my own agentic workflows. It started as a Windows-native fork of nebula. It runs coding agents in git worktrees, groups them by repo and branch, and shows what needs my attention. I use it to test agent workflows and to run the WHEKO studio. It ships as a CLI, a terminal UI and a desktop app.",
+      technologies: [
+        "Rust",
+        "Tokio",
+        "Ratatui",
+        "Tauri",
+        "TypeScript",
+        "Claude Code",
+        "Codex",
+        "Azure DevOps"
+      ],
+      features: [
+        {
+          title: "One board for every session",
+          text: "Sessions are grouped by repo and worktree, with the pull request for each branch. Status dots show running, done or needs input.",
+          image: "/images/kete-01-overview.png"
+        },
+        {
+          title: "Orchestrator session",
+          text: "One agent reads the plan, spawns workers across repos and opens reviews. Workers report back to it.",
+          image: "/images/kete-03-orchestrator.png"
+        },
+        {
+          title: "Review and kanban",
+          text: "Review a session's diff in place. A kanban view shows every session by state across projects.",
+          image: "/images/kete-04-review.png"
+        },
+        {
+          title: "Accounts and limits",
+          text: "Several Claude and Codex profiles, each with its usage window shown, so work goes to the account with room."
+        }
+      ],
+      challenges: [
+        {
+          title: "Windows terminals",
+          text: "Console input splits large pastes. A paste-burst detector stops a split paste from submitting early."
+        },
+        {
+          title: "Long unattended runs",
+          text: "A daemon owns the sessions, so the board can close and reopen without losing work."
+        }
+      ],
+      learnings: [
+        {
+          title: "Agent-first tooling",
+          points: [
+            { text: "Worktrees give each agent a clean, isolated copy of the repo." },
+            { text: "The scarce resource is my attention, so the UI sorts by what needs me." }
+          ]
+        }
+      ],
+      additionalImages: [
+        "/images/kete-banner.png",
+        "/images/kete-01-overview.png",
+        "/images/kete-03-orchestrator.png",
+        "/images/kete-04-review.png",
+        "/images/kete-05-kanban.png"
+      ]
+    }
+  },
+  {
     title: "AmpSize",
     description: "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia.",
     imgUrl: "/images/ampsize-home.webp",
