@@ -65,8 +65,8 @@ interface TooltipItem {
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4),
-                  0 0 0 1px hsl(var(--border) / 0.5);
-      background: hsl(var(--card));
+                  0 0 0 1px oklch(var(--border) / 0.5);
+      background: oklch(var(--card));
     }
 
     .scroll-viewport {

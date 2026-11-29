@@ -9,21 +9,22 @@ import { techCategories } from '@data/techCategories';
     imports: [TechBadgeComponent],
     template: `
     @if (mounted()) {
-      <div class="sticky top-0 z-20 bg-background/95 backdrop-blur-sm pb-6 pt-4">
+      <div class="filter-bar">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="relative" #dropdownContainer>
             <button
               type="button"
-              class="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-card/80"
+              class="filter-btn"
+              [attr.aria-expanded]="isDropdownOpen"
               (click)="toggleDropdown()"
               >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
               </svg>
-              <span>Filter by Technology</span>
+              <span>Filter by technology</span>
               @if (selectedTech.length > 0) {
                 <span
-                  class="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground"
+                  class="filter-count"
                   >
                   {{ selectedTech.length }}
                 </span>
@@ -47,12 +48,12 @@ import { techCategories } from '@data/techCategories';
             @if (isDropdownOpen) {
               <div
                 @slideDown
-                class="absolute left-0 mt-2 w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-card p-4 shadow-lg sm:w-auto sm:min-w-[500px] sm:max-w-4xl z-10"
+                class="filter-panel"
                 >
                 <div class="space-y-4">
                   @for (category of categoryKeys; track category) {
                     <div class="space-y-2">
-                      <h3 class="text-sm font-semibold text-muted-foreground">
+                      <h3 class="text-sm font-bold text-foreground">
                         {{ category }}
                       </h3>
                       <div class="flex flex-wrap gap-2">
@@ -73,7 +74,9 @@ import { techCategories } from '@data/techCategories';
           </div>
           <button
             type="button"
-            [class]="sortButtonClasses"
+            class="filter-btn"
+            [class.is-on]="sortByRecent"
+            [attr.aria-pressed]="sortByRecent"
             (click)="onToggleSort()"
             >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -82,12 +85,12 @@ import { techCategories } from '@data/techCategories';
               <path d="m21 8-4-4-4 4"/>
               <path d="M17 4v16"/>
             </svg>
-            <span>{{ sortByRecent ? 'Clear Sort' : 'Sort Recent' }}</span>
+            <span>{{ sortByRecent ? 'Clear sort' : 'Sort by newest' }}</span>
           </button>
         </div>
         @if (selectedTech.length > 0) {
           <div class="mt-4 flex flex-wrap gap-2" @fadeIn>
-            <span class="text-sm text-muted-foreground">Active filters:</span>
+            <span class="text-sm font-semibold">Active filters:</span>
             @for (tech of selectedTech; track tech) {
               <app-tech-badge
                 [tech]="tech"
@@ -108,6 +111,67 @@ import { techCategories } from '@data/techCategories';
 
     .rotate-180 {
       transform: rotate(180deg);
+    }
+
+    .filter-bar {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 20;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+      padding-block: 0.9rem;
+      background: oklch(var(--background));
+      border-top: 2px solid oklch(var(--foreground));
+      border-bottom: 1px solid oklch(var(--foreground) / 0.25);
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.9rem;
+      font-size: var(--step-0);
+      font-weight: 600;
+      color: oklch(var(--foreground));
+      background: transparent;
+      border: 2px solid oklch(var(--foreground));
+      cursor: pointer;
+      transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: oklch(var(--sun));
+      color: oklch(var(--on-sun));
+    }
+
+    .filter-btn.is-on {
+      background: oklch(var(--foreground));
+      color: oklch(var(--background));
+    }
+
+    .filter-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 1.4rem;
+      height: 1.4rem;
+      padding-inline: 0.3rem;
+      font-size: var(--step--1);
+      font-variant-numeric: tabular-nums;
+      background: oklch(var(--flame));
+      color: oklch(var(--on-flame));
+    }
+
+    .filter-panel {
+      position: absolute;
+      left: 0;
+      z-index: 10;
+      width: min(calc(100vw - 2 * var(--gutter)), 56rem);
+      max-height: min(70vh, 34rem);
+      margin-top: 0.5rem;
+      padding: 1.25rem;
+      overflow-y: auto;
+      background: oklch(var(--card));
+      border: 2px solid oklch(var(--foreground));
     }
   `],
     changeDetection: ChangeDetectionStrategy.Eager,
@@ -150,8 +214,6 @@ export class FilterSectionComponent {
   @HostListener('document:mousedown', ['$event'])
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-    const dropdown = document.querySelector('[class*="dropdown"]');
-
     if (this.isDropdownOpen && !target.closest('app-filter-section')) {
       this.dropdownOpenChange.emit(false);
     }
@@ -173,13 +235,4 @@ export class FilterSectionComponent {
     this.sortChange.emit(!this.sortByRecent);
   }
 
-  get sortButtonClasses(): string {
-    const baseClasses = 'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-all';
-
-    if (this.sortByRecent) {
-      return `${baseClasses} border-primary bg-primary/10 text-primary`;
-    }
-
-    return `${baseClasses} border-border bg-card text-foreground hover:border-primary/50`;
-  }
 }

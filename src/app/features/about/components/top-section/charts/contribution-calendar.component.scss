@@ -1,7 +1,7 @@
 .calendar-chart {
-  background: hsl(var(--card));
+  background: oklch(var(--card));
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--border) / 0.5);
+  border: 1px solid oklch(var(--border) / 0.5);
   margin: 0;
   padding: 1.5rem;
   display: flex;
@@ -19,7 +19,7 @@
   .contributions-total {
     font-size: 1.125rem;
     font-weight: 600;
-    color: hsl(var(--foreground));
+    color: oklch(var(--foreground));
   }
 }
 
@@ -33,17 +33,17 @@
   .year-nav-btn {
     min-width: 120px;
     padding: 0.5rem 1rem;
-    background: hsl(var(--muted));
-    border: 1px solid hsl(var(--border));
+    background: oklch(var(--muted));
+    border: 1px solid oklch(var(--border));
     border-radius: var(--radius);
     font-size: 0.875rem;
     font-weight: 500;
-    color: hsl(var(--foreground));
+    color: oklch(var(--foreground));
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-      background: hsl(var(--muted) / 0.8);
+      background: oklch(var(--muted) / 0.8);
       transform: translateY(-1px);
     }
 
@@ -56,8 +56,8 @@
       display: inline-block;
       width: 1rem;
       height: 1rem;
-      border: 2px solid hsl(var(--primary) / 0.3);
-      border-top-color: hsl(var(--primary));
+      border: 2px solid oklch(var(--primary) / 0.3);
+      border-top-color: oklch(var(--primary));
       border-radius: 50%;
       animation: spin 0.6s linear infinite;
     }
@@ -66,7 +66,7 @@
   .current-year {
     font-size: 1.125rem;
     font-weight: 600;
-    color: hsl(var(--primary));
+    color: oklch(var(--primary));
   }
 }
 
@@ -83,14 +83,14 @@
 
   .legend-label {
     font-size: 0.75rem;
-    color: hsl(var(--muted-foreground));
+    color: oklch(var(--muted-foreground));
   }
 
   .legend-box {
     width: 12px;
     height: 12px;
     border-radius: 2px;
-    border: 1px solid hsl(var(--border) / 0.3);
+    border: 1px solid oklch(var(--border) / 0.3);
   }
 }
 
@@ -109,16 +109,16 @@
   }
 
   &::-webkit-scrollbar-track {
-    background: hsl(var(--muted) / 0.3);
+    background: oklch(var(--muted) / 0.3);
     border-radius: 3px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: hsl(var(--muted-foreground) / 0.3);
+    background: oklch(var(--muted-foreground) / 0.3);
     border-radius: 3px;
 
     &:hover {
-      background: hsl(var(--muted-foreground) / 0.5);
+      background: oklch(var(--muted-foreground) / 0.5);
     }
   }
 }
@@ -137,7 +137,7 @@
 
   :global(.month-label) {
     font-size: 0.75rem;
-    fill: hsl(var(--muted-foreground));
+    fill: oklch(var(--muted-foreground));
     font-family: var(--font-sans);
   }
 

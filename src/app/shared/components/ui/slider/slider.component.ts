@@ -62,13 +62,13 @@ import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, AfterVie
       height: 2rem;
       width: 2rem;
       border-radius: 9999px;
-      background: hsl(var(--muted));
+      background: oklch(var(--muted));
       border: none;
       cursor: pointer;
       transition: background 0.15s;
 
       &:hover:not(:disabled) {
-        background: hsl(var(--muted) / 0.8);
+        background: oklch(var(--muted) / 0.8);
       }
 
       &:disabled {
@@ -77,7 +77,7 @@ import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, AfterVie
       }
 
       svg {
-        color: hsl(var(--foreground));
+        color: oklch(var(--foreground));
       }
     }
 
@@ -96,13 +96,13 @@ import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, AfterVie
       height: 0.5rem;
       transform: translateY(-50%);
       border-radius: 9999px;
-      background: hsl(var(--muted));
+      background: oklch(var(--muted));
     }
 
     .slider-fill {
       height: 100%;
       border-radius: 9999px;
-      background: hsl(var(--primary));
+      background: oklch(var(--primary));
     }
 
     .slider-thumb {
@@ -112,8 +112,8 @@ import { Component, Input, Output, EventEmitter, ViewChild, ElementRef, AfterVie
       height: 1.5rem;
       transform: translate(-50%, -50%);
       border-radius: 9999px;
-      background: hsl(var(--background));
-      border: 2px solid hsl(var(--primary));
+      background: oklch(var(--background));
+      border: 2px solid oklch(var(--primary));
       cursor: grab;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
       transition: transform 0.15s;

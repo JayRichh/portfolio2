@@ -1,167 +1,177 @@
-import { Component, Input, Output, EventEmitter, signal, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
 import { Project } from '@data/projectData';
-import { TechBadgeComponent } from './tech-badge.component';
 import { CODE_CONSTANTS } from '../constants/code.constants';
-import { ProjectService } from '../../../core/services/project.service';
+import { fieldAt } from '@shared/utils/field';
+import { isLogoImage } from '@shared/utils/image';
 
+/**
+ * One project in the index: a cropped screenshot, a title, one line of facts and the description.
+ * The title link is stretched over the whole entry; Live and Code sit above it.
+ */
 @Component({
     selector: 'app-project-card',
-    imports: [RouterModule, TechBadgeComponent],
+    imports: [RouterModule],
     template: `
-    <div
-      class="group relative overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-all duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-lg cursor-pointer flex flex-col w-full"
-      (click)="onProjectSelect()"
-      >
-      <div class="relative aspect-video w-full overflow-hidden bg-muted">
-        <img
-          [src]="project.imgUrl"
-          [alt]="project.title"
-          class="h-full w-full object-cover transition-opacity duration-500"
-          [class.opacity-100]="imageLoaded()"
-          [class.opacity-0]="!imageLoaded()"
-          (load)="onImageLoad()"
-          (error)="onImageError()"
-          width="640"
-          height="360"
-          loading="lazy"
-          decoding="async"
-          />
-          @if (!imageLoaded() && !imageError()) {
-            <div
-              class="absolute inset-0 flex items-center justify-center bg-muted"
-              >
-              <div class="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
-            </div>
-          }
-          @if (imageError()) {
-            <div
-              class="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground"
-              >
-              <span>Image unavailable</span>
-            </div>
-          }
-    
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <div class="flex flex-wrap gap-2">
-              @if (project.liveUrl) {
-                <button
-                  class="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-95"
-                  (click)="openLink($event, project.liveUrl)"
-                  >
-                  <span class="hidden xs:inline">Live Demo</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" x2="21" y1="14" y2="3"/>
-                  </svg>
-                </button>
-              }
-    
-              @if (project.repoUrl) {
-                <button
-                  class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground transition-all hover:bg-secondary/80 active:scale-95"
-                  (click)="openLink($event, project.repoUrl)"
-                  >
-                  <span class="hidden xs:inline">Repository</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-                    <path d="M9 18c-4.51 2-5-2-7-2"/>
-                  </svg>
-                </button>
-              }
-    
-              <button
-                class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
-                (click)="onProjectSelect()"
-                >
-                <span class="hidden xs:inline">Details</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M12 16v-4"/>
-                  <path d="M12 8h.01"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-    
-        <div class="p-4 xs:p-6 flex flex-col flex-1">
-          <h3 class="mb-2 line-clamp-1 text-xl font-semibold text-foreground">
-            <a [routerLink]="['/code', project.slug]" (click)="$event.stopPropagation()" class="hover:text-primary transition-colors">{{ project.title }}</a>
-          </h3>
-          <p class="mb-4 line-clamp-2 text-sm text-muted-foreground flex-1">
-            {{ project.description }}
-          </p>
-    
-          <div class="flex flex-wrap gap-2">
-            @for (tech of displayTechnologies; track tech) {
-              <app-tech-badge
-                [tech]="tech"
-                [isClickable]="false"
-                />
-            }
-            @if (remainingTechCount > 0) {
-              <span
-                class="inline-flex items-center px-3 py-1.5 text-xs text-muted-foreground"
-                >
-                +{{ remainingTechCount }} more
-              </span>
-            }
-          </div>
-        </div>
+    <article class="card" [attr.data-field]="field">
+      <div class="card-frame" [class.is-logo]="isLogo">
+        @if (!imageError()) {
+          <img
+            [src]="project.imgUrl"
+            alt=""
+            (error)="imageError.set(true)"
+            width="640"
+            height="480"
+            [attr.loading]="index < 3 ? 'eager' : 'lazy'"
+            decoding="async"
+            />
+        } @else {
+          <span class="card-missing">Image unavailable</span>
+        }
       </div>
+
+      <h3 class="card-title">
+        <a [routerLink]="['/code', project.slug]" class="card-link">{{ project.title }}</a>
+      </h3>
+      <p class="card-meta">{{ meta }}</p>
+      <p class="card-text">{{ project.description }}</p>
+
+      @if (project.liveUrl || project.repoUrl) {
+        <p class="card-actions">
+          @if (project.liveUrl) {
+            <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="project.title + ', live site'">Live</a>
+          }
+          @if (project.repoUrl) {
+            <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="project.title + ', source code'">Code</a>
+          }
+        </p>
+      }
+    </article>
     `,
     changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host {
+      display: block;
+      min-width: 0;
+    }
+    .card {
+      position: relative;
       display: flex;
+      flex-direction: column;
       height: 100%;
     }
+    .card-frame {
+      position: relative;
+      aspect-ratio: var(--ratio, 4 / 3);
+      overflow: hidden;
+      background: oklch(var(--muted));
+      border-bottom: 6px solid oklch(var(--foreground));
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+    .card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      transition: transform var(--t-slow) var(--ease-out);
+    }
+    .card-frame.is-logo img {
+      object-fit: contain;
+      object-position: center;
+      padding: 14%;
+    }
+    .card:hover .card-frame { border-color: oklch(var(--block)); }
+    .card:hover .card-frame img { transform: scale(1.03); }
+    .card-missing {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: oklch(var(--muted-foreground));
+    }
+    .card-title {
+      margin: 1rem 0 0;
+      font-size: var(--title, var(--step-2));
+      font-weight: 800;
+      font-stretch: 88%;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+    .card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .card-link:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+    .card-link:focus-visible::after {
+      outline: 3px solid oklch(var(--foreground));
+      outline-offset: 4px;
+    }
+    .card:hover .card-link {
+      text-decoration: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.14em;
+    }
+    .card-meta {
+      margin: 0.5rem 0 0;
+      font-size: var(--step-0);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-text {
+      margin: 0.5rem 0 0;
+      max-width: 52ch;
+      font-family: var(--font-prose);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: oklch(var(--muted-foreground));
+    }
+    .card-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 1.25rem;
+      margin: auto 0 0;
+      padding-top: 0.75rem;
+      font-size: var(--step-0);
+      font-weight: 600;
+    }
+    .card-actions a {
+      display: inline-block;
+      padding-block: 0.35rem;
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+    .card-actions a:hover { text-decoration-thickness: 4px; }
   `]
 })
-export class ProjectCardComponent implements OnInit {
+export class ProjectCardComponent {
   @Input() project!: Project;
   @Input() index = 0;
-  @Output() selectProject = new EventEmitter<Project>();
 
-  private readonly projectService = inject(ProjectService);
-
-  readonly imageLoaded = signal(false);
   readonly imageError = signal(false);
 
-  ngOnInit(): void {
-    if (this.projectService.isImageLoaded(this.project.imgUrl)) {
-      this.imageLoaded.set(true);
-    }
+  get field(): string {
+    return fieldAt(this.index);
   }
 
-  onImageLoad(): void {
-    this.imageLoaded.set(true);
-    this.projectService.markImageLoaded(this.project.imgUrl);
+  get isLogo(): boolean {
+    return isLogoImage(this.project.imgUrl);
   }
 
-  onImageError(): void {
-    this.imageError.set(true);
-  }
-
-  get displayTechnologies(): string[] {
-    return this.project.details.technologies.slice(0, CODE_CONSTANTS.DISPLAY.TECH_LIMIT);
-  }
-
-  get remainingTechCount(): number {
-    const total = this.project.details.technologies.length;
-    const displayed = CODE_CONSTANTS.DISPLAY.TECH_LIMIT;
-    return Math.max(0, total - displayed);
-  }
-
-  onProjectSelect(): void {
-    this.selectProject.emit(this.project);
-  }
-
-  openLink(event: Event, url: string): void {
-    event.stopPropagation();
-    window.open(url, '_blank', 'noopener,noreferrer');
+  get meta(): string {
+    const year = this.project.updatedAt.slice(0, 4);
+    const stack = this.project.details.technologies.slice(0, CODE_CONSTANTS.DISPLAY.CARD_TECH_LIMIT).join(', ');
+    return stack ? year + ' · ' + stack : year;
   }
 }

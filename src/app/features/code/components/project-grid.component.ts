@@ -1,49 +1,29 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
-import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
 import { Project } from '@data/projectData';
 import { ProjectCardComponent } from './project-card.component';
-import { ProjectCardSkeletonComponent } from './project-card-skeleton.component';
-import { CODE_CONSTANTS } from '../constants/code.constants';
 
+/**
+ * The project index. Twelve columns. From 1024px every fifth entry runs eight columns wide with a
+ * portrait crop beside it, then three across: a rhythm instead of a uniform card grid.
+ */
 @Component({
     selector: 'app-project-grid',
-    imports: [ProjectCardComponent, ProjectCardSkeletonComponent],
+    imports: [ProjectCardComponent],
     template: `
-    @if (!mounted || isLoading) {
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 pt-2">
-        @for (skeleton of skeletonArray; track skeleton) {
-          <app-project-card-skeleton
-            />
-        }
+    @if (filteredProjects.length === 0) {
+      <div class="empty">
+        <h2 class="empty-title">No projects match those filters</h2>
+        <p class="empty-text">Clear a filter to see more.</p>
       </div>
-    }
-    
-    @if (mounted && !isLoading) {
-      <div
-        class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 pt-2"
-        [class.no-animation]="!shouldAnimate"
-        >
-        @if (filteredProjects.length === 0) {
-          <div
-            class="col-span-full flex flex-col items-center justify-center py-16"
-            >
-            <h3 class="text-xl font-semibold text-primary">
-              No Projects Found
-            </h3>
-            <p class="mt-2 text-muted-foreground">
-              Try adjusting your filters to find more projects.
-            </p>
-          </div>
-        }
-        @for (project of filteredProjects; track trackByTitle($index, project)) {
+    } @else {
+      <div class="grid">
+        @for (project of filteredProjects; track project.slug; let i = $index) {
           <app-project-card
-            [class.project-card-wrapper]="shouldAnimate"
-            [class.project-card-wrapper-no-anim]="!shouldAnimate"
-            [@fadeInUp]="shouldAnimate ? '' : null"
             [project]="project"
-            [index]="0"
-            (selectProject)="onSelectProject($event)"
+            [index]="i"
+            [class.is-wide]="i % 5 === 0"
+            [class.is-beside]="i % 5 === 1"
             />
         }
       </div>
@@ -53,56 +33,52 @@ import { CODE_CONSTANTS } from '../constants/code.constants';
     :host {
       display: block;
     }
-
-    app-project-card.project-card-wrapper {
-      will-change: transform, opacity;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(2.5rem, 5vw, 4.5rem) var(--gap);
+      align-items: start;
     }
-
-    app-project-card.project-card-wrapper-no-anim {
-      opacity: 1;
+    app-project-card {
+      grid-column: span 12;
+      --ratio: 16 / 10;
     }
-
-    .no-animation {
-      animation: none !important;
+    .empty {
+      padding-block: clamp(3rem, 8vw, 6rem);
+      border-top: 2px solid oklch(var(--foreground));
+    }
+    .empty-title {
+      margin: 0;
+      font-size: var(--step-3);
+    }
+    .empty-text {
+      margin: 0.75rem 0 0;
+      font-family: var(--font-prose);
+      font-size: var(--step-1);
+      color: oklch(var(--muted-foreground));
+    }
+    @media (min-width: 640px) {
+      app-project-card {
+        grid-column: span 6;
+        --ratio: 4 / 3;
+      }
+    }
+    @media (min-width: 1024px) {
+      app-project-card {
+        grid-column: span 4;
+      }
+      app-project-card.is-wide {
+        grid-column: span 8;
+        --ratio: 16 / 9;
+        --title: var(--step-3);
+      }
+      app-project-card.is-beside {
+        --ratio: 8 / 9;
+      }
     }
   `],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('listAnimation', [
-            transition('* => *', [
-                query(':enter', [
-                    style({ opacity: 0 }),
-                    stagger(50, [
-                        animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1 }))
-                    ])
-                ], { optional: true })
-            ])
-        ]),
-        trigger('fadeInUp', [
-            transition(':enter', [
-                style({ opacity: 0 }),
-                animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1 }))
-            ]),
-            transition(':leave', [
-                animate('200ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 0 }))
-            ])
-        ])
-    ]
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ProjectGridComponent {
-  @Input() isLoading = false;
   @Input() filteredProjects: Project[] = [];
-  @Input() shouldAnimate = true;
-  @Input() mounted = true;
-  @Output() selectProject = new EventEmitter<Project>();
-
-  readonly skeletonArray = Array(CODE_CONSTANTS.GRID_BREAKPOINTS.DESKTOP * 2);
-
-  onSelectProject(project: Project): void {
-    this.selectProject.emit(project);
-  }
-
-  trackByTitle(index: number, project: Project): string {
-    return project.title;
-  }
 }

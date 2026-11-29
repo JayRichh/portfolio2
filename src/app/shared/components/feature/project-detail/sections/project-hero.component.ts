@@ -1,26 +1,60 @@
 import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { Project } from '@data/projectData';
+import { fieldFor } from '@shared/utils/field';
+import { isLogoImage } from '@shared/utils/image';
 
+/**
+ * Case study opener: the project name at display size on its field, the facts beside it,
+ * and the lead screenshot hanging off the bottom edge of the field.
+ */
 @Component({
     selector: 'app-project-hero',
     imports: [],
     template: `
     @if (project) {
-      <header class="project-hero">
-        <div class="hero-media" (click)="imageClick.emit()">
-          <img [src]="project.imgUrl" [alt]="project.title" loading="eager" />
-          <div class="hero-scrim"></div>
-        </div>
-        <div class="hero-content">
-          <div class="hero-meta">
-            <span class="meta-pill">Updated {{ formatDate(project.updatedAt) }}</span>
-            @if (project.details.technologies[0]; as primary) {
-              <span class="meta-pill primary">{{ primary }}</span>
-            }
+      <header class="project-hero" [attr.data-field]="field">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-name">{{ name }}</span>
+              @if (subtitle) {
+                <span class="sr-only">: </span>
+                <span class="hero-sub">{{ subtitle }}</span>
+              }
+            </h1>
+            <p class="hero-tagline">{{ project.description }}</p>
           </div>
-          <h1 class="hero-title">{{ project.details.title }}</h1>
-          <p class="hero-tagline">{{ project.description }}</p>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Updated</dt>
+              <dd>{{ formatDate(project.updatedAt) }}</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>{{ stack }}</dd>
+            </div>
+            @if (project.liveUrl || project.repoUrl) {
+              <div>
+                <dt>Links</dt>
+                <dd class="hero-links">
+                  @if (project.liveUrl) {
+                    <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">Live</a>
+                  }
+                  @if (project.repoUrl) {
+                    <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">Repository</a>
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </div>
+
+        <div class="wrap">
+          <button type="button" class="hero-media" [class.is-logo]="isLogo" (click)="imageClick.emit()" [attr.aria-label]="'Open the lead image for ' + project.title">
+            <img [src]="project.imgUrl" [alt]="project.title + ' screenshot'" width="1600" height="900" loading="eager" decoding="async" />
+          </button>
         </div>
       </header>
     }
@@ -31,74 +65,111 @@ import { Project } from '@data/projectData';
     .project-hero {
       position: relative;
       isolation: isolate;
-      overflow: hidden;
-      border-radius: 0.75rem;
-      min-height: clamp(280px, 38vh, 460px);
+      color: oklch(var(--on-block));
+    }
+    .project-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 clamp(3rem, 12vw, 11rem) 0;
+      z-index: -1;
+      background: oklch(var(--block));
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem var(--gap);
+      padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+    }
+    .hero-title {
+      margin: 0;
+      display: grid;
+      gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    }
+    .hero-name {
+      font-size: clamp(3.25rem, 1rem + 10vw, 10rem);
+      font-weight: 800;
+      font-stretch: 84%;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+    .hero-sub {
+      max-width: 24ch;
+      font-size: var(--step-3);
+      font-weight: 600;
+      font-stretch: 90%;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .hero-tagline {
+      margin: clamp(1rem, 2vw, 1.75rem) 0 0;
+      max-width: 44ch;
+      font-family: var(--font-prose);
+      font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+      line-height: 1.5;
+    }
+    .hero-facts {
+      display: grid;
+      align-content: end;
+      gap: 0;
+      margin: 0;
+      font-size: var(--step-0);
+    }
+    .hero-facts > div {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 0.7rem;
+      border-top: 1px solid oklch(var(--on-block) / 0.45);
+    }
+    .hero-facts dt { font-weight: 700; }
+    .hero-facts dd { margin: 0; }
+    .hero-links {
       display: flex;
-      align-items: flex-end;
-      background: hsl(var(--muted));
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+    }
+    .hero-links a {
+      color: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+    .hero-links a:hover { text-decoration-thickness: 4px; }
+    .hero-links a:focus-visible,
+    .hero-media:focus-visible {
+      outline-color: oklch(var(--on-block));
+      box-shadow: 0 0 0 3px oklch(var(--block));
     }
     .hero-media {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      z-index: 0;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: oklch(var(--muted));
+      cursor: zoom-in;
     }
     .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+      object-position: left top;
+      transition: transform var(--t-slow) var(--ease-out);
     }
-    .hero-media:hover img { transform: scale(1.03); }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, transparent 0%, transparent 40%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.85) 100%),
-        linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 60%);
+    .hero-media.is-logo { aspect-ratio: 16 / 7; }
+    .hero-media.is-logo img {
+      object-fit: contain;
+      object-position: center;
+      padding: 6%;
     }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-      color: white;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .meta-pill {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-    .meta-pill.primary {
-      background: hsl(var(--primary) / 0.85);
-      border-color: hsl(var(--primary) / 0.4);
-    }
-    .hero-title {
-      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-      font-weight: 700;
-      line-height: 1.05;
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.02em;
-    }
-    .hero-tagline {
-      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
-      line-height: 1.55;
-      max-width: 60ch;
-      opacity: 0.9;
-      margin: 0;
+    .hero-media:hover img { transform: scale(1.02); }
+    @media (min-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      }
     }
   `]
 })
@@ -106,9 +177,36 @@ export class ProjectHeroComponent {
   @Input() project: Project | null = null;
   @Output() imageClick = new EventEmitter<void>();
 
+  get field(): string {
+    return this.project ? fieldFor(this.project.slug) : 'sea';
+  }
+
+  get isLogo(): boolean {
+    return !!this.project && isLogoImage(this.project.imgUrl);
+  }
+
+  /** "WHEKO - Co-op New Zealand RPG" reads as a name and a line under it. */
+  get name(): string {
+    return this.parts[0];
+  }
+
+  get subtitle(): string {
+    return this.parts[1];
+  }
+
+  get stack(): string {
+    return this.project ? this.project.details.technologies.slice(0, 4).join(', ') : '';
+  }
+
+  private get parts(): [string, string] {
+    const full = this.project?.details.title ?? '';
+    const at = full.indexOf(' - ');
+    return at < 0 ? [full, ''] : [full.slice(0, at), full.slice(at + 3)];
+  }
+
   formatDate(iso: string): string {
     if (!iso) return '';
     const d = new Date(iso);
-    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('en-NZ', { month: 'short', year: 'numeric' });
   }
 }

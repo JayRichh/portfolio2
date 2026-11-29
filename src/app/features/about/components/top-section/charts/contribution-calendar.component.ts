@@ -79,11 +79,11 @@ export class ContributionCalendarComponent implements AfterViewInit {
 
   getColor(level: number): string {
     const colors = [
-      'hsl(var(--muted))',
-      'hsl(var(--primary) / 0.3)',
-      'hsl(var(--primary) / 0.5)',
-      'hsl(var(--primary) / 0.7)',
-      'hsl(var(--primary))'
+      'oklch(var(--muted))',
+      'oklch(var(--primary) / 0.3)',
+      'oklch(var(--primary) / 0.5)',
+      'oklch(var(--primary) / 0.7)',
+      'oklch(var(--primary))'
     ];
     const clampedLevel = Math.min(4, Math.max(0, Math.floor(level)));
     return colors[clampedLevel];
@@ -134,7 +134,7 @@ export class ContributionCalendarComponent implements AfterViewInit {
       .attr('x', d => d.x)
       .attr('y', 10)
       .attr('class', 'month-label')
-      .attr('fill', `hsl(${mutedForeground})`)
+      .attr('fill', `oklch(${mutedForeground})`)
       .attr('font-size', '0.75rem')
       .attr('font-family', 'var(--font-sans)')
       .text(d => d.month);
@@ -158,7 +158,7 @@ export class ContributionCalendarComponent implements AfterViewInit {
       .attr('class', 'contribution-cell')
       .on('mouseenter', (event, d) => {
         select(event.currentTarget as SVGRectElement)
-          .attr('stroke', 'hsl(var(--foreground))')
+          .attr('stroke', 'oklch(var(--foreground))')
           .attr('stroke-width', 1.5);
 
         const date = new Date(d.day).toLocaleDateString('en-US', {
