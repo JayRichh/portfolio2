@@ -1,7 +1,7 @@
 @if (project) {
   <div class="detail-shell" [attr.data-mode]="mode">
     <app-project-hero [project]="project" (imageClick)="openHeroLightbox()" />
-    <div class="detail-body">
+    <div class="detail-body wrap">
       @if (mode === 'page') {
         <aside class="detail-sidebar">
           <app-project-toc [items]="tocItems()" />
@@ -14,33 +14,33 @@
           [features]="project.details.features"
           (imageClick)="openLightboxFor($event)"
           />
-          <app-project-challenges
-            [challenges]="project.details.challenges"
-            (imageClick)="openLightboxFor($event)"
+        <app-project-challenges
+          [challenges]="project.details.challenges"
+          (imageClick)="openLightboxFor($event)"
+          />
+        <app-project-learnings
+          [learnings]="project.details.learnings"
+          (imageClick)="openLightboxFor($event)"
+          />
+        <app-project-gallery
+          [images]="project.details.additionalImages"
+          (imageClick)="openGalleryAt($event)"
+          />
+        @if (mode === 'modal') {
+          <app-project-actions
+            [liveUrl]="project.liveUrl"
+            [repoUrl]="project.repoUrl"
             />
-            <app-project-learnings
-              [learnings]="project.details.learnings"
-              (imageClick)="openLightboxFor($event)"
-              />
-              <app-project-gallery
-                [images]="project.details.additionalImages"
-                (imageClick)="openGalleryAt($event)"
-                />
-                @if (mode === 'modal') {
-                  <app-project-actions
-                    [liveUrl]="project.liveUrl"
-                    [repoUrl]="project.repoUrl"
-                    />
-                }
-              </div>
-            </div>
-            <app-lightbox
-              [images]="lightboxImages()"
-              [currentIndex]="lightboxIndex()"
-              [isOpen]="lightboxOpen()"
-              (closeEvent)="closeLightbox()"
-              (previousEvent)="previousImage()"
-              (nextEvent)="nextImage()"
-              />
-            </div>
-          }
+        }
+      </div>
+    </div>
+    <app-lightbox
+      [images]="lightboxImages()"
+      [currentIndex]="lightboxIndex()"
+      [isOpen]="lightboxOpen()"
+      (closeEvent)="closeLightbox()"
+      (previousEvent)="previousImage()"
+      (nextEvent)="nextImage()"
+      />
+  </div>
+}

@@ -5,7 +5,7 @@
   <title>Jayden Richardson | Full Stack Web Developer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('portfolio-theme')||'earthy-luxe',m=localStorage.getItem('portfolio-mode');if(!m){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='classic-green')d.classList.add('theme-classic');else if(t==='desert-warmth')d.classList.add('theme-desert');d.classList.add(m);}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement,m=localStorage.getItem('portfolio-mode');if(!m){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.classList.add(m);}catch(e){}})();</script>
 
   <meta name="description" content="Full Stack Web Developer specializing in Angular, React, TypeScript, and modern web technologies. Explore my portfolio of interactive web applications, development tools, and technical resources.">
   <meta name="author" content="Jayden Richardson">
@@ -46,9 +46,8 @@
   <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <app-root></app-root>

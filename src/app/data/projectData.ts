@@ -891,7 +891,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
         {
           title: "User Profiles & Trail Management",
-          text: "Personalized user profiles with favorite, completed, and planned trail tracking. Secure authentication through Supabase with profile customization options.",
+          text: "User profiles that track favourite trails, trails walked and trails planned. Secure authentication through Supabase with profile customization options.",
           image: "/images/trek4.png",
         },
       ],
@@ -3066,7 +3066,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "The Odin Project",
     description:
-      "Collection of learning projects completed through The Odin Project's full-stack curriculum. From basic HTML to full-stack applications.",
+      "Learning projects from The Odin Project's full-stack curriculum. From basic HTML to full-stack applications.",
     imgUrl: "/images/top10.webp",
     repoUrl: "",
     liveUrl: "",
@@ -3074,7 +3074,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     details: {
       title: "The Odin Project - Learning Journey",
       description:
-        "Projects and exercises completed while working through TOP's curriculum. Progressed from basic web fundamentals to full-stack development using JavaScript and Ruby.",
+        "Projects and exercises from working through TOP's curriculum. Progressed from basic web fundamentals to full-stack development using JavaScript and Ruby.",
       technologies: [
         "HTML/CSS",
         "JavaScript",

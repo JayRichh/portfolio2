@@ -23,7 +23,7 @@ interface PieSlice extends Language {
 }
 
 const TOP_N = 8;
-const OTHER_COLOR = 'hsl(215, 16%, 55%)';
+const OTHER_COLOR = 'oklch(0.62 0.02 250)';
 
 @Component({
     selector: 'app-language-donut',
@@ -157,7 +157,7 @@ export class LanguageDonutComponent implements AfterViewInit {
       .attr('class', 'center-number')
       .style('font-size', '3rem')
       .style('font-weight', '700')
-      .style('fill', 'hsl(var(--foreground))')
+      .style('fill', 'oklch(var(--foreground))')
       .text(this.data().languages.length);
   }
 

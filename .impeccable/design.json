@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00.000Z",
+  "title": "Design System: Jayden Richardson portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(0.985 0.003 230)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.21 0.025 255)" },
+      "sea": { "role": "primary", "displayName": "Sea", "canonical": "oklch(0.48 0.16 252)" },
+      "sun": { "role": "secondary", "displayName": "Sun", "canonical": "oklch(0.87 0.16 95)" },
+      "flame": { "role": "tertiary", "displayName": "Flame", "canonical": "oklch(0.68 0.19 38)" },
+      "bush": { "role": "tertiary", "displayName": "Bush", "canonical": "oklch(0.4 0.08 160)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles and project names on fields." },
+      "heading": { "displayName": "Heading", "purpose": "Section titles, sentence case." },
+      "body": { "displayName": "Interface", "purpose": "Nav, buttons, labels and meta lines." },
+      "prose": { "displayName": "Prose", "purpose": "Paragraphs and ledes, max 68ch." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing." },
+      { "name": "t-fast", "value": "150ms", "purpose": "Colour and background changes." },
+      { "name": "t-mid", "value": "320ms", "purpose": "Arrows, underlines, the mobile drawer." },
+      { "name": "t-slow", "value": "640ms", "purpose": "Image scale on hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block that turns sun on hover.",
+      "html": "<a class=\"ds-btn\">See the projects</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.7rem 1.25rem; font-weight: 600; color: oklch(0.985 0.003 230); background: oklch(0.21 0.025 255); border: 2px solid oklch(0.21 0.025 255); border-radius: 0; text-decoration: none; transition: background 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: oklch(0.87 0.16 95); border-color: oklch(0.87 0.16 95); color: oklch(0.21 0.025 255); }"
+    },
+    {
+      "name": "Tech badge",
+      "kind": "chip",
+      "refersTo": "tech-badge",
+      "description": "Outline box for a technology name.",
+      "html": "<span class=\"ds-badge\">Rust</span>",
+      "css": ".ds-badge { display: inline-flex; padding: 0.3rem 0.6rem; font-size: 0.875rem; font-weight: 500; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A survey sheet of the work",
+    "overview": "Flat colour fields own whole regions, type does the talking, and every page sits on one 12 column grid.",
+    "keyCharacteristics": ["Four flat fields used large", "Sentence-case display type", "Square corners, one quarter-circle device", "No shadows, gradients or glass"],
+    "rules": [
+      { "name": "One field per project", "body": "fieldFor(slug) gives a project the same field on every page.", "section": "colors" },
+      { "name": "No label above a heading", "body": "Size contrast carries the hierarchy.", "section": "typography" },
+      { "name": "Overlap, not shadow", "body": "Depth is an image hanging off a field.", "section": "elevation" }
+    ],
+    "dos": ["Give a field a whole region.", "Use real screenshots, cropped to the grid."],
+    "donts": ["Don't add rounded cards, shadows, gradients or glass.", "Don't add a second animated piece."]
+  }
+}
