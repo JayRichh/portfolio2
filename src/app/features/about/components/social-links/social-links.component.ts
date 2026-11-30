@@ -108,7 +108,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
     .social-section {
       width: 100%;
       padding: 3rem 1rem;
-      background: oklch(var(--background));
+      background: hsl(var(--background));
     }
 
     .social-container {
@@ -129,18 +129,18 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       width: 3.5rem;
       height: 3.5rem;
       border-radius: 50%;
-      background: oklch(var(--card));
-      border: 1px solid oklch(var(--border));
-      color: oklch(var(--foreground));
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       text-decoration: none;
     }
 
     .social-link:hover {
       transform: scale(1.1);
-      background: oklch(var(--primary));
-      color: oklch(var(--primary-foreground));
-      border-color: oklch(var(--primary));
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
       box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
                   0 2px 4px -2px rgb(0 0 0 / 0.1);
     }

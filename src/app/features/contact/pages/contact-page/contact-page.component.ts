@@ -21,13 +21,13 @@ import { ContactFormComponent } from '@shared/components/feature/contact-form/co
     .contact-page {
       min-height: 100vh;
       padding: 8rem 1rem 3rem;
-      background: oklch(var(--background));
+      background: hsl(var(--background));
     }
 
     .contact-container {
       width: min(1200px, 100%);
       margin: 0 auto;
-      background: oklch(var(--card));
+      background: hsl(var(--card));
       border-radius: 0.5rem;
       padding: 2rem 1rem 2.5rem;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -38,13 +38,13 @@ import { ContactFormComponent } from '@shared/components/feature/contact-form/co
       font-weight: 700;
       text-align: center;
       margin-bottom: 1rem;
-      color: oklch(var(--foreground));
+      color: hsl(var(--foreground));
     }
 
     .contact-description {
       font-size: 1.125rem;
       line-height: 1.6;
-      color: oklch(var(--muted-foreground));
+      color: hsl(var(--muted-foreground));
       text-align: center;
       margin: 0 auto 2rem;
       max-width: 700px;

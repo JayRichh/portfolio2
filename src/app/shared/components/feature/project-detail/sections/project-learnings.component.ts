@@ -8,25 +8,33 @@ import { LearningDetail } from '@data/projectData';
     template: `
     @if (learnings?.length) {
       <section class="learnings" id="learnings">
-        <h2 class="section-title">Learnings</h2>
+        <h2 class="section-title">
+          <span class="section-eyebrow">Takeaways</span>
+          Learnings
+        </h2>
         <div class="learning-grid">
           @for (learning of learnings; track learning) {
-            <article class="learning">
+            <article class="learning-card">
               <h3 class="learning-title">{{ learning.title }}</h3>
               <ul class="learning-points">
                 @for (point of learning.points; track point) {
                   <li>
-                    {{ point.text }}
-                    @if (point.image) {
-                      <button
-                        type="button"
-                        class="point-image-trigger"
-                        (click)="imageClick.emit(point.image!)"
-                        [attr.aria-label]="'Open image for ' + point.text"
-                        >
-                        View image
-                      </button>
-                    }
+                    <svg class="check-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="point-text">
+                      {{ point.text }}
+                      @if (point.image) {
+                        <button
+                          type="button"
+                          class="point-image-trigger"
+                          (click)="imageClick.emit(point.image!)"
+                          [attr.aria-label]="'Open image for ' + point.text"
+                          >
+                          view image
+                        </button>
+                      }
+                    </span>
                   </li>
                 }
               </ul>
@@ -39,70 +47,83 @@ import { LearningDetail } from '@data/projectData';
     changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display: block; }
-    .learnings { padding-bottom: var(--section); }
+    .learnings { padding: 2.5rem 0; border-bottom: 1px solid hsl(var(--border)); }
     .section-title {
-      margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-      padding-top: 1rem;
-      border-top: 2px solid oklch(var(--foreground));
-      font-size: var(--step-3);
-      font-weight: 800;
-      font-stretch: 85%;
-      letter-spacing: -0.03em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 2rem;
+      color: hsl(var(--foreground));
+    }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: hsl(var(--primary));
     }
     .learning-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem var(--gap);
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .learning-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    }
+    .learning-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
     .learning-title {
-      margin: 0 0 0.9rem;
-      font-size: var(--step-2);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      margin: 0;
+      color: hsl(var(--foreground));
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid hsl(var(--primary) / 0.4);
+      align-self: flex-start;
     }
     .learning-points {
       list-style: none;
-      margin: 0;
       padding: 0;
-      display: grid;
-      gap: 0.7rem;
-      font-family: var(--font-prose);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: oklch(var(--muted-foreground));
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
     .learning-points li {
-      position: relative;
-      padding-left: 1.4rem;
-      max-width: 58ch;
+      display: grid;
+      grid-template-columns: 1.25rem 1fr;
+      gap: 0.6rem;
+      align-items: start;
+      font-size: 0.925rem;
+      line-height: 1.55;
+      color: hsl(var(--muted-foreground));
     }
-    .learning-points li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 0.55rem;
-      height: 0.55rem;
-      background: oklch(var(--flame));
+    .check-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      color: hsl(var(--primary));
+      margin-top: 0.15rem;
+      flex-shrink: 0;
     }
     .point-image-trigger {
-      margin-left: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.5rem;
       padding: 0;
-      border: 0;
       background: none;
-      font: inherit;
-      font-family: var(--font-sans);
-      font-size: var(--step-0);
-      font-weight: 600;
-      color: oklch(var(--foreground));
+      border: none;
+      font-size: 0.8rem;
+      color: hsl(var(--primary));
       text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.3em;
+      text-underline-offset: 2px;
       cursor: pointer;
-    }
-    @media (min-width: 768px) {
-      .learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   `]
 })

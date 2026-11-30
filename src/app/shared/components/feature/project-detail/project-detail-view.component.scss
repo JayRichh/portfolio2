@@ -3,6 +3,7 @@
 .detail-shell {
   display: flex;
   flex-direction: column;
+  gap: 2rem;
   width: 100%;
 }
 
@@ -12,9 +13,21 @@
 
 .detail-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem var(--gap);
-  padding-top: clamp(3rem, 7vw, 6rem);
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+.detail-shell[data-mode='modal'] .detail-body {
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.detail-shell[data-mode='page'] .detail-body {
+  @media (min-width: 1024px) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
 }
 
 .detail-sidebar {
@@ -23,27 +36,6 @@
   gap: 1.5rem;
 }
 
-.detail-sidebar app-project-toc {
-  display: none;
-}
-
 .detail-main {
   min-width: 0;
-}
-
-@media (min-width: 1024px) {
-  .detail-shell[data-mode='page'] .detail-body {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    align-items: start;
-  }
-
-  .detail-sidebar {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-    padding-right: clamp(0rem, 2vw, 2.5rem);
-  }
-
-  .detail-sidebar app-project-toc {
-    display: block;
-  }
 }

@@ -27,52 +27,52 @@ type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
       }
 
       &.default {
-        background: oklch(var(--primary));
-        color: oklch(var(--primary-foreground));
+        background: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 
         &:hover {
-          background: oklch(var(--primary) / 0.9);
+          background: hsl(var(--primary) / 0.9);
         }
       }
 
       &.destructive {
-        background: oklch(var(--destructive));
-        color: oklch(var(--destructive-foreground));
+        background: hsl(var(--destructive));
+        color: hsl(var(--destructive-foreground));
 
         &:hover {
-          background: oklch(var(--destructive) / 0.9);
+          background: hsl(var(--destructive) / 0.9);
         }
       }
 
       &.outline {
-        border-color: oklch(var(--border));
-        background: oklch(var(--background));
+        border-color: hsl(var(--border));
+        background: hsl(var(--background));
 
         &:hover {
-          background: oklch(var(--accent));
-          color: oklch(var(--accent-foreground));
+          background: hsl(var(--accent));
+          color: hsl(var(--accent-foreground));
         }
       }
 
       &.secondary {
-        background: oklch(var(--secondary));
-        color: oklch(var(--secondary-foreground));
+        background: hsl(var(--secondary));
+        color: hsl(var(--secondary-foreground));
 
         &:hover {
-          background: oklch(var(--secondary) / 0.8);
+          background: hsl(var(--secondary) / 0.8);
         }
       }
 
       &.ghost {
         &:hover {
-          background: oklch(var(--accent));
-          color: oklch(var(--accent-foreground));
+          background: hsl(var(--accent));
+          color: hsl(var(--accent-foreground));
         }
       }
 
       &.link {
-        color: oklch(var(--primary));
+        color: hsl(var(--primary));
         text-decoration: underline;
 
         &:hover {

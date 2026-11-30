@@ -10,13 +10,14 @@ import { TechBadgeComponent } from '@features/code/components/tech-badge.compone
     @if (project) {
       <section class="project-overview" id="overview">
         <p class="lede">{{ project.details.description }}</p>
-        <ul class="tech-row" aria-label="Technologies">
+        <div class="tech-row">
           @for (tech of project.details.technologies; track tech) {
-            <li>
-              <app-tech-badge [tech]="tech" [isClickable]="false" />
-            </li>
+            <app-tech-badge
+              [tech]="tech"
+              [isClickable]="false"
+              />
           }
-        </ul>
+        </div>
       </section>
     }
     `,
@@ -26,25 +27,21 @@ import { TechBadgeComponent } from '@features/code/components/tech-badge.compone
     .project-overview {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
-      padding-bottom: var(--section);
+      gap: 1.75rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid hsl(var(--border));
     }
     .lede {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.7;
+      color: hsl(var(--foreground));
       margin: 0;
-      max-width: 34em;
-      font-family: var(--font-prose);
-      font-size: var(--step-2);
-      line-height: 1.42;
-      color: oklch(var(--foreground));
-      text-wrap: pretty;
+      max-width: 70ch;
     }
     .tech-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
     }
   `]
 })

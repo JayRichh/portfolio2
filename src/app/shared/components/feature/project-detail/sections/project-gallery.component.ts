@@ -7,7 +7,10 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
     template: `
     @if (images?.length) {
       <section class="gallery" id="gallery">
-        <h2 class="section-title">Gallery</h2>
+        <h2 class="section-title">
+          <span class="section-eyebrow">Visual</span>
+          Gallery
+        </h2>
         <div class="gallery-mosaic">
           @for (image of images; track image; let i = $index) {
             <button
@@ -18,7 +21,7 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
               (click)="imageClick.emit(i)"
               [attr.aria-label]="'Open gallery image ' + (i + 1)"
               >
-              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" width="800" height="500" loading="lazy" decoding="async" />
+              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" loading="lazy" />
             </button>
           }
         </div>
@@ -28,15 +31,23 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
     changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display: block; }
-    .gallery { padding-bottom: var(--section); }
+    .gallery { padding: 2.5rem 0; }
     .section-title {
-      margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-      padding-top: 1rem;
-      border-top: 2px solid oklch(var(--foreground));
-      font-size: var(--step-3);
-      font-weight: 800;
-      font-stretch: 85%;
-      letter-spacing: -0.03em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 2rem;
+      color: hsl(var(--foreground));
+    }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: hsl(var(--primary));
     }
     .gallery-mosaic {
       display: grid;
@@ -55,17 +66,19 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
       padding: 0;
       margin: 0;
       border: none;
+      border-radius: 0.5rem;
       overflow: hidden;
-      cursor: zoom-in;
-      background: oklch(var(--muted));
+      cursor: pointer;
+      background: hsl(var(--muted));
+      transition: transform 200ms ease;
     }
+    .gallery-tile:hover { transform: translateY(-2px); }
     .gallery-tile.tall { grid-row: span 2; }
     .gallery-tile.wide { grid-column: span 2; }
     .gallery-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: left top;
       display: block;
       transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
     }

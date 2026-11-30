@@ -1,23 +1,21 @@
 import { Component, OnInit, OnDestroy, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { projectsData } from '@data/workProjects';
 import { HeroSectionComponent } from '../../components/hero-section.component';
 import { TechBadgeComponent } from '@features/code/components/tech-badge.component';
 import { ScrollIndicatorComponent } from '@features/about/components/scroll-indicator/scroll-indicator.component';
 import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/explore-nav/explore-nav.component';
-import { fieldAt } from '@shared/utils/field';
-import { slugify } from '@shared/utils/slugify';
 
 @Component({
     selector: 'app-work-page',
-    imports: [RouterModule, HeroSectionComponent, TechBadgeComponent, ScrollIndicatorComponent, ExploreNavComponent],
+    imports: [CommonModule, RouterModule, HeroSectionComponent, TechBadgeComponent, ScrollIndicatorComponent, ExploreNavComponent],
     templateUrl: './work-page.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './work-page.component.scss'
 })
 export class WorkPageComponent implements OnInit, OnDestroy {
   readonly projects = projectsData;
-  readonly titles = projectsData.map(p => p.title);
   readonly scrollProgress = signal(0);
 
   readonly navLinks: ExploreNavLink[] = [
@@ -66,11 +64,37 @@ export class WorkPageComponent implements OnInit, OnDestroy {
     this.scrollProgress.set(progress);
   };
 
-  anchor(title: string): string {
-    return slugify(title);
+  getProjectTitleClass(title: string): string {
+    const colorMap: Record<string, string> = {
+      'Checkpoint': 'text-indigo-600 dark:text-indigo-400',
+      'SteamShare': 'text-blue-600 dark:text-blue-400',
+      'CSS Battle': 'text-purple-600 dark:text-purple-400',
+      'Golf2Go': 'text-emerald-600 dark:text-emerald-400',
+      'Encompass Tours': 'text-teal-600 dark:text-teal-400',
+      'Riddlit': 'text-emerald-600 dark:text-emerald-400',
+      'Trekk': 'text-green-600 dark:text-green-400',
+      'Elite Garage Screens': 'text-blue-600 dark:text-blue-400',
+      'Next.js Template': 'text-violet-600 dark:text-violet-400',
+      'POE2 Tools': 'text-red-600 dark:text-red-400'
+    };
+
+    return colorMap[title] || '';
   }
 
-  field(index: number): string {
-    return fieldAt(index);
+  getProjectBackgroundClass(title: string): string {
+    const bgMap: Record<string, string> = {
+      'Checkpoint': 'bg-indigo',
+      'SteamShare': 'bg-blue',
+      'CSS Battle': 'bg-purple',
+      'Golf2Go': 'bg-emerald',
+      'Encompass Tours': 'bg-teal',
+      'Riddlit': 'bg-emerald-alt',
+      'Trekk': 'bg-green',
+      'Elite Garage Screens': 'bg-sky',
+      'Next.js Template': 'bg-violet',
+      'POE2 Tools': 'bg-red'
+    };
+
+    return bgMap[title] || '';
   }
 }
