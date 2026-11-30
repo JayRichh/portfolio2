@@ -1,5 +1,5 @@
 import {
-  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject, signal, viewChild,
+  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, inject, signal, viewChild,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { BrowserPlatformService } from '@core/services/browser-platform.service';
@@ -36,7 +36,7 @@ type Tool = 'dig' | 'raise';
         <div class="ground-tools" role="group" aria-label="Tool">
           <button type="button" class="tool" [class.on]="tool() === 'dig'" [attr.aria-pressed]="tool() === 'dig'" (click)="tool.set('dig')">Dig</button>
           <button type="button" class="tool" [class.on]="tool() === 'raise'" [attr.aria-pressed]="tool() === 'raise'" (click)="tool.set('raise')">Raise</button>
-          <button type="button" class="tool" [class.on]="rain()" [attr.aria-pressed]="rain()" (click)="rain.set(!rain())">Rain</button>
+          <button type="button" class="tool" [class.on]="rain()" [attr.aria-pressed]="rain()" (click)="toggleRain()">Rain</button>
           <button type="button" class="tool plain" (click)="reset()">New land</button>
         </div>
 
@@ -52,15 +52,18 @@ type Tool = 'dig' | 'raise';
           #canvas
           class="ground-canvas"
           tabindex="0"
-          role="img"
+          role="application"
+          aria-describedby="ground-said"
           aria-label="Contour map of a small island with water running downhill. Drag to dig or raise the land. With the keyboard, move with the arrow keys and press Space to use the tool."
           (pointerdown)="down($event)"
           (pointermove)="move($event)"
           (pointerup)="up($event)"
           (pointercancel)="up($event)"
-          (pointerleave)="hover = -1"
+          (lostpointercapture)="up($event)"
+          (pointerleave)="leave()"
           (keydown)="key($event)"
         ></canvas>
+        <p id="ground-said" class="said" aria-live="polite">{{ said() }}</p>
       </div>
     </section>
   `,
@@ -118,7 +121,8 @@ type Tool = 'dig' | 'raise';
     .ground-facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
     .ground-facts dt { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); }
     .ground-facts dd { margin: 0.15rem 0 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
-    .ground-map { min-width: 0; }
+    .ground-map { min-width: 0; position: relative; }
+    .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .ground-canvas {
       display: block;
       width: 100%;
@@ -137,6 +141,7 @@ type Tool = 'dig' | 'raise';
 })
 export class GroundSimComponent implements AfterViewInit, OnDestroy {
   private readonly platform = inject(BrowserPlatformService);
+  private readonly zone = inject(NgZone);
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
   readonly tool = signal<Tool>('dig');
@@ -144,6 +149,7 @@ export class GroundSimComponent implements AfterViewInit, OnDestroy {
   readonly volume = signal('0');
   readonly deepest = signal('0.0');
   readonly moved = signal('0');
+  readonly said = signal('');
 
   hover = -1;
   private h = new Float32Array(N);
@@ -153,6 +159,8 @@ export class GroundSimComponent implements AfterViewInit, OnDestroy {
   private seed = 7;
   private movedM3 = 0;
   private pressed = false;
+  private pointer = -1;
+  private warm = 900;        // steps still owed before the water has settled
   private raf = 0;
   private visible = false;
   private frame = 0;
@@ -177,12 +185,10 @@ export class GroundSimComponent implements AfterViewInit, OnDestroy {
     this.waterPx = this.waterCtx?.createImageData(W, H) ?? null;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.build();
-    // Let the spring find its way down before the first paint, so the map never opens empty.
-    for (let i = 0; i < 900; i++) this.step();
     this.draw();
     this.io = new IntersectionObserver(([e]) => {
       this.visible = e.isIntersecting;
-      if (this.visible && !this.raf) this.raf = requestAnimationFrame(this.tick);
+      if (this.visible) this.run();
     }, { rootMargin: '100px' });
     this.io.observe(canvas);
   }
@@ -196,26 +202,41 @@ export class GroundSimComponent implements AfterViewInit, OnDestroy {
     this.seed = (this.seed * 31 + 11) % 9973;
     this.movedM3 = 0;
     this.build();
-    for (let i = 0; i < 900; i++) this.step();
-    this.wake = 240;
-    this.draw();
+    this.warm = 900;
+    this.run();
+  }
+
+  toggleRain(): void {
+    this.rain.set(!this.rain());
+    this.run();
+  }
+
+  leave(): void {
+    if (!this.pressed) this.hover = -1;
+    this.run();
   }
 
   down(e: PointerEvent): void {
+    if (this.pressed) return;          // a second finger does not take over the brush
     this.pressed = true;
+    this.pointer = e.pointerId;
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     this.move(e);
   }
 
   move(e: PointerEvent): void {
+    if (this.pressed && e.pointerId !== this.pointer) return;
     const r = (e.target as HTMLElement).getBoundingClientRect();
     const x = Math.floor(((e.clientX - r.left) / r.width) * W);
     const y = Math.floor(((e.clientY - r.top) / r.height) * H);
     this.hover = x >= 0 && x < W && y >= 0 && y < H ? y * W + x : -1;
+    this.run();
   }
 
   up(e: PointerEvent): void {
+    if (e.pointerId !== this.pointer) return;
     this.pressed = false;
+    this.pointer = -1;
     const el = e.target as HTMLElement;
     if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
   }
@@ -229,26 +250,39 @@ export class GroundSimComponent implements AfterViewInit, OnDestroy {
       if (next >= 0 && next < N && sameRow) this.hover = next;
     } else if (e.key === ' ' || e.key === 'Enter') {
       for (let i = 0; i < 12; i++) this.brush(this.hover);
+      this.said.set(`${this.tool() === 'dig' ? 'Dug' : 'Raised'} the land ${Math.round((this.hover % W) * CELL_M)} m across, ${Math.round(((this.hover / W) | 0) * CELL_M)} m down. Deepest pool ${this.deepest()} m.`);
     } else {
       return;
     }
     e.preventDefault();
     this.wake = 240;
+    this.run();
+  }
+
+  // Frames are only scheduled while there is something to show: the water settling, a drag, rain, or
+  // (without reduced motion) the spring running. Otherwise the loop stops until the visitor acts.
+  private run(): void {
+    if (this.raf || !this.visible) return;
+    this.zone.runOutsideAngular(() => { this.raf = requestAnimationFrame(this.tick); });
   }
 
   private readonly tick = (): void => {
     this.raf = 0;
     if (!this.visible) return;
-    const active = !this.reduced || this.pressed || this.wake > 0;
+    if (this.warm > 0) {
+      for (let i = 0; i < 45; i++) this.step();   // spread over frames so page load is never blocked
+      this.warm -= 45;
+    }
     if (this.pressed && this.hover >= 0) { this.brush(this.hover); this.wake = 240; }
-    if (active) {
+    const moving = !this.reduced || this.pressed || this.rain() || this.wake > 0;
+    if (moving) {
       this.step();
       this.step();
       if (this.wake > 0) this.wake--;
     }
     this.draw();
-    if (++this.frame % 12 === 0) this.measure();
-    this.raf = requestAnimationFrame(this.tick);
+    if (++this.frame % 12 === 0 || !moving) this.measure();
+    if (moving || this.warm > 0) this.run();
   };
 
   // Value noise, four octaves, pulled down toward the edges so the land reads as an island.
