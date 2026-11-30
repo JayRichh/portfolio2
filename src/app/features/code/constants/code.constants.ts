@@ -14,7 +14,6 @@ export const CODE_CONSTANTS = {
   },
   DISPLAY: {
     TECH_LIMIT: 5,
-    CARD_TECH_LIMIT: 3,
   },
   ANIMATION: {
     INITIAL_OPACITY: 0,

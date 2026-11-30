@@ -1,4 +1,4 @@
-import { Component, signal, OnInit, HostListener, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, computed, OnInit, HostListener, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
@@ -22,40 +22,50 @@ export class HeaderComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly mobileMenuOpen = signal(false);
-  readonly scrolled = signal(false);
+  readonly currentRoute = signal<string>('');
+  readonly scrollY = signal(0);
+  readonly viewportHeight = signal(0);
+
+  readonly isHomePage = computed(() => this.currentRoute() === '/');
+  readonly shouldShowHeader = computed(() => {
+    if (!this.isHomePage()) {
+      return true;
+    }
+    return this.scrollY() > this.viewportHeight();
+  });
 
   readonly navLinks: readonly NavLink[] = [
+    { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    { label: 'Projects', path: '/code' },
+    { label: 'Code', path: '/code' },
     { label: 'Work', path: '/work' },
     { label: 'Contact', path: '/contact' },
   ];
 
   @HostListener('window:scroll')
   onScroll(): void {
-    const next = window.scrollY > 8;
-    if (next !== this.scrolled()) this.scrolled.set(next);
+    this.scrollY.set(window.scrollY);
   }
 
   @HostListener('window:resize')
   onResize(): void {
-    if (this.mobileMenuOpen() && window.innerWidth >= 768) this.closeMobileMenu();
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.closeMobileMenu();
+    this.viewportHeight.set(window.innerHeight);
   }
 
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
-      this.scrolled.set(window.scrollY > 8);
+      this.scrollY.set(window.scrollY);
+      this.viewportHeight.set(window.innerHeight);
     }
+
+    this.currentRoute.set(this.router.url);
 
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(() => this.closeMobileMenu());
+    ).subscribe((event: NavigationEnd) => {
+      this.currentRoute.set(event.url);
+    });
   }
 
   toggleMobileMenu(): void {
@@ -63,6 +73,6 @@ export class HeaderComponent implements OnInit {
   }
 
   closeMobileMenu(): void {
-    if (this.mobileMenuOpen()) this.mobileMenuOpen.set(false);
+    this.mobileMenuOpen.set(false);
   }
 }

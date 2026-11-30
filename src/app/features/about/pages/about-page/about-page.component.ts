@@ -32,7 +32,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
     .about-page {
       position: relative;
       min-height: 100vh;
-      background: oklch(var(--background));
+      background: hsl(var(--background));
       overflow-x: hidden;
     }
   `]

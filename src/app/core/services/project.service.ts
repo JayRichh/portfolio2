@@ -19,6 +19,9 @@ export class ProjectService {
 
   readonly selectedTech = signal<string[]>([]);
   readonly sortByRecent = signal<boolean>(false);
+  readonly shouldAnimate = signal<boolean>(true);
+
+  private readonly loadedImages = new Set<string>();
 
   readonly filteredProjects = computed(() => {
     const tech = this.selectedTech();
@@ -38,6 +41,22 @@ export class ProjectService {
   setSortByRecent(value: boolean): void {
     this.sortByRecent.set(value);
     this.saveState();
+  }
+
+  markImageLoaded(url: string): void {
+    this.loadedImages.add(url);
+  }
+
+  isImageLoaded(url: string): boolean {
+    return this.loadedImages.has(url);
+  }
+
+  markFreshNavigation(): void {
+    this.shouldAnimate.set(true);
+  }
+
+  markReturnNavigation(): void {
+    this.shouldAnimate.set(false);
   }
 
   loadState(): boolean {
@@ -73,4 +92,19 @@ export class ProjectService {
     this.sortByRecent.set(false);
   }
 
+  clearImageCache(): void {
+    if (this.loadedImages.size > 100) this.loadedImages.clear();
+  }
+
+  preloadTopImages(count: number = 6): void {
+    if (!this.platform.isBrowser) return;
+    const topProjects = this.filteredProjects().slice(0, count);
+    topProjects.forEach(project => {
+      if (!this.isImageLoaded(project.imgUrl)) {
+        const img = new Image();
+        img.src = project.imgUrl;
+        img.onload = () => this.markImageLoaded(project.imgUrl);
+      }
+    });
+  }
 }

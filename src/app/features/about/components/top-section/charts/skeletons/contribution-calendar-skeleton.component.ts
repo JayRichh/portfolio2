@@ -31,7 +31,7 @@ import { SkeletonLoaderComponent } from '@shared/components/ui/skeleton-loader/s
     changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     .skeleton-container {
-      background: oklch(var(--card));
+      background: hsl(var(--card));
       border-radius: calc(var(--radius) - 2px);
       padding: 1.5rem;
       display: flex;

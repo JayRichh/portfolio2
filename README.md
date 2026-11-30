@@ -12,7 +12,15 @@ Modern Angular application migrated from Next.js, following 2025 best practices 
 
 ## Design System
 
-The visual system is recorded in [DESIGN.md](DESIGN.md): one OKLCH palette with light and dark modes, four flat colour fields, Bricolage Grotesque for display and interface, Literata for prose, and one 12 column grid. Tokens are in `src/styles/_themes.scss`.
+### Themes
+Three themes with dark/light modes:
+1. **Earthy Luxe** (Default) - Champagne/terracotta/sage palette
+2. **Classic Green** - Original design with green accents
+3. **Desert Warmth** - Peach/persian orange earth tones
+
+### Typography
+- **Primary Font**: Montserrat (400, 500, 600, 700)
+- **Fallback**: System fonts (-apple-system, BlinkMacSystemFont, Segoe UI, Roboto)
 
 ## Project Structure
 

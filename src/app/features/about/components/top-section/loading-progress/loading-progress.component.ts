@@ -30,8 +30,8 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
     .spinner {
       width: 20px;
       height: 20px;
-      border: 2px solid oklch(var(--primary) / 0.3);
-      border-top-color: oklch(var(--primary));
+      border: 2px solid hsl(var(--primary) / 0.3);
+      border-top-color: hsl(var(--primary));
       border-radius: 50%;
       animation: spin 0.6s linear infinite;
     }
@@ -42,7 +42,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
     .progress-label {
       font-size: 0.95rem;
-      color: oklch(var(--muted-foreground));
+      color: hsl(var(--muted-foreground));
       font-weight: 500;
     }
 

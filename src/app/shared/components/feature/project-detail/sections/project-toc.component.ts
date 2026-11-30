@@ -23,7 +23,8 @@ export interface TocItem {
                 [class.active]="active() === item.id"
                 (click)="onClick($event, item.id)"
                 >
-                {{ item.label }}
+                <span class="toc-marker"></span>
+                <span class="toc-text">{{ item.label }}</span>
               </a>
             </li>
           }
@@ -35,13 +36,18 @@ export interface TocItem {
     styles: [`
     :host { display: block; }
     .toc {
+      position: sticky;
+      top: 6rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
     .toc-label {
-      font-size: var(--step-0);
-      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: hsl(var(--muted-foreground));
     }
     .toc-list {
       list-style: none;
@@ -49,24 +55,36 @@ export interface TocItem {
       margin: 0;
       display: flex;
       flex-direction: column;
-      border-top: 2px solid oklch(var(--foreground));
+      gap: 0.25rem;
+      border-left: 1px solid hsl(var(--border));
     }
     .toc-link {
-      display: block;
-      padding: 0.55rem 0;
-      font-size: var(--step-0);
-      color: oklch(var(--foreground));
+      display: grid;
+      grid-template-columns: 0.75rem 1fr;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      margin-left: -1px;
+      font-size: 0.85rem;
+      color: hsl(var(--muted-foreground));
       text-decoration: none;
-      border-bottom: 1px solid oklch(var(--foreground) / 0.25);
-      transition: background var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+      border-left: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
     }
-    .toc-link:hover { box-shadow: inset 0.3rem 0 0 oklch(var(--sun)); }
+    .toc-link:hover { color: hsl(var(--foreground)); }
     .toc-link.active {
-      padding-left: 0.6rem;
-      font-weight: 700;
-      background: oklch(var(--sun));
-      color: oklch(var(--on-sun));
+      color: hsl(var(--primary));
+      border-left-color: hsl(var(--primary));
+      font-weight: 500;
     }
+    .toc-marker {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.4;
+    }
+    .toc-link.active .toc-marker { opacity: 1; }
   `]
 })
 export class ProjectTocComponent implements OnInit, OnDestroy {

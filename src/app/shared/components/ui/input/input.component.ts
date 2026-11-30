@@ -11,16 +11,16 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       height: 2.5rem;
       width: 100%;
       border-radius: 0.5rem;
-      border: 1px solid oklch(var(--border));
-      background: oklch(var(--background));
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--background));
       padding: 0.5rem 0.75rem;
       font-size: 0.875rem;
       transition: all 0.15s;
 
       &:focus {
         outline: none;
-        border-color: oklch(var(--primary));
-        box-shadow: 0 0 0 3px oklch(var(--primary) / 0.1);
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
       }
 
       &:disabled {
@@ -29,7 +29,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       }
 
       &::placeholder {
-        color: oklch(var(--muted-foreground));
+        color: hsl(var(--muted-foreground));
       }
     }
   `]

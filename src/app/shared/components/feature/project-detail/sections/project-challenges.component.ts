@@ -8,89 +8,107 @@ import { ChallengeDetail } from '@data/projectData';
     template: `
     @if (challenges?.length) {
       <section class="challenges" id="challenges">
-        <h2 class="section-title">Challenges</h2>
-        <ul class="challenge-list">
-          @for (challenge of challenges; track challenge) {
+        <h2 class="section-title">
+          <span class="section-eyebrow">Friction</span>
+          Challenges
+        </h2>
+        <ol class="challenge-list">
+          @for (challenge of challenges; track challenge; let i = $index) {
             <li class="challenge-item">
-              <h3 class="challenge-title">{{ challenge.title }}</h3>
+              <div class="challenge-marker">
+                <span class="challenge-num">{{ i + 1 }}</span>
+              </div>
               <div class="challenge-body">
+                <h3 class="challenge-title">{{ challenge.title }}</h3>
                 <p class="challenge-text">{{ challenge.text }}</p>
                 @if (challenge.image) {
-                  <button type="button" class="challenge-image" (click)="imageClick.emit(challenge.image)" [attr.aria-label]="'Open image: ' + challenge.title">
-                    <img [src]="challenge.image" [alt]="challenge.title" width="1600" height="1000" loading="lazy" decoding="async" />
-                  </button>
+                  <figure class="challenge-image" (click)="imageClick.emit(challenge.image)">
+                    <img [src]="challenge.image" [alt]="challenge.title" loading="lazy" />
+                  </figure>
                 }
               </div>
             </li>
           }
-        </ul>
+        </ol>
       </section>
     }
     `,
     changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host { display: block; }
-    .challenges { padding-bottom: var(--section); }
+    .challenges { padding: 2.5rem 0; border-bottom: 1px solid hsl(var(--border)); }
     .section-title {
-      margin: 0 0 clamp(1rem, 2vw, 1.5rem);
-      padding-top: 1rem;
-      border-top: 2px solid oklch(var(--foreground));
-      font-size: var(--step-3);
-      font-weight: 800;
-      font-stretch: 85%;
-      letter-spacing: -0.03em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 2rem;
+      color: hsl(var(--foreground));
+    }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: hsl(var(--primary));
     }
     .challenge-list {
       list-style: none;
       padding: 0;
       margin: 0;
+      counter-reset: c;
     }
     .challenge-item {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem var(--gap);
-      padding-block: 1.5rem;
-      border-top: 1px solid oklch(var(--foreground) / 0.25);
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid hsl(var(--border) / 0.5);
     }
-    .challenge-item:first-child { border-top: 0; }
+    .challenge-item:first-child { border-top: none; padding-top: 0; }
+    .challenge-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .challenge-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: hsl(var(--primary));
+      background: hsl(var(--primary) / 0.1);
+      border: 1px solid hsl(var(--primary) / 0.3);
+    }
+    .challenge-body { display: flex; flex-direction: column; gap: 0.5rem; }
     .challenge-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.3;
       margin: 0;
-      font-size: var(--step-2);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      color: hsl(var(--foreground));
     }
     .challenge-text {
-      margin: 0;
-      max-width: 60ch;
-      font-family: var(--font-prose);
-      font-size: 1.0625rem;
+      font-size: 0.975rem;
       line-height: 1.65;
-      color: oklch(var(--muted-foreground));
+      color: hsl(var(--muted-foreground));
+      margin: 0;
     }
     .challenge-image {
-      display: block;
-      width: 100%;
-      max-width: 44rem;
-      margin: 1.25rem 0 0;
-      padding: 0;
-      border: 0;
-      aspect-ratio: 16 / 10;
+      margin: 0.5rem 0 0;
+      border-radius: 0.5rem;
       overflow: hidden;
-      background: oklch(var(--muted));
-      cursor: zoom-in;
+      cursor: pointer;
+      max-width: 540px;
     }
-    .challenge-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left top;
-    }
-    @media (min-width: 768px) {
-      .challenge-item {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      }
-    }
+    .challenge-image img { width: 100%; height: auto; display: block; }
   `]
 })
 export class ProjectChallengesComponent {

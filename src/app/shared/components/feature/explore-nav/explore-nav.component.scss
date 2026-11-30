@@ -1,6 +1,6 @@
 .navigation-section {
   position: relative;
-  background: oklch(var(--background));
+  background: hsl(var(--background));
   padding: 6rem 1rem;
 }
 
@@ -32,7 +32,7 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 3rem;
-  color: oklch(var(--foreground));
+  color: hsl(var(--foreground));
   letter-spacing: -0.02em;
 }
 
@@ -86,36 +86,36 @@
 }
 
 .nav-button-primary {
-  background: oklch(var(--primary));
-  color: oklch(var(--primary-foreground));
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
 }
 
 .nav-button-primary:hover {
-  background: oklch(var(--primary) / 0.9);
+  background: hsl(var(--primary) / 0.9);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15);
   transform: translateY(-2px);
 }
 
 .nav-button-secondary {
-  background: oklch(var(--secondary));
-  color: oklch(var(--secondary-foreground));
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
 }
 
 .nav-button-secondary:hover {
-  background: oklch(var(--secondary) / 0.9);
+  background: hsl(var(--secondary) / 0.9);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15);
   transform: translateY(-2px);
 }
 
 .nav-button-tertiary {
-  background: oklch(var(--card));
-  color: oklch(var(--foreground));
-  border-color: oklch(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
 }
 
 .nav-button-tertiary:hover {
-  background: oklch(var(--card) / 0.9);
-  border-color: oklch(var(--primary));
+  background: hsl(var(--card) / 0.9);
+  border-color: hsl(var(--primary));
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15);
   transform: translateY(-2px);
 }
@@ -128,64 +128,4 @@
   .nav-button:hover {
     transform: none;
   }
-}
-
-/* System overrides (DESIGN.md): left aligned on the page grid, square ink buttons, no shadows. */
-.navigation-section {
-  padding: var(--section) 0;
-  margin-bottom: 0;
-  border-top: 2px solid oklch(var(--foreground));
-}
-
-.navigation-container {
-  width: min(100% - 2 * var(--gutter), var(--wrap));
-  max-width: none;
-  text-align: left;
-}
-
-.navigation-title {
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  font-size: var(--step-4);
-  font-weight: 800;
-  font-stretch: 85%;
-  letter-spacing: -0.03em;
-}
-
-.navigation-buttons {
-  max-width: none;
-  margin: 0;
-  gap: 0.75rem;
-  justify-content: flex-start;
-}
-
-.nav-button,
-.nav-button-primary,
-.nav-button-secondary,
-.nav-button-tertiary {
-  justify-content: flex-start;
-  min-height: 3rem;
-  padding: 0.7rem 1.25rem;
-  font-size: var(--step-0);
-  color: oklch(var(--foreground));
-  background: transparent;
-  border: 2px solid oklch(var(--foreground));
-  border-radius: 0;
-  box-shadow: none;
-  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
-}
-
-.nav-button-primary {
-  color: oklch(var(--background));
-  background: oklch(var(--foreground));
-}
-
-.nav-button:hover,
-.nav-button-primary:hover,
-.nav-button-secondary:hover,
-.nav-button-tertiary:hover {
-  color: oklch(var(--on-sun));
-  background: oklch(var(--sun));
-  border-color: oklch(var(--sun));
-  box-shadow: none;
-  transform: none;
 }

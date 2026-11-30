@@ -22,17 +22,13 @@ import { BrowserPlatformService } from '@core/services/browser-platform.service'
       <app-hero-quadrant />
       <app-quest-log />
       <app-framework-showcase (projectClick)="openProject($event)" />
-      <section class="contact" aria-labelledby="contact-title">
-        <div class="wrap contact-grid">
-          <div class="contact-head">
-            <h2 id="contact-title" class="contact-title">Get in touch</h2>
-            <p class="contact-text">
-              Have a project in mind or want to discuss opportunities? I'd love to hear from you.
-            </p>
-          </div>
-          <div class="contact-body">
-            <app-contact-form />
-          </div>
+      <section class="contact-section">
+        <div class="contact-container">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-description">
+            Have a project in mind or want to discuss opportunities? I'd love to hear from you.
+          </p>
+          <app-contact-form />
         </div>
       </section>
 
@@ -47,40 +43,76 @@ import { BrowserPlatformService } from '@core/services/browser-platform.service'
     styles: [`
     .home-page {
       width: 100%;
-      background: oklch(var(--background));
+      background: hsl(var(--background));
     }
 
-    .contact {
-      padding-block: var(--section);
-      border-top: 2px solid oklch(var(--foreground));
+    .contact-section {
+      width: 80%;
+      background: hsl(var(--card));
+      margin: 4rem auto 3px auto;
+      padding: 3rem 1.25rem 3.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem var(--gap);
+    .contact-container {
+      max-width: 100%;
+      max-height: 70vh;
+      margin: 0 auto;
     }
 
-    .contact-title {
-      margin: 0 0 1rem;
-      font-size: var(--step-4);
-      font-weight: 800;
-      font-stretch: 85%;
-      letter-spacing: -0.03em;
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: hsl(var(--foreground));
     }
 
-    .contact-text {
-      margin: 0;
-      max-width: 34ch;
-      font-family: var(--font-prose);
-      font-size: var(--step-1);
-      line-height: 1.5;
-      color: oklch(var(--muted-foreground));
+    .section-description {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: hsl(var(--muted-foreground));
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 640px) {
+      .contact-section {
+        padding: 5rem 2rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .contact-section {
+        padding: 6rem 3rem;
+      }
+
+      .contact-container {
+        max-width: 1400px;
+      }
     }
 
     @media (min-width: 1024px) {
-      .contact-grid {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      .contact-section {
+        padding: 8rem 4rem;
+      }
+
+      .contact-container {
+        max-width: 1600px;
+      }
+    }
+
+    @media (min-width: 1536px) {
+      .contact-section {
+        padding: 8rem 6rem;
+      }
+
+      .contact-container {
+        max-width: 1800px;
       }
     }
   `]

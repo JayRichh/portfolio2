@@ -14,7 +14,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
     .skeleton {
       position: relative;
       overflow: hidden;
-      background: oklch(var(--muted) / 0.3);
+      background: hsl(var(--muted) / 0.3);
       border-radius: 0.5rem;
 
       &.skeleton-circle {
@@ -31,7 +31,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
       background: linear-gradient(
         90deg,
         transparent 0%,
-        oklch(var(--muted) / 0.5) 50%,
+        hsl(var(--muted) / 0.5) 50%,
         transparent 100%
       );
       animation: shimmer 1.5s infinite;

@@ -38,10 +38,10 @@ import { SkeletonLoaderComponent } from '@shared/components/ui/skeleton-loader/s
     `,
     styles: [`
     .donut-chart-container {
-      background: oklch(var(--card));
+      background: hsl(var(--card));
       border-radius: var(--radius);
       padding: 1.5rem;
-      border: 1px solid oklch(var(--border) / 0.5);
+      border: 1px solid hsl(var(--border) / 0.5);
       display: flex;
       flex-direction: column;
       height: 100%;
