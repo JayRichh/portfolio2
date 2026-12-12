@@ -23,7 +23,7 @@ import { techCategories } from '@data/techCategories';
               <span>Filter by Technology</span>
               @if (selectedTech.length > 0) {
                 <span
-                  class="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground"
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-sm text-primary-foreground"
                   >
                   {{ selectedTech.length }}
                 </span>

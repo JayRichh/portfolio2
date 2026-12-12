@@ -41,7 +41,7 @@ import { ProjectService } from '../../../core/services/project.service';
                 <button
                   type="button"
                   aria-label="Live Demo"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-95"
+                  class="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-95"
                   (click)="openLink($event, project.liveUrl)"
                   >
                   <span class="hidden xs:inline">Live Demo</span>
@@ -57,7 +57,7 @@ import { ProjectService } from '../../../core/services/project.service';
                 <button
                   type="button"
                   aria-label="Repository"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground transition-all hover:bg-secondary/80 active:scale-95"
+                  class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground transition-all hover:bg-secondary/80 active:scale-95"
                   (click)="openLink($event, project.repoUrl)"
                   >
                   <span class="hidden xs:inline">Repository</span>
@@ -71,7 +71,7 @@ import { ProjectService } from '../../../core/services/project.service';
               <button
                   type="button"
                   aria-label="Details"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
+                  class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
                 (click)="onProjectSelect()"
                 >
                 <span class="hidden xs:inline">Details</span>
@@ -89,7 +89,7 @@ import { ProjectService } from '../../../core/services/project.service';
           <h2 class="mb-2 line-clamp-1 text-xl font-semibold text-foreground">
             <a [routerLink]="['/code', project.slug]" (click)="$event.stopPropagation()" class="hover:text-primary-text transition-colors">{{ project.title }}</a>
           </h2>
-          <p class="mb-4 line-clamp-2 text-sm text-muted-foreground flex-1">
+          <p class="mb-4 line-clamp-2 text-base text-muted-foreground flex-1">
             {{ project.description }}
           </p>
     
@@ -102,7 +102,7 @@ import { ProjectService } from '../../../core/services/project.service';
             }
             @if (remainingTechCount > 0) {
               <span
-                class="inline-flex items-center px-3 py-1.5 text-xs text-muted-foreground"
+                class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground"
                 >
                 +{{ remainingTechCount }} more
               </span>
