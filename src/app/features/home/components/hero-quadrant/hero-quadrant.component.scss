@@ -371,3 +371,15 @@
   outline: 2px solid hsl(var(--primary));
   outline-offset: 4px;
 }
+
+.hero-nav-link:focus-visible,
+.hero-contact-link:focus-visible,
+.social-icon:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.hero-nav-link:focus-visible::after {
+  width: 100%;
+}
