@@ -150,4 +150,14 @@
   text-align: center;
 }
 
+.canvas-toggle { display: none; }
+
+@media (max-width: 639.98px) {
+  .canvas-toggle { display: inline-flex; white-space: normal; }
+  .canvas-hint { display: none; }
+  .canvas-section:not(.expanded) {
+    .canvas-container, .canvas-controls { display: none; }
+  }
+}
+
 .ml-2 { margin-left: 0.5rem; }
