@@ -98,16 +98,11 @@ export class CodePageComponent implements OnInit, OnDestroy {
 
     if (hasState) {
       this.projectService.markReturnNavigation();
-      this.mounted.set(true);
-      this.isLoading.set(false);
     } else {
       this.projectService.markFreshNavigation();
-      this.isLoading.set(true);
-      setTimeout(() => {
-        this.mounted.set(true);
-        this.isLoading.set(false);
-      }, CODE_CONSTANTS.LOADING.INITIAL_DELAY);
     }
+    this.mounted.set(true);
+    this.isLoading.set(false);
 
     this.projectService.preloadTopImages(6);
   }
