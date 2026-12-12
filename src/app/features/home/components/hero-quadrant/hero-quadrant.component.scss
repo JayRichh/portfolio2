@@ -60,6 +60,21 @@
   white-space: nowrap;
 }
 
+.hero-role {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: hsl(var(--muted-foreground));
+}
+
+.hero-contact-link {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Hero Navigation - Top Right Quadrant */
 .hero-nav {
   display: flex;
