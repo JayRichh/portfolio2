@@ -9,7 +9,7 @@ import { Project } from '@data/projectData';
     @if (project) {
       <header class="project-hero">
         <div class="hero-media" (click)="imageClick.emit()">
-          <img [src]="project.imgUrl" [alt]="project.title" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
+          <img [src]="project.heroImgUrl ?? project.imgUrl" [alt]="project.title" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />
           <div class="hero-scrim"></div>
         </div>
         <div class="hero-content">

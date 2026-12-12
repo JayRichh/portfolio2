@@ -37,6 +37,7 @@ export interface Project {
   slug: string;
   description: string;
   imgUrl: string;
+  heroImgUrl?: string;
   repoUrl: string;
   liveUrl: string;
   details: ProjectDetail;
@@ -197,6 +198,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "AmpSize",
     description: "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia.",
     imgUrl: "/images/ampsize-home.jpg",
+    heroImgUrl: "/images/ampsize-home.webp",
     repoUrl: "",
     liveUrl: "https://ampsize.nz",
     updatedAt: "2026-10-14",
@@ -293,6 +295,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Web Portfolio",
     description: "Personal portfolio site I keep rebuilding to test new patterns. Screenshots here are from the original React build; the live site has been through several rewrites since.",
     imgUrl: "/images/main1.jpg",
+    heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio2",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2026-04-30",
@@ -569,6 +572,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Business website for garage screen door installation with interactive gallery, form handling, and SEO optimizations built with Next.js 15.",
     imgUrl: "/images/eweb4.jpg",
+    heroImgUrl: "/images/eweb4.webp",
     repoUrl: "",
     liveUrl: "https://elitescreens.co.nz",
     updatedAt: "2025-06-04",
@@ -673,6 +677,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Collection of developer utilities built with vanilla Web Components, showcasing modern web development without framework dependencies",
     imgUrl: "/images/toolimg2.jpg",
+    heroImgUrl: "/images/toolimg2.webp",
     repoUrl: "https://github.com/JayRichh/jayrichh.github.io",
     liveUrl: "https://jayrichh.github.io/",
     updatedAt: "2026-01-20",
@@ -855,6 +860,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Interactive 3D hiking trail platform with topographical mapping, trail details, and community features built with Vue 3, .NET Core, and Mapbox GL",
     imgUrl: "/images/trek1.jpg",
+    heroImgUrl: "/images/trek1.webp",
     repoUrl: "",
     liveUrl: "https://trekk-seven.vercel.app",
     updatedAt: "2025-04-10",
@@ -1048,6 +1054,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Digital platform for NZ motorcycle tours using Vue, Supabase and server-side caching. Focused on performance and progressive enhancement.",
     imgUrl: "/images/encompass-hero.jpg",
+    heroImgUrl: "/images/encompass-hero.webp",
     repoUrl: "https://github.com/JayRichh",
     liveUrl: "https://encompasstours.co.nz",
     updatedAt: "2024-11-19",
@@ -1339,6 +1346,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Steam screenshot management platform with integrated gallery organization and canvas editing. Features seamless Steam authentication, real-time data fetch, and collage creation tools.",
     imgUrl: "/images/steam4.jpg",
+    heroImgUrl: "/images/steam4.webp",
     repoUrl: "https://github.com/JayRichh/steamshare",
     liveUrl: "https://steamshare.net",
     updatedAt: "2024-11-22",
@@ -1793,6 +1801,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Interactive map visualization of holiday houses using Mapbox GL and custom UI components",
     imgUrl: "/images/map3.jpg",
+    heroImgUrl: "/images/map3.webp",
     repoUrl: "https://codepen.io/JayRichh/pen/xxNRWpK",
     liveUrl: "https://codepen.io/JayRichh/full/xxNRWpK",
     updatedAt: "2024-11-17",
@@ -1885,6 +1894,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Simple business website built while learning Vue3 and TypeScript fundamentals",
     imgUrl: "/images/otf-vue1.jpg",
+    heroImgUrl: "/images/otf-vue1.webp",
     repoUrl: "https://github.com/JayRichh/otf-vue",
     liveUrl: "http://otf-vue.vercel.app",
     updatedAt: "2024-01-25",
@@ -2264,6 +2274,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Wardrobe management app exploring AI integration and multi-tenant architecture",
     imgUrl: "/images/restyled1.jpg",
+    heroImgUrl: "/images/restyled1.webp",
     repoUrl: "https://github.com/JayRichh/",
     liveUrl: "https://restyled.app",
     updatedAt: "2024-10-13",
@@ -2360,6 +2371,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Basic audio visualization experiments built while learning Web Audio API and Vue3",
     imgUrl: "/images/v2.jpg",
+    heroImgUrl: "/images/v2.webp",
     repoUrl: "https://github.com/JayRichh/v-2",
     liveUrl: "",
     updatedAt: "2024-09-10",
@@ -2548,6 +2560,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Basic time tracking tool built while learning React hooks and charts. Helps track coding time and project progress.",
     imgUrl: "/images/devmap-logo.jpg",
+    heroImgUrl: "/images/devmap-logo.webp",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2024-08-10",
@@ -2639,6 +2652,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
       "3D graphics and game dev testing environment built with Three.js",
     repoUrl: "https://github.com/JayRichh/axiom",
     imgUrl: "/images/axiom-1.jpg",
+    heroImgUrl: "/images/axiom-1.webp",
     liveUrl: "",
     updatedAt: "2024-11-15",
     details: {
@@ -3052,6 +3066,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Learning projects from The Odin Project's full-stack curriculum. From basic HTML to full-stack applications.",
     imgUrl: "/images/top10.jpg",
+    heroImgUrl: "/images/top10.webp",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2023-01-01",
@@ -3319,6 +3334,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Personal portfolio built with Next.js 15, featuring interactive mindmap visualization and dynamic project Works",
     imgUrl: "/images/main1.jpg",
+    heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2024-11-18",

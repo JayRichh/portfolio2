@@ -39,7 +39,7 @@ export class ProjectDetailViewComponent {
 
   readonly lightboxImages = computed<LightboxImage[]>(() => {
     if (!this.project) return [];
-    const images: LightboxImage[] = [{ src: this.project.imgUrl, alt: this.project.title }];
+    const images: LightboxImage[] = [{ src: this.project.heroImgUrl ?? this.project.imgUrl, alt: this.project.title }];
     this.project.details.features.forEach(f => f.image && images.push({ src: f.image, alt: f.title }));
     this.project.details.challenges.forEach(c => c.image && images.push({ src: c.image, alt: c.title }));
     this.project.details.learnings.forEach(l => l.points.forEach(p => p.image && images.push({ src: p.image, alt: p.text })));
