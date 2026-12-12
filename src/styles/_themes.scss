@@ -1,10 +1,19 @@
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  size-adjust: 113.4%;
+  ascent-override: 85.4%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+
 // Theme System - Three distinct themes with dark/light modes
 // Based on HSL color system for easy manipulation
 
 @layer base {
   /* Default Theme: Earthy Luxe */
   :root {
-    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: "Montserrat", "Montserrat Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-heading: var(--font-sans);
 
     /* Modern Nude Palette - Champagne/Cream Dominance */
@@ -92,7 +101,7 @@
 
   /* Classic Green Theme */
   :root.theme-classic {
-    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: "Montserrat", "Montserrat Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-heading: var(--font-sans);
 
     --background: 0 0% 96%;
@@ -171,7 +180,7 @@
 
   /* Desert Warmth Theme */
   :root.theme-desert {
-    --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-sans: "Montserrat", "Montserrat Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-heading: var(--font-sans);
 
     --background: 43 73% 95%;
