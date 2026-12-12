@@ -1,6 +1,5 @@
 import { SitemapStream, streamToPromise, EnumChangefreq } from 'sitemap';
 import { createWriteStream, writeFileSync } from 'fs';
-import { execFileSync } from 'child_process';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { projectData } from '../src/app/data/projectData';
@@ -21,26 +20,23 @@ const PRERENDER_PATH = resolve(__dirname, '../prerender-routes.txt');
 
 const newestProject = projectData.map(p => p.updatedAt).filter(Boolean).sort().at(-1);
 
-function gitDate(...paths: string[]): string | undefined {
-  try {
-    if (execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true') return undefined;
-    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...paths], { encoding: 'utf8' }).trim();
-    return out || undefined;
-  } catch {
-    return undefined;
-  }
-}
+const pageUpdatedAt = {
+  home: '2026-12-12',
+  about: '2026-12-12',
+  work: '2026-12-12',
+  contact: '2026-12-12'
+};
 
 function latest(...dates: (string | undefined)[]): string | undefined {
   return dates.filter((d): d is string => !!d).map(d => new Date(d).toISOString()).sort().at(-1);
 }
 
 const staticRoutes: RouteEntry[] = [
-  { url: '/', changefreq: EnumChangefreq.WEEKLY, priority: 1.0, lastmod: latest(newestProject, gitDate('src/app/features/home')) },
-  { url: '/about', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: gitDate('src/app/features/about') },
+  { url: '/', changefreq: EnumChangefreq.WEEKLY, priority: 1.0, lastmod: latest(newestProject, pageUpdatedAt.home) },
+  { url: '/about', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.about },
   { url: '/code', changefreq: EnumChangefreq.WEEKLY, priority: 0.9, lastmod: newestProject },
-  { url: '/work', changefreq: EnumChangefreq.MONTHLY, priority: 0.7, lastmod: gitDate('src/app/features/work', 'src/app/data/workProjects.ts') },
-  { url: '/contact', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: gitDate('src/app/features/contact') }
+  { url: '/work', changefreq: EnumChangefreq.MONTHLY, priority: 0.7, lastmod: pageUpdatedAt.work },
+  { url: '/contact', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.contact }
 ];
 
 const projectRoutes: RouteEntry[] = projectData.map(p => ({
