@@ -9,13 +9,11 @@ import { trigger, transition, style, animate } from '@angular/animations';
     <section class="relative flex min-h-screen items-center justify-center overflow-hidden bg-background">
       <div class="relative z-10 flex flex-col items-center px-4 text-center">
         <h1
-          @fadeInUp
-          class="mb-6 bg-gradient-to-r from-foreground via-foreground/90 to-foreground/80 bg-clip-text text-5xl font-bold text-transparent sm:text-7xl md:text-8xl lg:text-9xl pb-2 hover:underline underline-offset-8 decoration-2 decoration-primary"
+          class="mb-6 text-5xl font-bold text-foreground sm:text-7xl md:text-8xl lg:text-9xl pb-2"
         >
-          Feature Showcase
+          Work experience
         </h1>
         <p
-          @fadeInUp
           class="mb-12 max-w-2xl text-lg text-muted-foreground sm:text-xl"
         >
           Explore a few professional work and side projects
@@ -25,11 +23,10 @@ import { trigger, transition, style, animate } from '@angular/animations';
           type="button"
           (click)="scrollToProjects()"
           class="group flex flex-col items-center gap-3 rounded-lg px-6 py-3 transition-all hover:bg-accent"
-          aria-label="Scroll to projects"
         >
           <span class="text-sm font-medium text-foreground">Scroll to explore</span>
           <svg
-            class="h-6 w-6 animate-bounce text-primary"
+            class="h-6 w-6 animate-bounce text-primary-text"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -62,6 +59,12 @@ import { trigger, transition, style, animate } from '@angular/animations';
 
     .animate-bounce {
       animation: bounce 2s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-bounce {
+        animation: none;
+      }
     }
   `],
     changeDetection: ChangeDetectionStrategy.Eager,

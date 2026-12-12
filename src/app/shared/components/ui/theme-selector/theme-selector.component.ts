@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy, HostListener } from '@angular/core';
 
 import { ThemeService, type Theme, type Mode } from '@core/services/theme.service';
 
@@ -27,6 +27,11 @@ export class ThemeSelectorComponent {
     { value: 'classic-green', label: 'Classic Green', color: 'hsl(158, 55%, 45%)' },
     { value: 'desert-warmth', label: 'Desert Warmth', color: 'hsl(24, 54%, 45%)' }
   ];
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isOpen()) this.closeDropdown();
+  }
 
   toggleDropdown(): void {
     this.isOpen.set(!this.isOpen());

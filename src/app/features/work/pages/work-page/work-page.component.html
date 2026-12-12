@@ -1,5 +1,5 @@
 <div class="work-page">
-  <div class="scroll-progress" [style.width.%]="scrollProgress()"></div>
+  <div class="scroll-progress" [style.transform]="'scaleX(' + scrollProgress() / 100 + ')'"></div>
   <app-hero-section />
 
   @for (project of projects; track project; let i = $index) {
@@ -42,6 +42,9 @@
                       <h2 class="project-title" [ngClass]="getProjectTitleClass(project.title)">
                         {{ project.title }}
                       </h2>
+                      @if (updated.get(project.title); as date) {
+                        <p class="project-updated">Updated {{ date }}</p>
+                      }
                       <p class="project-description">
                         {{ project.description }}
                       </p>

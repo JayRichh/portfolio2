@@ -1,11 +1,12 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { SafeHtml } from '@angular/platform-browser';
 
 export interface ExploreNavLink {
   readonly label: string;
   readonly route: string;
-  readonly icon: string;
+  readonly icon: string | SafeHtml;
   readonly variant: 'primary' | 'secondary' | 'tertiary';
   readonly onClick?: (event: Event) => void;
 }

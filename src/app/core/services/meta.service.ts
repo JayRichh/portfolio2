@@ -18,7 +18,7 @@ export interface PageMetadata {
 
 import { SITE_URL as BASE_URL } from '../site-url';
 const DEFAULT_TITLE = 'Jayden Richardson | Full Stack Web Developer';
-const DEFAULT_DESCRIPTION = 'Full Stack Web Developer specializing in Angular, React, TypeScript, and modern web technologies. Explore my portfolio of interactive web applications, development tools, and technical resources.';
+const DEFAULT_DESCRIPTION = 'Full Stack Web Developer building enterprise applications with Vue, React, Angular and .NET. Explore my portfolio of interactive web applications, development tools, and technical resources.';
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const NOINDEX_ROBOTS = 'noindex, follow';
@@ -57,9 +57,11 @@ export class MetaService {
     if (ogImage === DEFAULT_IMAGE) {
       this.meta.updateTag({ property: 'og:image:width', content: '1200' });
       this.meta.updateTag({ property: 'og:image:height', content: '630' });
+      this.meta.updateTag({ property: 'og:image:type', content: 'image/png' });
     } else {
       this.meta.removeTag("property='og:image:width'");
       this.meta.removeTag("property='og:image:height'");
+      this.meta.removeTag("property='og:image:type'");
     }
 
     this.meta.updateTag({ name: 'twitter:title', content: twitterTitle });

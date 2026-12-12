@@ -16,7 +16,7 @@ import { CODE_CONSTANTS } from '../../constants/code.constants';
 ],
     template: `
     <div class="min-h-screen bg-background pt-24 md:pt-32">
-      <div class="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <div class="container mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:px-8">
         <header class="mb-8 text-center">
           <h1 class="mb-4 text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
             Projects
@@ -98,16 +98,11 @@ export class CodePageComponent implements OnInit, OnDestroy {
 
     if (hasState) {
       this.projectService.markReturnNavigation();
-      this.mounted.set(true);
-      this.isLoading.set(false);
     } else {
       this.projectService.markFreshNavigation();
-      this.isLoading.set(true);
-      setTimeout(() => {
-        this.mounted.set(true);
-        this.isLoading.set(false);
-      }, CODE_CONSTANTS.LOADING.INITIAL_DELAY);
     }
+    this.mounted.set(true);
+    this.isLoading.set(false);
 
     this.projectService.preloadTopImages(6);
   }

@@ -41,6 +41,8 @@
       <app-theme-selector></app-theme-selector>
 
       <button
+        #menuToggle
+        type="button"
         (click)="toggleMobileMenu()"
         class="mobile-menu-toggle"
         [class.open]="mobileMenuOpen()"
@@ -58,9 +60,9 @@
   </div>
 </header>
 
-@if (mobileMenuOpen()) {
-  <div
+<div
     class="mobile-drawer-overlay"
+    [hidden]="!mobileMenuOpen()"
     (click)="closeMobileMenu()"
     >
     <div class="mobile-drawer-backdrop"></div>
@@ -84,4 +86,3 @@
       </nav>
     </div>
   </div>
-}

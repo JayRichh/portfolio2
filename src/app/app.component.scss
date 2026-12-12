@@ -1,5 +1,10 @@
 // Component-specific styles
 
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
 .site-footer {
   padding: 2rem 1rem;
   text-align: center;

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, signal, afterNextRender, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, ChangeDetectionStrategy } from '@angular/core';
 
 import { trigger, transition, style, animate } from '@angular/animations';
 import { TechBadgeComponent } from './tech-badge.component';
@@ -8,7 +8,6 @@ import { techCategories } from '@data/techCategories';
     selector: 'app-filter-section',
     imports: [TechBadgeComponent],
     template: `
-    @if (mounted()) {
       <div class="sticky top-0 z-20 bg-background/95 backdrop-blur-sm pb-6 pt-4">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="relative" #dropdownContainer>
@@ -16,6 +15,7 @@ import { techCategories } from '@data/techCategories';
               type="button"
               class="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/50 hover:bg-card/80"
               (click)="toggleDropdown()"
+              [attr.aria-expanded]="isDropdownOpen"
               >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
@@ -23,7 +23,7 @@ import { techCategories } from '@data/techCategories';
               <span>Filter by Technology</span>
               @if (selectedTech.length > 0) {
                 <span
-                  class="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground"
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-sm text-primary-foreground"
                   >
                   {{ selectedTech.length }}
                 </span>
@@ -99,7 +99,6 @@ import { techCategories } from '@data/techCategories';
           </div>
         }
       </div>
-    }
     `,
     styles: [`
     :host {
@@ -137,24 +136,21 @@ export class FilterSectionComponent {
   @Output() dropdownOpenChange = new EventEmitter<boolean>();
   @Output() sortChange = new EventEmitter<boolean>();
 
-  readonly mounted = signal(false);
   readonly techCategories = techCategories;
   readonly categoryKeys = Object.keys(techCategories);
-
-  constructor() {
-    afterNextRender(() => {
-      this.mounted.set(true);
-    });
-  }
 
   @HostListener('document:mousedown', ['$event'])
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-    const dropdown = document.querySelector('[class*="dropdown"]');
 
     if (this.isDropdownOpen && !target.closest('app-filter-section')) {
       this.dropdownOpenChange.emit(false);
     }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.isDropdownOpen) this.dropdownOpenChange.emit(false);
   }
 
   toggleDropdown(): void {
@@ -177,7 +173,7 @@ export class FilterSectionComponent {
     const baseClasses = 'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-all';
 
     if (this.sortByRecent) {
-      return `${baseClasses} border-primary bg-primary/10 text-primary`;
+      return `${baseClasses} border-primary bg-primary/10 text-primary-text`;
     }
 
     return `${baseClasses} border-border bg-card text-foreground hover:border-primary/50`;

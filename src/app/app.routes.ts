@@ -3,9 +3,9 @@ import { RouteMeta } from './core/models/page-metadata.model';
 
 const homeMeta: RouteMeta = {
   meta: {
-    description: 'Full stack web developer specializing in Angular, React, TypeScript, and modern web technologies. View my projects and experience.',
+    description: 'Full stack web developer building enterprise applications with Vue, React, Angular and .NET. View my projects and experience.',
     ogTitle: 'Jayden Richardson - Full Stack Developer',
-    ogDescription: 'Experienced full stack developer building modern web applications with Angular, React, and Node.js',
+    ogDescription: 'Full stack developer building enterprise applications with Vue, React, Angular and .NET',
     canonical: '/'
   }
 };
@@ -15,7 +15,7 @@ const aboutMeta: RouteMeta = {
     title: 'About',
     description: 'Learn about my journey as a full stack developer, tech stack expertise, and professional experience in modern web development.',
     ogTitle: 'About Jayden Richardson',
-    ogDescription: 'Full stack developer with expertise in Angular, React, Node.js, and cloud technologies',
+    ogDescription: 'Full stack developer working with Vue, React, Angular and .NET',
     canonical: '/about'
   },
   breadcrumbs: [
@@ -28,7 +28,7 @@ const aboutMeta: RouteMeta = {
 const codeMeta: RouteMeta = {
   meta: {
     title: 'Projects',
-    description: 'Web development projects showcasing Angular, React, TypeScript, and various modern web technologies.',
+    description: 'Web development projects built with Vue, React, Angular, .NET and other web technologies.',
     ogTitle: 'Code Projects - Jayden Richardson',
     ogDescription: 'Browse my web development project portfolio',
     canonical: '/code'

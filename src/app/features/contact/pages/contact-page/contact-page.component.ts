@@ -49,7 +49,7 @@ import { ContactFormComponent } from '@shared/components/feature/contact-form/co
     }
 
     .contact-email a {
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
       text-decoration: underline;
       text-underline-offset: 4px;
     }

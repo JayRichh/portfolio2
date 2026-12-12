@@ -40,9 +40,15 @@
   }
 }
 
+.field-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+}
+
 .error-message {
-  font-size: 0.75rem;
-  color: hsl(var(--destructive));
+  font-size: 0.875rem;
+  color: hsl(var(--destructive-text));
   font-weight: 500;
   margin-top: -0.25rem;
 }
@@ -78,13 +84,13 @@
 
   &.success {
     background: hsl(var(--primary) / 0.1);
-    color: hsl(var(--primary));
+    color: hsl(var(--primary-text));
     border: 1px solid hsl(var(--primary) / 0.2);
   }
 
   &.error {
     background: hsl(var(--destructive) / 0.1);
-    color: hsl(var(--destructive));
+    color: hsl(var(--destructive-text));
     border: 1px solid hsl(var(--destructive) / 0.2);
   }
 }

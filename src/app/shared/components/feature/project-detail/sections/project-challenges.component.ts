@@ -23,7 +23,7 @@ import { ChallengeDetail } from '@data/projectData';
                 <p class="challenge-text">{{ challenge.text }}</p>
                 @if (challenge.image) {
                   <figure class="challenge-image" (click)="imageClick.emit(challenge.image)">
-                    <img [src]="challenge.image" [alt]="challenge.title" loading="lazy" />
+                    <img [src]="challenge.image" [alt]="challenge.title" width="1280" height="720" loading="lazy" decoding="async" />
                   </figure>
                 }
               </div>
@@ -48,11 +48,11 @@ import { ChallengeDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .challenge-list {
       list-style: none;
@@ -81,9 +81,9 @@ import { ChallengeDetail } from '@data/projectData';
       display: grid;
       place-items: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
+      font-size: 0.9375rem;
       font-weight: 600;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
       background: hsl(var(--primary) / 0.1);
       border: 1px solid hsl(var(--primary) / 0.3);
     }
@@ -96,7 +96,7 @@ import { ChallengeDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .challenge-text {
-      font-size: 0.975rem;
+      font-size: 1rem;
       line-height: 1.65;
       color: hsl(var(--muted-foreground));
       margin: 0;

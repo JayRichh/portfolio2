@@ -14,13 +14,13 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
       border: 1px solid hsl(var(--border));
       background: hsl(var(--background));
       padding: 0.5rem 0.75rem;
-      font-size: 0.875rem;
+      font-size: 1rem;
       transition: all 0.15s;
 
       &:focus {
-        outline: none;
+        outline: 2px solid hsl(var(--ring));
+        outline-offset: 2px;
         border-color: hsl(var(--primary));
-        box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
       }
 
       &:disabled {

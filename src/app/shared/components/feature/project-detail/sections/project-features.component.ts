@@ -22,7 +22,7 @@ import { FeatureDetail } from '@data/projectData';
               </div>
               @if (feature.image) {
                 <figure class="feature-media" (click)="imageClick.emit(feature.image)">
-                  <img [src]="feature.image" [alt]="feature.title" loading="lazy" />
+                  <img [src]="feature.image" [alt]="feature.title" width="1280" height="720" loading="lazy" decoding="async" />
                 </figure>
               }
             </li>
@@ -46,11 +46,11 @@ import { FeatureDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .feature-list {
       list-style: none;
@@ -77,10 +77,10 @@ import { FeatureDetail } from '@data/projectData';
     .feature-text { display: flex; flex-direction: column; gap: 0.5rem; }
     .feature-index {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .feature-title {
       font-size: clamp(1.25rem, 1.8vw, 1.5rem);

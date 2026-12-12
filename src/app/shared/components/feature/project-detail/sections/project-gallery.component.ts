@@ -21,7 +21,7 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
               (click)="imageClick.emit(i)"
               [attr.aria-label]="'Open gallery image ' + (i + 1)"
               >
-              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" loading="lazy" />
+              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" width="1280" height="720" loading="lazy" decoding="async" />
             </button>
           }
         </div>
@@ -43,11 +43,11 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .gallery-mosaic {
       display: grid;

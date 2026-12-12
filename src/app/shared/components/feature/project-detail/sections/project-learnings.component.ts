@@ -59,11 +59,11 @@ import { LearningDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .learning-grid {
       display: grid;
@@ -101,14 +101,14 @@ import { LearningDetail } from '@data/projectData';
       grid-template-columns: 1.25rem 1fr;
       gap: 0.6rem;
       align-items: start;
-      font-size: 0.925rem;
+      font-size: 1rem;
       line-height: 1.55;
       color: hsl(var(--muted-foreground));
     }
     .check-icon {
       width: 1.1rem;
       height: 1.1rem;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
       margin-top: 0.15rem;
       flex-shrink: 0;
     }
@@ -119,8 +119,8 @@ import { LearningDetail } from '@data/projectData';
       padding: 0;
       background: none;
       border: none;
-      font-size: 0.8rem;
-      color: hsl(var(--primary));
+      font-size: 0.875rem;
+      color: hsl(var(--primary-text));
       text-decoration: underline;
       text-underline-offset: 2px;
       cursor: pointer;

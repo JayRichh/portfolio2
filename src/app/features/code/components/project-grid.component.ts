@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
-import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
+import { trigger, transition, style, animate } from '@angular/animations';
 import { Project } from '@data/projectData';
 import { ProjectCardComponent } from './project-card.component';
 import { ProjectCardSkeletonComponent } from './project-card-skeleton.component';
@@ -28,7 +28,7 @@ import { CODE_CONSTANTS } from '../constants/code.constants';
           <div
             class="col-span-full flex flex-col items-center justify-center py-16"
             >
-            <h3 class="text-xl font-semibold text-primary">
+            <h3 class="text-xl font-semibold text-primary-text">
               No Projects Found
             </h3>
             <p class="mt-2 text-muted-foreground">
@@ -36,13 +36,13 @@ import { CODE_CONSTANTS } from '../constants/code.constants';
             </p>
           </div>
         }
-        @for (project of filteredProjects; track trackByTitle($index, project)) {
+        @for (project of filteredProjects; track project.slug) {
           <app-project-card
             [class.project-card-wrapper]="shouldAnimate"
             [class.project-card-wrapper-no-anim]="!shouldAnimate"
             [@fadeInUp]="shouldAnimate ? '' : null"
             [project]="project"
-            [index]="0"
+            [priority]="$index < 3"
             (selectProject)="onSelectProject($event)"
             />
         }
@@ -68,16 +68,6 @@ import { CODE_CONSTANTS } from '../constants/code.constants';
   `],
     changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
-        trigger('listAnimation', [
-            transition('* => *', [
-                query(':enter', [
-                    style({ opacity: 0 }),
-                    stagger(50, [
-                        animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1 }))
-                    ])
-                ], { optional: true })
-            ])
-        ]),
         trigger('fadeInUp', [
             transition(':enter', [
                 style({ opacity: 0 }),
@@ -102,7 +92,4 @@ export class ProjectGridComponent {
     this.selectProject.emit(project);
   }
 
-  trackByTitle(index: number, project: Project): string {
-    return project.title;
-  }
 }

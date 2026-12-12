@@ -1,9 +1,10 @@
-import { Component, Input, Output, EventEmitter, HostListener, OnChanges, SimpleChanges, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, OnChanges, OnDestroy, SimpleChanges, inject, ChangeDetectionStrategy, ElementRef, viewChild } from '@angular/core';
 
 import { trigger, transition, style, animate } from '@angular/animations';
 import { Project } from '@data/projectData';
 import { ProjectDetailViewComponent } from '@shared/components/feature/project-detail/project-detail-view.component';
 import { BrowserPlatformService } from '@core/services/browser-platform.service';
+import { lockBodyScroll, unlockBodyScroll, trapTab } from '@shared/utils/overlay';
 
 @Component({
     selector: 'app-project-modal',
@@ -17,21 +18,29 @@ import { BrowserPlatformService } from '@core/services/browser-platform.service'
         >
         <div class="min-h-screen flex items-start justify-center p-4 sm:p-8" (click)="onBackdropClick($event)">
           <div
+            #dialog
             @slideUp
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="project.details.title"
             class="relative w-full max-w-7xl my-8 rounded-lg bg-card text-card-foreground shadow-2xl"
             (click)="$event.stopPropagation()"
+            (keydown)="onDialogKeydown($event)"
             >
-            <button
-              type="button"
-              class="absolute right-4 top-4 z-10 rounded-lg bg-background/80 p-2 text-foreground transition-all hover:bg-background"
-              (click)="close()"
-              aria-label="Close dialog"
-              >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 6 6 18"/>
-                <path d="m6 6 12 12"/>
-              </svg>
-            </button>
+            <div class="pointer-events-none sticky top-0 z-10 flex h-0 justify-end">
+              <button
+                #closeButton
+                type="button"
+                class="pointer-events-auto mr-4 mt-4 rounded-lg bg-background/80 p-2.5 text-foreground transition-all hover:bg-background"
+                (click)="close()"
+                aria-label="Close dialog"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"/>
+                  <path d="m6 6 12 12"/>
+                </svg>
+              </button>
+            </div>
             <app-project-detail-view [project]="project" mode="modal" />
           </div>
         </div>
@@ -50,28 +59,40 @@ import { BrowserPlatformService } from '@core/services/browser-platform.service'
         ])
     ]
 })
-export class ProjectModalComponent implements OnChanges {
+export class ProjectModalComponent implements OnChanges, OnDestroy {
   @Input() project: Project | null = null;
   @Input() isOpen = false;
   @Output() closeEvent = new EventEmitter<void>();
 
   private readonly platform = inject(BrowserPlatformService);
-  private scrollY = 0;
+  private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
+  private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
+  private locked = false;
+  private returnFocus: HTMLElement | null = null;
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isOpen']) {
-      if (this.isOpen) this.lockScroll();
-      else this.unlockScroll();
+      if (this.isOpen) this.open();
+      else this.release();
     }
   }
 
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (this.isOpen) this.close();
+  ngOnDestroy(): void {
+    this.release();
+  }
+
+  @HostListener('window:keydown.escape', ['$event'])
+  onEscape(event: Event): void {
+    if (this.isOpen && !event.defaultPrevented) this.close();
+  }
+
+  onDialogKeydown(event: KeyboardEvent): void {
+    const dialog = this.dialog()?.nativeElement;
+    if (dialog) trapTab(event, dialog);
   }
 
   close(): void {
-    this.unlockScroll();
+    this.release();
     this.closeEvent.emit();
   }
 
@@ -79,21 +100,21 @@ export class ProjectModalComponent implements OnChanges {
     if (event.target === event.currentTarget) this.close();
   }
 
-  private lockScroll(): void {
-    if (!this.platform.isBrowser) return;
-    this.scrollY = this.platform.viewport.scrollY();
-    const body = this.platform.document.body;
-    body.style.position = 'fixed';
-    body.style.top = `-${this.scrollY}px`;
-    body.style.width = '100%';
+  private open(): void {
+    if (!this.platform.isBrowser || this.locked) return;
+    this.locked = true;
+    const doc = this.platform.document;
+    this.returnFocus = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
+    lockBodyScroll(doc);
+    setTimeout(() => this.closeButton()?.nativeElement.focus({ preventScroll: true }));
   }
 
-  private unlockScroll(): void {
-    if (!this.platform.isBrowser) return;
-    const body = this.platform.document.body;
-    body.style.position = '';
-    body.style.top = '';
-    body.style.width = '';
-    this.platform.raf(() => this.platform.viewport.scrollTo({ top: this.scrollY, behavior: 'instant' as ScrollBehavior }));
+  private release(): void {
+    if (!this.locked) return;
+    this.locked = false;
+    unlockBodyScroll(this.platform.document);
+    const target = this.returnFocus;
+    this.returnFocus = null;
+    this.platform.raf(() => target?.focus({ preventScroll: true }));
   }
 }
