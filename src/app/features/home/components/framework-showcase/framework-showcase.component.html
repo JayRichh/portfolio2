@@ -19,7 +19,7 @@
                   [href]="'/code/' + project.slug"
                   class="project-item"
                   #projectItem
-                  [attr.data-img]="project.imgUrl"
+                  [attr.data-img]="toWebp(project.imgUrl)"
                   (click)="onProjectClick($event, project)"
                   (mouseenter)="onProjectHover(project, $event)"
                   (mousemove)="onProjectMove($event)"
