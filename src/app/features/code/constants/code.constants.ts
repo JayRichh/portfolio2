@@ -4,7 +4,6 @@ export const CODE_CONSTANTS = {
     GITHUB: 'https://github.com/JayRichh',
   },
   LOADING: {
-    INITIAL_DELAY: 300,
     PRELOAD_IMAGE_COUNT: 6,
   },
   GRID_BREAKPOINTS: {
