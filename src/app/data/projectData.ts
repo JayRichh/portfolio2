@@ -196,7 +196,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "AmpSize",
     description: "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia.",
-    imgUrl: "/images/ampsize-home.webp",
+    imgUrl: "/images/ampsize-home.jpg",
     repoUrl: "",
     liveUrl: "https://ampsize.nz",
     updatedAt: "2026-10-14",
@@ -292,7 +292,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "Web Portfolio",
     description: "Personal portfolio site I keep rebuilding to test new patterns. Screenshots here are from the original React build; the live site has been through several rewrites since.",
-    imgUrl: "/images/main1.webp",
+    imgUrl: "/images/main1.jpg",
     repoUrl: "https://github.com/JayRichh/portfolio2",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2026-04-30",
@@ -568,7 +568,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Elite Garage Screens",
     description:
       "Business website for garage screen door installation with interactive gallery, form handling, and SEO optimizations built with Next.js 15.",
-    imgUrl: "/images/eweb4.webp",
+    imgUrl: "/images/eweb4.jpg",
     repoUrl: "",
     liveUrl: "https://elitescreens.co.nz",
     updatedAt: "2025-06-04",
@@ -672,7 +672,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Web Tools",
     description:
       "Collection of developer utilities built with vanilla Web Components, showcasing modern web development without framework dependencies",
-    imgUrl: "/images/toolimg2.webp",
+    imgUrl: "/images/toolimg2.jpg",
     repoUrl: "https://github.com/JayRichh/jayrichh.github.io",
     liveUrl: "https://jayrichh.github.io/",
     updatedAt: "2026-01-20",
@@ -854,7 +854,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Trekk",
     description:
       "Interactive 3D hiking trail platform with topographical mapping, trail details, and community features built with Vue 3, .NET Core, and Mapbox GL",
-    imgUrl: "/images/trek1.webp",
+    imgUrl: "/images/trek1.jpg",
     repoUrl: "",
     liveUrl: "https://trekk-seven.vercel.app",
     updatedAt: "2025-04-10",
@@ -1047,7 +1047,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Encompass Travel",
     description:
       "Digital platform for NZ motorcycle tours using Vue, Supabase and server-side caching. Focused on performance and progressive enhancement.",
-    imgUrl: "/images/encompass-hero.webp",
+    imgUrl: "/images/encompass-hero.jpg",
     repoUrl: "https://github.com/JayRichh",
     liveUrl: "https://encompasstours.co.nz",
     updatedAt: "2024-11-19",
@@ -1338,7 +1338,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "SteamShare",
     description:
       "Steam screenshot management platform with integrated gallery organization and canvas editing. Features seamless Steam authentication, real-time data fetch, and collage creation tools.",
-    imgUrl: "/images/steam4.webp",
+    imgUrl: "/images/steam4.jpg",
     repoUrl: "https://github.com/JayRichh/steamshare",
     liveUrl: "https://steamshare.net",
     updatedAt: "2024-11-22",
@@ -1792,7 +1792,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Holiday House Map",
     description:
       "Interactive map visualization of holiday houses using Mapbox GL and custom UI components",
-    imgUrl: "/images/map3.webp",
+    imgUrl: "/images/map3.jpg",
     repoUrl: "https://codepen.io/JayRichh/pen/xxNRWpK",
     liveUrl: "https://codepen.io/JayRichh/full/xxNRWpK",
     updatedAt: "2024-11-17",
@@ -1884,7 +1884,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Off The Floor",
     description:
       "Simple business website built while learning Vue3 and TypeScript fundamentals",
-    imgUrl: "/images/otf-vue1.webp",
+    imgUrl: "/images/otf-vue1.jpg",
     repoUrl: "https://github.com/JayRichh/otf-vue",
     liveUrl: "http://otf-vue.vercel.app",
     updatedAt: "2024-01-25",
@@ -2263,7 +2263,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Restyled 2.0",
     description:
       "Wardrobe management app exploring AI integration and multi-tenant architecture",
-    imgUrl: "/images/restyled1.webp",
+    imgUrl: "/images/restyled1.jpg",
     repoUrl: "https://github.com/JayRichh/",
     liveUrl: "https://restyled.app",
     updatedAt: "2024-10-13",
@@ -2359,7 +2359,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "V2 - Audio Visualizer",
     description:
       "Basic audio visualization experiments built while learning Web Audio API and Vue3",
-    imgUrl: "/images/v2.webp",
+    imgUrl: "/images/v2.jpg",
     repoUrl: "https://github.com/JayRichh/v-2",
     liveUrl: "",
     updatedAt: "2024-09-10",
@@ -2547,7 +2547,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "DevMap",
     description:
       "Basic time tracking tool built while learning React hooks and charts. Helps track coding time and project progress.",
-    imgUrl: "/images/devmap-logo.webp",
+    imgUrl: "/images/devmap-logo.jpg",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2024-08-10",
@@ -2638,7 +2638,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "3D graphics and game dev testing environment built with Three.js",
     repoUrl: "https://github.com/JayRichh/axiom",
-    imgUrl: "/images/axiom-1.webp",
+    imgUrl: "/images/axiom-1.jpg",
     liveUrl: "",
     updatedAt: "2024-11-15",
     details: {
@@ -3051,7 +3051,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "The Odin Project",
     description:
       "Learning projects from The Odin Project's full-stack curriculum. From basic HTML to full-stack applications.",
-    imgUrl: "/images/top10.webp",
+    imgUrl: "/images/top10.jpg",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2023-01-01",
@@ -3318,7 +3318,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Portfolio Website",
     description:
       "Personal portfolio built with Next.js 15, featuring interactive mindmap visualization and dynamic project Works",
-    imgUrl: "/images/main1.webp",
+    imgUrl: "/images/main1.jpg",
     repoUrl: "https://github.com/JayRichh/portfolio",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2024-11-18",
