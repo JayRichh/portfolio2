@@ -1,4 +1,4 @@
-import { Component, signal, computed, OnInit, HostListener, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, computed, OnInit, HostListener, inject, DestroyRef, ChangeDetectionStrategy, ElementRef, viewChild, DOCUMENT } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
@@ -20,6 +20,8 @@ interface NavLink {
 export class HeaderComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
+  private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
 
   readonly mobileMenuOpen = signal(false);
   readonly currentRoute = signal<string>('');
@@ -68,11 +70,25 @@ export class HeaderComponent implements OnInit {
     });
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (!this.mobileMenuOpen()) return;
+    this.closeMobileMenu();
+    this.menuToggle()?.nativeElement.focus();
+  }
+
   toggleMobileMenu(): void {
-    this.mobileMenuOpen.set(!this.mobileMenuOpen());
+    if (this.mobileMenuOpen()) {
+      this.closeMobileMenu();
+      return;
+    }
+    this.mobileMenuOpen.set(true);
+    this.document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => this.document.querySelector<HTMLElement>('#mobile-menu a')?.focus());
   }
 
   closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+    this.document.documentElement.style.overflow = '';
   }
 }
