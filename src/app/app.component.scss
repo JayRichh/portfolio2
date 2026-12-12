@@ -1,1 +1,14 @@
 // Component-specific styles
+
+.site-footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  background: hsl(var(--background));
+  color: hsl(var(--muted-foreground));
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
