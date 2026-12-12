@@ -20,5 +20,5 @@ export interface JsonLdBreadcrumbItem {
 export interface RouteMeta {
   readonly meta: PageMetadata;
   readonly breadcrumbs?: readonly JsonLdBreadcrumbItem[];
-  readonly schema?: 'person' | 'website' | 'article';
+  readonly schema?: 'person' | 'website' | 'article' | 'profile';
 }

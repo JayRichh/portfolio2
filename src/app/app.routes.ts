@@ -21,7 +21,8 @@ const aboutMeta: RouteMeta = {
   breadcrumbs: [
     { name: 'Home', url: '/' },
     { name: 'About', url: '/about' }
-  ]
+  ],
+  schema: 'profile'
 };
 
 const codeMeta: RouteMeta = {
