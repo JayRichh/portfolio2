@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { DomSanitizer } from '@angular/platform-browser';
 import { projectsData } from '@data/workProjects';
 import { HeroSectionComponent } from '../../components/hero-section.component';
 import { TechBadgeComponent } from '@features/code/components/tech-badge.component';
@@ -15,6 +16,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
     styleUrl: './work-page.component.scss'
 })
 export class WorkPageComponent implements OnInit, OnDestroy {
+  private readonly sanitizer = inject(DomSanitizer);
   readonly projects = projectsData;
   readonly scrollProgress = signal(0);
 
@@ -22,19 +24,19 @@ export class WorkPageComponent implements OnInit, OnDestroy {
     {
       label: 'About Me',
       route: '/about',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      icon: this.sanitizer.bypassSecurityTrustHtml('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'),
       variant: 'primary'
     },
     {
       label: 'Projects',
       route: '/code',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      icon: this.sanitizer.bypassSecurityTrustHtml('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'),
       variant: 'secondary'
     },
     {
       label: 'Get In Touch',
       route: '/contact',
-      icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      icon: this.sanitizer.bypassSecurityTrustHtml('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'),
       variant: 'tertiary'
     }
   ];
@@ -66,16 +68,17 @@ export class WorkPageComponent implements OnInit, OnDestroy {
 
   getProjectTitleClass(title: string): string {
     const colorMap: Record<string, string> = {
+      'AmpSize': 'text-amber-700 dark:text-amber-400',
       'Checkpoint': 'text-indigo-600 dark:text-indigo-400',
       'SteamShare': 'text-blue-600 dark:text-blue-400',
       'CSS Battle': 'text-purple-600 dark:text-purple-400',
-      'Golf2Go': 'text-emerald-600 dark:text-emerald-400',
-      'Encompass Tours': 'text-teal-600 dark:text-teal-400',
-      'Riddlit': 'text-emerald-600 dark:text-emerald-400',
-      'Trekk': 'text-green-600 dark:text-green-400',
+      'Golf2Go': 'text-emerald-700 dark:text-emerald-400',
+      'Encompass Tours': 'text-teal-700 dark:text-teal-400',
+      'Riddlit': 'text-emerald-700 dark:text-emerald-400',
+      'Trekk': 'text-green-700 dark:text-green-400',
       'Elite Garage Screens': 'text-blue-600 dark:text-blue-400',
       'Next.js Template': 'text-violet-600 dark:text-violet-400',
-      'POE2 Tools': 'text-red-600 dark:text-red-400'
+      'POE2 Tools': 'text-red-700 dark:text-red-400'
     };
 
     return colorMap[title] || '';
