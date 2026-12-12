@@ -382,6 +382,12 @@
       letter-spacing: -0.025em;
     }
 
+    .project-updated {
+      margin-top: 0.5rem;
+      font-size: 0.9375rem;
+      color: hsl(var(--muted-foreground));
+    }
+
     @media (min-width: 640px) {
       .project-title {
         font-size: 3rem;

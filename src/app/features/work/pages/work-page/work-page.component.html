@@ -42,6 +42,9 @@
                       <h2 class="project-title" [ngClass]="getProjectTitleClass(project.title)">
                         {{ project.title }}
                       </h2>
+                      @if (updated.get(project.title); as date) {
+                        <p class="project-updated">Updated {{ date }}</p>
+                      }
                       <p class="project-description">
                         {{ project.description }}
                       </p>

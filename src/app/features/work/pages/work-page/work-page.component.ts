@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { projectsData } from '@data/workProjects';
+import { projectData } from '@data/projectData';
 import { HeroSectionComponent } from '../../components/hero-section.component';
 import { TechBadgeComponent } from '@features/code/components/tech-badge.component';
 import { ScrollIndicatorComponent } from '@features/about/components/scroll-indicator/scroll-indicator.component';
@@ -18,6 +19,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
 export class WorkPageComponent implements OnInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);
   readonly projects = projectsData;
+  readonly updated = new Map(projectData.map((p) => [p.title, new Date(p.updatedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })]));
   readonly scrollProgress = signal(0);
 
   readonly navLinks: ExploreNavLink[] = [
