@@ -5,6 +5,7 @@ import { Project } from '@data/projectData';
 import { TechBadgeComponent } from './tech-badge.component';
 import { CODE_CONSTANTS } from '../constants/code.constants';
 import { ProjectService } from '../../../core/services/project.service';
+import { toWebp } from '@shared/utils/webp';
 
 @Component({
     selector: 'app-project-card',
@@ -16,15 +17,15 @@ import { ProjectService } from '../../../core/services/project.service';
       >
       <div class="relative aspect-video w-full overflow-hidden bg-muted">
         <img
-          [src]="project.imgUrl"
+          [attr.loading]="priority ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="priority ? 'high' : null"
+          [src]="toWebp(project.imgUrl)"
           [alt]="project.title"
           class="h-full w-full object-cover"
           (load)="onImageLoad()"
           (error)="onImageError()"
           width="640"
           height="360"
-          [attr.loading]="priority ? 'eager' : 'lazy'"
-          [attr.fetchpriority]="priority ? 'high' : null"
           decoding="async"
           />
           @if (imageError()) {
@@ -125,6 +126,7 @@ export class ProjectCardComponent implements OnInit {
   @Output() selectProject = new EventEmitter<Project>();
 
   private readonly projectService = inject(ProjectService);
+  readonly toWebp = toWebp;
 
   readonly imageLoaded = signal(false);
   readonly imageError = signal(false);

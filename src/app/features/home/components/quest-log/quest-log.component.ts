@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { projectData } from '@data/projectData';
 import { sortProjectsByDate } from '@data/techUtils';
+import { toWebp } from '@shared/utils/webp';
 
 // WHEKO first (still being built), then the three newest other projects, each dated by its last update.
 const ONGOING = 'wheko';
@@ -20,7 +21,7 @@ const ONGOING = 'wheko';
         @for (project of projects; track project.slug) {
           <li>
             <a [routerLink]="['/code', project.slug]" class="recent-link">
-              <img [src]="project.imgUrl" alt="" width="160" height="90" loading="lazy" decoding="async" class="recent-art" />
+              <img [src]="toWebp(project.imgUrl)" alt="" width="160" height="90" loading="lazy" decoding="async" class="recent-art" />
               <span class="recent-name">{{ project.title }}</span>
               <span class="recent-meta" [class.ongoing]="project.slug === ongoing">
                 {{ project.label }}
@@ -160,6 +161,7 @@ const ONGOING = 'wheko';
 })
 export class QuestLogComponent {
   readonly ongoing = ONGOING;
+  readonly toWebp = toWebp;
   readonly projects = (() => {
     const sorted = sortProjectsByDate(projectData);
     const current = sorted.filter((p) => p.slug === ONGOING);

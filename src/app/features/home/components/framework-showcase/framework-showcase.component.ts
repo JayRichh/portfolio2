@@ -5,6 +5,7 @@ import { projectData, Project } from '@data/projectData';
 import { groupProjectsByFramework } from '@data/techUtils';
 import { ImageTooltipComponent } from '@shared/components/ui/image-tooltip/image-tooltip.component';
 import { ScrollIndicatorComponent } from '@features/about/components/scroll-indicator/scroll-indicator.component';
+import { toWebp } from '@shared/utils/webp';
 
 interface FrameworkGroup {
   readonly framework: string;
@@ -26,6 +27,7 @@ export class FrameworkShowcaseComponent implements OnInit, AfterViewInit, OnDest
 
   readonly frameworkGroups = signal<FrameworkGroup[]>([]);
   readonly totalProjects = signal(0);
+  readonly toWebp = toWebp;
 
   private showTimeout: number | null = null;
   private hideTimeout: number | null = null;
@@ -202,7 +204,7 @@ export class FrameworkShowcaseComponent implements OnInit, AfterViewInit, OnDest
             const projectIndex = this.currentFrameworkProjects.findIndex(p => p.title === project.title);
 
             const tooltipItems = this.currentFrameworkProjects.map(p => ({
-              imageUrl: p.imgUrl,
+              imageUrl: toWebp(p.imgUrl),
               title: p.title
             }));
 

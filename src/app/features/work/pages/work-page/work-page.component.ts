@@ -8,6 +8,7 @@ import { HeroSectionComponent } from '../../components/hero-section.component';
 import { TechBadgeComponent } from '@features/code/components/tech-badge.component';
 import { ScrollIndicatorComponent } from '@features/about/components/scroll-indicator/scroll-indicator.component';
 import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/explore-nav/explore-nav.component';
+import { toWebp } from '@shared/utils/webp';
 
 @Component({
     selector: 'app-work-page',
@@ -19,6 +20,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
 export class WorkPageComponent implements OnInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);
   readonly projects = projectsData;
+  readonly toWebp = toWebp;
   readonly updated = new Map(projectData.map((p) => [p.title, new Date(p.updatedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })]));
   readonly scrollProgress = signal(0);
 

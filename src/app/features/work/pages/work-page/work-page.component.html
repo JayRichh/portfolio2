@@ -14,7 +14,7 @@
               <div class="project-images">
                 <div class="main-image-wrapper">
                   <img
-                    [src]="project.mainImage.src"
+                    [src]="toWebp(project.mainImage.src)"
                     [alt]="project.mainImage.alt"
                     class="main-image"
                     loading="lazy"
@@ -27,7 +27,7 @@
                           class="sub-image-wrapper"
                           >
                           <img
-                            [src]="image.src"
+                            [src]="toWebp(image.src)"
                             [alt]="image.alt"
                             class="sub-image"
                             loading="lazy"
