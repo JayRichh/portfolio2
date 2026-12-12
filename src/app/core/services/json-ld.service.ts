@@ -15,15 +15,32 @@ export class JsonLdService {
   private readonly doc = inject(DOCUMENT);
 
   setPerson(): void {
-    this.write('ld-person', {
+    this.write('ld-person', { '@context': 'https://schema.org', ...this.person() });
+  }
+
+  setProfilePage(): void {
+    this.write('ld-profilepage', {
       '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url: `${BASE_URL}/about`,
+      mainEntity: this.person()
+    });
+  }
+
+  private person(): object {
+    return {
       '@type': 'Person',
+      '@id': `${BASE_URL}/#person`,
       name: 'Jayden Richardson',
       url: BASE_URL,
       jobTitle: 'Full Stack Web Developer',
+      description: 'Full stack developer in New Zealand building enterprise applications with Vue, React, Angular and .NET.',
+      knowsAbout: ['Vue', 'React', 'Angular', '.NET', 'TypeScript', 'Node.js'],
+      address: { '@type': 'PostalAddress', addressCountry: 'NZ' },
+      email: 'web@jayrich.dev',
       sameAs: SOCIAL_LINKS,
       image: `${BASE_URL}/og-image.png`
-    });
+    };
   }
 
   setWebSite(): void {

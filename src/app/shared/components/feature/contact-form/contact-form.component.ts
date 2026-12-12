@@ -1,6 +1,7 @@
 import { Component, OnInit, signal, computed, inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { HttpClient } from '@angular/common/http';
+import { track } from '@vercel/analytics';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ButtonComponent } from '@shared/components/ui/button/button.component';
@@ -88,6 +89,7 @@ export class ContactFormComponent implements OnInit {
         website: this.honeypot()
       }));
       this.status.set({ success: true, message: 'Message sent successfully!' });
+      track('contact_submit');
       this.clearForm();
       await this.fetchFormToken();
     } catch (error) {

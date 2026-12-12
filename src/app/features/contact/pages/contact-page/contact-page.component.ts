@@ -12,6 +12,7 @@ import { ContactFormComponent } from '@shared/components/feature/contact-form/co
         <p class="contact-description">
           Have a project in mind or want to discuss opportunities? I'd love to hear from you.
         </p>
+        <p class="contact-email">Email <a href="mailto:web@jayrich.dev">web&#64;jayrich.dev</a></p>
         <app-contact-form />
       </div>
     </section>
@@ -39,6 +40,18 @@ import { ContactFormComponent } from '@shared/components/feature/contact-form/co
       text-align: center;
       margin-bottom: 1rem;
       color: hsl(var(--foreground));
+    }
+
+    .contact-email {
+      text-align: center;
+      margin: -1rem auto 2rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .contact-email a {
+      color: hsl(var(--primary));
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .contact-description {

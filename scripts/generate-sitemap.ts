@@ -18,12 +18,25 @@ const HOSTNAME = SITE_URL;
 const SITEMAP_PATH = resolve(__dirname, '../public/sitemap.xml');
 const PRERENDER_PATH = resolve(__dirname, '../prerender-routes.txt');
 
+const newestProject = projectData.map(p => p.updatedAt).filter(Boolean).sort().at(-1);
+
+const pageUpdatedAt = {
+  home: '2026-12-12',
+  about: '2026-12-12',
+  work: '2026-12-12',
+  contact: '2026-12-12'
+};
+
+function latest(...dates: (string | undefined)[]): string | undefined {
+  return dates.filter((d): d is string => !!d).map(d => new Date(d).toISOString()).sort().at(-1);
+}
+
 const staticRoutes: RouteEntry[] = [
-  { url: '/', changefreq: EnumChangefreq.WEEKLY, priority: 1.0 },
-  { url: '/about', changefreq: EnumChangefreq.MONTHLY, priority: 0.8 },
-  { url: '/code', changefreq: EnumChangefreq.WEEKLY, priority: 0.9 },
-  { url: '/work', changefreq: EnumChangefreq.MONTHLY, priority: 0.7 },
-  { url: '/contact', changefreq: EnumChangefreq.MONTHLY, priority: 0.8 }
+  { url: '/', changefreq: EnumChangefreq.WEEKLY, priority: 1.0, lastmod: latest(newestProject, pageUpdatedAt.home) },
+  { url: '/about', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.about },
+  { url: '/code', changefreq: EnumChangefreq.WEEKLY, priority: 0.9, lastmod: newestProject },
+  { url: '/work', changefreq: EnumChangefreq.MONTHLY, priority: 0.7, lastmod: pageUpdatedAt.work },
+  { url: '/contact', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.contact }
 ];
 
 const projectRoutes: RouteEntry[] = projectData.map(p => ({
