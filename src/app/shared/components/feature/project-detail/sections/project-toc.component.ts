@@ -43,7 +43,7 @@ export interface TocItem {
       gap: 0.75rem;
     }
     .toc-label {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       font-weight: 600;
@@ -65,7 +65,7 @@ export interface TocItem {
       gap: 0.5rem;
       padding: 0.4rem 0.75rem;
       margin-left: -1px;
-      font-size: 0.85rem;
+      font-size: 0.9375rem;
       color: hsl(var(--muted-foreground));
       text-decoration: none;
       border-left: 2px solid transparent;

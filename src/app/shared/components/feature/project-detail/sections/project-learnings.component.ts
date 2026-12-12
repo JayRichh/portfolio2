@@ -59,7 +59,7 @@ import { LearningDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -101,7 +101,7 @@ import { LearningDetail } from '@data/projectData';
       grid-template-columns: 1.25rem 1fr;
       gap: 0.6rem;
       align-items: start;
-      font-size: 0.925rem;
+      font-size: 1rem;
       line-height: 1.55;
       color: hsl(var(--muted-foreground));
     }
@@ -119,7 +119,7 @@ import { LearningDetail } from '@data/projectData';
       padding: 0;
       background: none;
       border: none;
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       color: hsl(var(--primary-text));
       text-decoration: underline;
       text-underline-offset: 2px;

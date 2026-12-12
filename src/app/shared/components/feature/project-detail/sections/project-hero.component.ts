@@ -72,7 +72,7 @@ import { Project } from '@data/projectData';
       margin-bottom: 1rem;
     }
     .meta-pill {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -94,7 +94,7 @@ import { Project } from '@data/projectData';
       letter-spacing: -0.02em;
     }
     .hero-tagline {
-      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
       line-height: 1.55;
       max-width: 60ch;
       opacity: 0.9;

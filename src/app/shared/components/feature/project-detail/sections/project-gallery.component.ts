@@ -43,7 +43,7 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;

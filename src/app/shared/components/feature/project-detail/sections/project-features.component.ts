@@ -46,7 +46,7 @@ import { FeatureDetail } from '@data/projectData';
       color: hsl(var(--foreground));
     }
     .section-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -77,7 +77,7 @@ import { FeatureDetail } from '@data/projectData';
     .feature-text { display: flex; flex-direction: column; gap: 0.5rem; }
     .feature-index {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       color: hsl(var(--primary-text));

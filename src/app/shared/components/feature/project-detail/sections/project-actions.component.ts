@@ -63,7 +63,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
       gap: 0.5rem;
       padding: 0.75rem 1.25rem;
       border-radius: 0.5rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 500;
       text-decoration: none;
       transition: transform 150ms ease, background 150ms ease;
