@@ -47,23 +47,21 @@ export interface Project {
 const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "WHEKO",
-    description: "Co-op open-world RPG set in New Zealand, built in Unreal Engine 5. One developer, run as an agentic studio.",
+    description: "Co-op open-world RPG set in New Zealand, built in Unreal Engine 5. One developer.",
     imgUrl: "/images/wheko-1.jpg",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2026-11-22",
     details: {
       title: "WHEKO - Co-op New Zealand RPG in Unreal Engine 5",
-      description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. I am the only developer. Coding agents do most of the build work, and I direct them as an orchestrator. All screenshots are in-engine frames from the current alpha build, not concept art.",
+      description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. I am the only developer. All screenshots are in-engine frames from the current alpha build, not concept art.",
       technologies: [
         "Unreal Engine 5",
         "C++",
         "Blueprints",
         "World Partition",
         "PCG",
-        "Python",
-        "Claude Code",
-        "Codex"
+        "Python"
       ],
       features: [
         {
@@ -78,33 +76,33 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
         {
           title: "Enterable buildings",
-          text: "Buildings are open, not facades. Props are placed by hand so each one reads up close.",
+          text: "Buildings are open, not facades. Props are placed so each one reads up close.",
           image: "/images/wheko-3.jpg"
         },
         {
-          title: "Agentic studio",
-          text: "Agents work in their own git worktrees and open pull requests. A second model reviews each one. Every system has a numeric verify step, and look work is proven by a frame beside its board."
+          title: "Checks before merge",
+          text: "Every change goes through a pull request and a second review. Every system has a numeric verify step, and look work is proven by a frame beside its board."
         }
       ],
       challenges: [
         {
           title: "Look is not a number",
-          text: "Agents passed checks while the world still looked wrong. The fix was a blind grader that scores frames against the board. A passing check no longer counts as done."
+          text: "Changes passed their checks while the world still looked wrong. The fix was a blind scoring pass that rates frames against the board. A passing check no longer counts as done."
         },
         {
           title: "Editor memory",
           text: "Several live editors and shader workers exhausted system memory. Each editor seat now has a memory gate and a capped worker count."
         },
         {
-          title: "Many agents, one map",
+          title: "Parallel edits, one map",
           text: "Parallel edits to one map conflict. One owner holds each area, and saved map content is the single source of truth."
         }
       ],
       learnings: [
         {
-          title: "Directing agents",
+          title: "Directing the work",
           points: [
-            { text: "Orders work best as a target, the current state and the gap, not as a method." },
+            { text: "A brief works best as a target, the current state and the gap, not as a method." },
             { text: "Gates in code stop regressions; written rules alone do not." }
           ]
         },
