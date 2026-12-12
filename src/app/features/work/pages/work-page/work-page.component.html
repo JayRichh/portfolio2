@@ -1,5 +1,5 @@
 <div class="work-page">
-  <div class="scroll-progress" [style.width.%]="scrollProgress()"></div>
+  <div class="scroll-progress" [style.transform]="'scaleX(' + scrollProgress() / 100 + ')'"></div>
   <app-hero-section />
 
   @for (project of projects; track project; let i = $index) {
