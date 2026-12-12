@@ -18,23 +18,15 @@ import { ProjectService } from '../../../core/services/project.service';
         <img
           [src]="project.imgUrl"
           [alt]="project.title"
-          class="h-full w-full object-cover transition-opacity duration-500"
-          [class.opacity-100]="imageLoaded()"
-          [class.opacity-0]="!imageLoaded()"
+          class="h-full w-full object-cover"
           (load)="onImageLoad()"
           (error)="onImageError()"
           width="640"
           height="360"
-          loading="lazy"
+          [attr.loading]="priority ? 'eager' : 'lazy'"
+          [attr.fetchpriority]="priority ? 'high' : null"
           decoding="async"
           />
-          @if (!imageLoaded() && !imageError()) {
-            <div
-              class="absolute inset-0 flex items-center justify-center bg-muted"
-              >
-              <div class="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
-            </div>
-          }
           @if (imageError()) {
             <div
               class="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground"
@@ -43,10 +35,12 @@ import { ProjectService } from '../../../core/services/project.service';
             </div>
           }
     
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
             <div class="flex flex-wrap gap-2">
               @if (project.liveUrl) {
                 <button
+                  type="button"
+                  aria-label="Live Demo"
                   class="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-95"
                   (click)="openLink($event, project.liveUrl)"
                   >
@@ -61,6 +55,8 @@ import { ProjectService } from '../../../core/services/project.service';
     
               @if (project.repoUrl) {
                 <button
+                  type="button"
+                  aria-label="Repository"
                   class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground transition-all hover:bg-secondary/80 active:scale-95"
                   (click)="openLink($event, project.repoUrl)"
                   >
@@ -73,7 +69,9 @@ import { ProjectService } from '../../../core/services/project.service';
               }
     
               <button
-                class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
+                  type="button"
+                  aria-label="Details"
+                  class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
                 (click)="onProjectSelect()"
                 >
                 <span class="hidden xs:inline">Details</span>
@@ -88,9 +86,9 @@ import { ProjectService } from '../../../core/services/project.service';
         </div>
     
         <div class="p-4 xs:p-6 flex flex-col flex-1">
-          <h3 class="mb-2 line-clamp-1 text-xl font-semibold text-foreground">
+          <h2 class="mb-2 line-clamp-1 text-xl font-semibold text-foreground">
             <a [routerLink]="['/code', project.slug]" (click)="$event.stopPropagation()" class="hover:text-primary-text transition-colors">{{ project.title }}</a>
-          </h3>
+          </h2>
           <p class="mb-4 line-clamp-2 text-sm text-muted-foreground flex-1">
             {{ project.description }}
           </p>
@@ -123,7 +121,7 @@ import { ProjectService } from '../../../core/services/project.service';
 })
 export class ProjectCardComponent implements OnInit {
   @Input() project!: Project;
-  @Input() index = 0;
+  @Input() priority = false;
   @Output() selectProject = new EventEmitter<Project>();
 
   private readonly projectService = inject(ProjectService);
