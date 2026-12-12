@@ -2,6 +2,7 @@ import { Injectable, signal, computed, inject } from '@angular/core';
 import { projectData, Project } from '../../data/projectData';
 import { filterProjectsByTech, sortProjectsByDate } from '../../data/techUtils';
 import { BrowserPlatformService } from './browser-platform.service';
+import { toWebp } from '../../shared/utils/webp';
 
 const CACHE_KEY = 'project-page-state';
 const CACHE_VERSION = 1;
@@ -102,7 +103,7 @@ export class ProjectService {
     topProjects.forEach(project => {
       if (!this.isImageLoaded(project.imgUrl)) {
         const img = new Image();
-        img.src = project.imgUrl;
+        img.src = toWebp(project.imgUrl);
         img.onload = () => this.markImageLoaded(project.imgUrl);
       }
     });
