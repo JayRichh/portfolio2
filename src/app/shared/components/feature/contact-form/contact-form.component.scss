@@ -83,13 +83,13 @@
   text-align: center;
 
   &.success {
-    background: hsl(var(--primary) / 0.1);
+    background: hsl(var(--card));
     color: hsl(var(--primary-text));
     border: 1px solid hsl(var(--primary) / 0.2);
   }
 
   &.error {
-    background: hsl(var(--destructive) / 0.1);
+    background: hsl(var(--card));
     color: hsl(var(--destructive-text));
     border: 1px solid hsl(var(--destructive) / 0.2);
   }
