@@ -50,3 +50,6 @@ scope.md
 .CLAUDE*
 .claude*
 /claude*
+
+# Generated at build by scripts/generate-github-snapshot.ts
+/public/assets/github-snapshot.json

@@ -52,7 +52,7 @@ export class ProjectDetailPageComponent implements OnInit, OnDestroy {
         description: found.description,
         ogTitle: `${found.title} | Jayden Richardson`,
         ogDescription: found.description,
-        ogImage: found.imgUrl.startsWith('http') ? found.imgUrl : `${SITE_URL}${found.imgUrl}`,
+        ogImage: /\.(png|jpe?g)$/i.test(found.imgUrl) ? new URL(found.imgUrl, SITE_URL).href : undefined,
         ogType: 'article',
         canonical
       });

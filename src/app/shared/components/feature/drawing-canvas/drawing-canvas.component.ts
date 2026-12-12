@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnDestroy, ViewChild, ElementRef, signal, computed, inject, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ViewChild, ElementRef, Injector, afterNextRender, signal, computed, inject, output, ChangeDetectionStrategy } from '@angular/core';
 
 import { ButtonComponent } from '@shared/components/ui/button/button.component';
 import { SliderComponent } from '@shared/components/ui/slider/slider.component';
@@ -30,6 +30,7 @@ export class DrawingCanvasComponent implements AfterViewInit, OnDestroy {
   readonly drawingChange = output<string | null>();
 
   private readonly platform = inject(BrowserPlatformService);
+  private readonly injector = inject(Injector);
   private ctx?: CanvasRenderingContext2D | null;
   private alertTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -43,6 +44,7 @@ export class DrawingCanvasComponent implements AfterViewInit, OnDestroy {
   readonly isColorPickerOpen = signal(false);
   readonly alertMessage = signal<string | null>(null);
   readonly canvasUsed = signal(false);
+  readonly expanded = signal(false);
 
   readonly brushTypes = BRUSH_TYPES;
   readonly presetColors = PRESET_COLORS;
@@ -52,8 +54,18 @@ export class DrawingCanvasComponent implements AfterViewInit, OnDestroy {
   readonly currentBrushLabel = computed(() => this.currentBrush()?.label ?? '');
 
   ngAfterViewInit(): void {
-    if (!this.platform.isBrowser || !this.canvasRef) return;
+    this.initCanvas();
+  }
+
+  toggleExpanded(): void {
+    this.expanded.update(v => !v);
+    afterNextRender(() => this.initCanvas(), { injector: this.injector });
+  }
+
+  private initCanvas(): void {
+    if (!this.platform.isBrowser || !this.canvasRef || this.ctx) return;
     const canvas = this.canvasRef.nativeElement;
+    if (!canvas.offsetWidth) return;
     canvas.width = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
     this.ctx = canvas.getContext('2d');
@@ -81,6 +93,7 @@ export class DrawingCanvasComponent implements AfterViewInit, OnDestroy {
   }
 
   startDrawing(event: PointerEvent): void {
+    this.initCanvas();
     this.isDrawing.set(true);
     this.canvasUsed.set(true);
     this.draw(event);

@@ -5,7 +5,7 @@ import { Project } from '@data/projectData';
 import { TechBadgeComponent } from './tech-badge.component';
 import { CODE_CONSTANTS } from '../constants/code.constants';
 import { ProjectService } from '../../../core/services/project.service';
-import { toWebp } from '@shared/utils/webp';
+import { CARD_SIZES, cardSrcset, toWebp } from '@shared/utils/webp';
 
 @Component({
     selector: 'app-project-card',
@@ -19,6 +19,8 @@ import { toWebp } from '@shared/utils/webp';
         <img
           [attr.loading]="priority ? 'eager' : 'lazy'"
           [attr.fetchpriority]="priority ? 'high' : null"
+          [attr.srcset]="cardSrcset(project.imgUrl)"
+          [attr.sizes]="cardSizes"
           [src]="toWebp(project.imgUrl)"
           [alt]="project.title"
           class="h-full w-full object-cover"
@@ -127,6 +129,8 @@ export class ProjectCardComponent implements OnInit {
 
   private readonly projectService = inject(ProjectService);
   readonly toWebp = toWebp;
+  readonly cardSrcset = cardSrcset;
+  readonly cardSizes = CARD_SIZES;
 
   readonly imageLoaded = signal(false);
   readonly imageError = signal(false);

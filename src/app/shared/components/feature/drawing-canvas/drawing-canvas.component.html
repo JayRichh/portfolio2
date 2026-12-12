@@ -1,4 +1,8 @@
-<div class="canvas-section">
+<div class="canvas-section" [class.expanded]="expanded()">
+  <button appButton variant="outline" type="button" class="canvas-toggle" [attr.aria-expanded]="expanded()" (click)="toggleExpanded()">
+    Got an idea? Add a sketch to your message.
+  </button>
+
   <div
     #canvasContainer
     class="canvas-container"

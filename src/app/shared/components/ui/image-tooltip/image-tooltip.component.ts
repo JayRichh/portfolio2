@@ -128,7 +128,6 @@ export class ImageTooltipComponent {
   private hasInitialPosition = false;
   private currentIndex = 0;
   private readonly ITEM_HEIGHT = 360;
-  private readonly SCROLL_SPEED = 50;
 
   show(items: TooltipItem[], selectedIndex: number = 0): void {
     this.items.set(items);

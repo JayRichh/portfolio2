@@ -37,6 +37,7 @@ export interface Project {
   slug: string;
   description: string;
   imgUrl: string;
+  heroImgUrl?: string;
   repoUrl: string;
   liveUrl: string;
   details: ProjectDetail;
@@ -196,7 +197,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "AmpSize",
     description: "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia.",
-    imgUrl: "/images/ampsize-home.webp",
+    imgUrl: "/images/ampsize-home.jpg",
+    heroImgUrl: "/images/ampsize-home.webp",
     repoUrl: "",
     liveUrl: "https://ampsize.nz",
     updatedAt: "2026-10-14",
@@ -292,7 +294,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "Web Portfolio",
     description: "Personal portfolio site I keep rebuilding to test new patterns. Screenshots here are from the original React build; the live site has been through several rewrites since.",
-    imgUrl: "/images/main1.webp",
+    imgUrl: "/images/main1.jpg",
+    heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio2",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2026-04-30",
@@ -568,7 +571,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Elite Garage Screens",
     description:
       "Business website for garage screen door installation with interactive gallery, form handling, and SEO optimizations built with Next.js 15.",
-    imgUrl: "/images/eweb4.webp",
+    imgUrl: "/images/eweb4.jpg",
+    heroImgUrl: "/images/eweb4.webp",
     repoUrl: "",
     liveUrl: "https://elitescreens.co.nz",
     updatedAt: "2025-06-04",
@@ -672,7 +676,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Web Tools",
     description:
       "Collection of developer utilities built with vanilla Web Components, showcasing modern web development without framework dependencies",
-    imgUrl: "/images/toolimg2.webp",
+    imgUrl: "/images/toolimg2.jpg",
+    heroImgUrl: "/images/toolimg2.webp",
     repoUrl: "https://github.com/JayRichh/jayrichh.github.io",
     liveUrl: "https://jayrichh.github.io/",
     updatedAt: "2026-01-20",
@@ -854,7 +859,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Trekk",
     description:
       "Interactive 3D hiking trail platform with topographical mapping, trail details, and community features built with Vue 3, .NET Core, and Mapbox GL",
-    imgUrl: "/images/trek1.webp",
+    imgUrl: "/images/trek1.jpg",
+    heroImgUrl: "/images/trek1.webp",
     repoUrl: "",
     liveUrl: "https://trekk-seven.vercel.app",
     updatedAt: "2025-04-10",
@@ -1047,7 +1053,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Encompass Travel",
     description:
       "Digital platform for NZ motorcycle tours using Vue, Supabase and server-side caching. Focused on performance and progressive enhancement.",
-    imgUrl: "/images/encompass-hero.webp",
+    imgUrl: "/images/encompass-hero.jpg",
+    heroImgUrl: "/images/encompass-hero.webp",
     repoUrl: "https://github.com/JayRichh",
     liveUrl: "https://encompasstours.co.nz",
     updatedAt: "2024-11-19",
@@ -1338,7 +1345,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "SteamShare",
     description:
       "Steam screenshot management platform with integrated gallery organization and canvas editing. Features seamless Steam authentication, real-time data fetch, and collage creation tools.",
-    imgUrl: "/images/steam4.webp",
+    imgUrl: "/images/steam4.jpg",
+    heroImgUrl: "/images/steam4.webp",
     repoUrl: "https://github.com/JayRichh/steamshare",
     liveUrl: "https://steamshare.net",
     updatedAt: "2024-11-22",
@@ -1430,7 +1438,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
       additionalImages: [
         "/images/steam6.png",
         "/images/steam7.png",
-        "/images/steam8.png",
+        "/images/steam1.png",
       ],
     },
   },
@@ -1792,7 +1800,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Holiday House Map",
     description:
       "Interactive map visualization of holiday houses using Mapbox GL and custom UI components",
-    imgUrl: "/images/map3.webp",
+    imgUrl: "/images/map3.jpg",
+    heroImgUrl: "/images/map3.webp",
     repoUrl: "https://codepen.io/JayRichh/pen/xxNRWpK",
     liveUrl: "https://codepen.io/JayRichh/full/xxNRWpK",
     updatedAt: "2024-11-17",
@@ -1884,7 +1893,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Off The Floor",
     description:
       "Simple business website built while learning Vue3 and TypeScript fundamentals",
-    imgUrl: "/images/otf-vue1.webp",
+    imgUrl: "/images/otf-vue1.jpg",
+    heroImgUrl: "/images/otf-vue1.webp",
     repoUrl: "https://github.com/JayRichh/otf-vue",
     liveUrl: "http://otf-vue.vercel.app",
     updatedAt: "2024-01-25",
@@ -2098,12 +2108,10 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Player Stats",
           text: "Basic statistics tracking including wins, losses and points difference.",
-          image: "/images/corn-stats.png",
         },
         {
           title: "Match Updates",
           text: "Real-time score entry and standings updates using React state management.",
-          image: "/images/corn-matches.png",
         },
       ],
       challenges: [
@@ -2155,7 +2163,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           ],
         },
       ],
-      additionalImages: ["/images/corn-logo.png", "/images/corn-mobile.png"],
+      additionalImages: ["/images/corn-logo.png"],
     },
   },
   {
@@ -2265,7 +2273,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Restyled 2.0",
     description:
       "Wardrobe management app exploring AI integration and multi-tenant architecture",
-    imgUrl: "/images/restyled1.webp",
+    imgUrl: "/images/restyled1.jpg",
+    heroImgUrl: "/images/restyled1.webp",
     repoUrl: "https://github.com/JayRichh/",
     liveUrl: "https://restyled.app",
     updatedAt: "2024-10-13",
@@ -2361,7 +2370,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "V2 - Audio Visualizer",
     description:
       "Basic audio visualization experiments built while learning Web Audio API and Vue3",
-    imgUrl: "/images/v2.webp",
+    imgUrl: "/images/v2.jpg",
+    heroImgUrl: "/images/v2.webp",
     repoUrl: "https://github.com/JayRichh/v-2",
     liveUrl: "",
     updatedAt: "2024-09-10",
@@ -2475,22 +2485,18 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Customizable Pomodoro Timer",
           text: "Allows users to start, stop, and reset the timer. Time can be customized by clicking on the display.",
-          image: "/images/pomodev-timer.png",
         },
         {
           title: "Task Management",
           text: "Users can add, complete, and delete tasks. All tasks persist in local storage for continuity across sessions.",
-          image: "/images/pomodev-tasks.png",
         },
         {
           title: "Theme Customization",
           text: "Offers both light and dark themes to suit user preferences and reduce eye strain.",
-          image: "/images/pomodev-themes.png",
         },
         {
           title: "Cross-Browser Compatibility",
           text: "Designed to work seamlessly on both Chrome and Firefox browsers.",
-          image: "/images/pomodev-browsers.png",
         },
       ],
       challenges: [
@@ -2543,9 +2549,9 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
       ],
       additionalImages: [
-        "/images/pomodev-overview.png",
-        "/images/pomodev-settings.png",
-        "/images/pomodev-mobile.png",
+        "/images/pomodev0.png",
+        "/images/pomodev1.png",
+        "/images/pomodev5.png",
       ],
     },
   },
@@ -2553,7 +2559,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "DevMap",
     description:
       "Basic time tracking tool built while learning React hooks and charts. Helps track coding time and project progress.",
-    imgUrl: "/images/devmap-logo.webp",
+    imgUrl: "/images/devmap-logo.jpg",
+    heroImgUrl: "/images/devmap-logo.webp",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2024-08-10",
@@ -2573,22 +2580,18 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Time Logging",
           text: "Basic time tracking for coding sessions. Uses local storage with PostgreSQL backup. Still working on sync reliability.",
-          image: "/images/devmap-time-tracking.png",
         },
         {
           title: "Project Lists",
           text: "Simple project and task organization with drag-drop sorting. Needs better state management.",
-          image: "/images/devmap-project-management.png",
         },
         {
           title: "Progress Charts",
           text: "Basic charts showing time spent on different technologies. First attempt at using Recharts.",
-          image: "/images/devmap-learning-progress.png",
         },
         {
           title: "Time Estimates",
           text: "Basic comparison of estimated vs actual time spent. Helps learn estimation skills.",
-          image: "/images/devmap-estimation-insights.png",
         },
       ],
       challenges: [
@@ -2640,11 +2643,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           ],
         },
       ],
-      additionalImages: [
-        "/images/devmap-dashboard.png",
-        "/images/devmap-project-view.png",
-        "/images/devmap-analytics.png",
-      ],
+      additionalImages: [],
     },
   },
   {
@@ -2652,7 +2651,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "3D graphics and game dev testing environment built with Three.js",
     repoUrl: "https://github.com/JayRichh/axiom",
-    imgUrl: "/images/axiom-1.webp",
+    imgUrl: "/images/axiom-1.jpg",
+    heroImgUrl: "/images/axiom-1.webp",
     liveUrl: "",
     updatedAt: "2024-11-15",
     details: {
@@ -3003,12 +3003,10 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Image Editing",
           text: "Basic image manipulation using DALL-E's edit and variation endpoints.",
-          image: "/images/chat3.png",
         },
         {
           title: "Message History",
           text: "Local storage-based chat history with image context preservation.",
-          image: "/images/chat4.png",
         },
       ],
       challenges: [
@@ -3067,7 +3065,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "The Odin Project",
     description:
       "Learning projects from The Odin Project's full-stack curriculum. From basic HTML to full-stack applications.",
-    imgUrl: "/images/top10.webp",
+    imgUrl: "/images/top10.jpg",
+    heroImgUrl: "/images/top10.webp",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2023-01-01",
@@ -3106,7 +3105,6 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "React Journey",
           text: "CV application, memory game, and shopping cart. Learning React hooks, state management, and component lifecycle.",
-          image: "/images/project-img10.png",
         },
         {
           title: "Backend Basics",
@@ -3252,32 +3250,26 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Fibonacci Spiral",
           text: "A mesmerizing visual representation of a Fibonacci spiral in a galaxy-like formation. Includes adjustable parameters for node size, distance, color, and zoom speed.",
-          image: "/images/path/to/fib_spiral_image.png",
         },
         {
           title: "Matrix Rainfall Effect",
           text: "An animated Matrix-style rainfall effect with customizable parameters including character density, replacement probability, color, and font.",
-          image: "/images/path/to/matrix_rainfall_image.png",
         },
         {
           title: "Plane Curves Visualization",
           text: "Interactive visualization of various plane curves including Hypotrochoid, Epitrochoid, Lissajous, Rose Curve, and Spirograph. Customize parameters like radii, frequencies, and number of circles, with real-time updates through a GUI.",
-          image: "/images/path/to/plane_curves_image.png",
         },
         {
           title: "Third Person Controls",
           text: "An example of third-person controls in the three.js JavaScript library, featuring a 3D model that can be controlled interactively.",
-          image: "/images/path/to/third_person_controls_image.png",
         },
         {
           title: "Interactive Map Visualization",
           text: "An interactive map visualization of Omega 365 Advantage holiday house locations worldwide, using jQuery, Bootstrap, and WebGL Earth.",
-          image: "/images/path/to/interactive_map_image.png",
         },
         {
           title: "Coulomb’s Law Simulation",
           text: "A Coulomb’s law simulation that visualizes the forces between charged particles. Includes features like teleportation, bounds enforcement, and various physics principles.",
-          image: "/images/path/to/coulombs_law_image.png",
         },
       ],
       challenges: [
@@ -3341,7 +3333,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Portfolio Website",
     description:
       "Personal portfolio built with Next.js 15, featuring interactive mindmap visualization and dynamic project Works",
-    imgUrl: "/images/main1.webp",
+    imgUrl: "/images/main1.jpg",
+    heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio",
     liveUrl: "https://jayrich.dev",
     updatedAt: "2024-11-18",
