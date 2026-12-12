@@ -1,6 +1,7 @@
-import { Component, Input, Output, EventEmitter, HostListener, OnInit, OnDestroy, OnChanges, SimpleChanges, signal, computed, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, OnInit, OnDestroy, OnChanges, SimpleChanges, signal, computed, ChangeDetectionStrategy, ElementRef, viewChild } from '@angular/core';
 
 import { trigger, transition, style, animate } from '@angular/animations';
+import { lockBodyScroll, unlockBodyScroll, trapTab } from '@shared/utils/overlay';
 
 export interface LightboxImage {
   src: string;
@@ -13,8 +14,13 @@ export interface LightboxImage {
     template: `
     @if (isOpen) {
       <div
+        #dialog
         @fadeIn
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="currentImage.alt || 'Image viewer'"
         class="fixed inset-0 z-[200]"
+        (keydown)="onDialogKeydown($event)"
         >
         <div
           class="absolute inset-0 bg-black/90"
@@ -41,8 +47,9 @@ export interface LightboxImage {
             />
           </div>
           <button
+            #closeButton
             type="button"
-            class="absolute right-4 top-4 z-20 rounded-lg bg-white/10 p-2 text-white transition-all hover:bg-white/20 pointer-events-auto"
+            class="absolute right-4 top-4 z-20 rounded-lg bg-white/10 p-2.5 text-white transition-all hover:bg-white/20 pointer-events-auto"
             (click)="close(); $event.stopPropagation()"
             aria-label="Close lightbox"
             >
@@ -54,7 +61,7 @@ export interface LightboxImage {
           @if (scale() !== 1) {
             <button
               type="button"
-              class="absolute right-16 top-4 z-20 rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-white transition-all hover:bg-white/20 pointer-events-auto"
+              class="absolute right-[4.5rem] top-4 z-20 min-h-[44px] rounded-lg bg-white/10 px-3 py-2 text-sm font-medium text-white transition-all hover:bg-white/20 pointer-events-auto"
               (click)="resetZoom(); $event.stopPropagation()"
               aria-label="Reset zoom"
               >
@@ -150,6 +157,11 @@ export class LightboxComponent implements OnInit, OnDestroy, OnChanges {
     return this.images[this.currentIndex] || { src: '', alt: '' };
   }
 
+  private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
+  private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
+  private locked = false;
+  private returnFocus: HTMLElement | null = null;
+
   ngOnInit(): void {
     if (this.isOpen) {
       this.preventBodyScroll();
@@ -182,6 +194,7 @@ export class LightboxComponent implements OnInit, OnDestroy, OnChanges {
 
     switch (event.key) {
       case 'Escape':
+        event.preventDefault();
         this.close();
         break;
       case 'ArrowLeft':
@@ -327,23 +340,25 @@ export class LightboxComponent implements OnInit, OnDestroy, OnChanges {
     return Math.max(this.minScale, Math.min(this.maxScale, value));
   }
 
+  onDialogKeydown(event: KeyboardEvent): void {
+    const dialog = this.dialog()?.nativeElement;
+    if (dialog) trapTab(event, dialog);
+  }
+
   private preventBodyScroll(): void {
-    if (typeof document !== 'undefined') {
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      document.body.style.top = '0';
-    }
+    if (typeof document === 'undefined' || this.locked) return;
+    this.locked = true;
+    this.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    lockBodyScroll(document);
+    setTimeout(() => this.closeButton()?.nativeElement.focus({ preventScroll: true }));
   }
 
   private allowBodyScroll(): void {
-    if (typeof document !== 'undefined') {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.top = '';
-    }
+    if (typeof document === 'undefined' || !this.locked) return;
+    this.locked = false;
+    unlockBodyScroll(document);
+    const target = this.returnFocus;
+    this.returnFocus = null;
+    target?.focus({ preventScroll: true });
   }
 }
