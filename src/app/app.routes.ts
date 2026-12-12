@@ -42,7 +42,7 @@ const codeMeta: RouteMeta = {
 const workMeta: RouteMeta = {
   meta: {
     title: 'Work Experience',
-    description: 'Work history and client projects across industries and technologies.',
+    description: 'Work history and client projects across industries and technologies, including enterprise applications built with Vue, React, Angular and .NET.',
     ogTitle: 'Work Experience - Jayden Richardson',
     ogDescription: 'View my professional work history and project contributions',
     canonical: '/work'
