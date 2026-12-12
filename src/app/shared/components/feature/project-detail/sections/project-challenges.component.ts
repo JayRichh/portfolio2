@@ -23,7 +23,7 @@ import { ChallengeDetail } from '@data/projectData';
                 <p class="challenge-text">{{ challenge.text }}</p>
                 @if (challenge.image) {
                   <figure class="challenge-image" (click)="imageClick.emit(challenge.image)">
-                    <img [src]="challenge.image" [alt]="challenge.title" loading="lazy" />
+                    <img [src]="challenge.image" [alt]="challenge.title" width="1280" height="720" loading="lazy" decoding="async" />
                   </figure>
                 }
               </div>

@@ -21,7 +21,7 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
               (click)="imageClick.emit(i)"
               [attr.aria-label]="'Open gallery image ' + (i + 1)"
               >
-              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" loading="lazy" />
+              <img [src]="image" [alt]="'Gallery image ' + (i + 1)" width="1280" height="720" loading="lazy" decoding="async" />
             </button>
           }
         </div>

@@ -22,7 +22,7 @@ import { FeatureDetail } from '@data/projectData';
               </div>
               @if (feature.image) {
                 <figure class="feature-media" (click)="imageClick.emit(feature.image)">
-                  <img [src]="feature.image" [alt]="feature.title" loading="lazy" />
+                  <img [src]="feature.image" [alt]="feature.title" width="1280" height="720" loading="lazy" decoding="async" />
                 </figure>
               }
             </li>
