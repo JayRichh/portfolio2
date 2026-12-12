@@ -13,10 +13,8 @@ bootstrapApplication(AppComponent, {
   ]
 }).catch(err => console.error(err));
 
-// main.ts is the browser entry only (the server uses main.server.ts); the guard keeps it safe if that changes.
 if (typeof window !== 'undefined') {
   inject({ mode: isDevMode() ? 'development' : 'production', framework: 'angular' });
-  // One delegated listener counts every mailto link: hero, about, contact page and footer.
   document.addEventListener('click', event => {
     if ((event.target as Element | null)?.closest?.('a[href^="mailto:"]')) track('mailto_click');
   });
