@@ -1430,7 +1430,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
       additionalImages: [
         "/images/steam6.png",
         "/images/steam7.png",
-        "/images/steam8.png",
+        "/images/steam1.png",
       ],
     },
   },
@@ -2098,12 +2098,10 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Player Stats",
           text: "Basic statistics tracking including wins, losses and points difference.",
-          image: "/images/corn-stats.png",
         },
         {
           title: "Match Updates",
           text: "Real-time score entry and standings updates using React state management.",
-          image: "/images/corn-matches.png",
         },
       ],
       challenges: [
@@ -2155,7 +2153,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           ],
         },
       ],
-      additionalImages: ["/images/corn-logo.png", "/images/corn-mobile.png"],
+      additionalImages: ["/images/corn-logo.png"],
     },
   },
   {
@@ -2475,22 +2473,18 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Customizable Pomodoro Timer",
           text: "Allows users to start, stop, and reset the timer. Time can be customized by clicking on the display.",
-          image: "/images/pomodev-timer.png",
         },
         {
           title: "Task Management",
           text: "Users can add, complete, and delete tasks. All tasks persist in local storage for continuity across sessions.",
-          image: "/images/pomodev-tasks.png",
         },
         {
           title: "Theme Customization",
           text: "Offers both light and dark themes to suit user preferences and reduce eye strain.",
-          image: "/images/pomodev-themes.png",
         },
         {
           title: "Cross-Browser Compatibility",
           text: "Designed to work seamlessly on both Chrome and Firefox browsers.",
-          image: "/images/pomodev-browsers.png",
         },
       ],
       challenges: [
@@ -2543,9 +2537,9 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
       ],
       additionalImages: [
-        "/images/pomodev-overview.png",
-        "/images/pomodev-settings.png",
-        "/images/pomodev-mobile.png",
+        "/images/pomodev0.png",
+        "/images/pomodev1.png",
+        "/images/pomodev5.png",
       ],
     },
   },
@@ -2573,22 +2567,18 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Time Logging",
           text: "Basic time tracking for coding sessions. Uses local storage with PostgreSQL backup. Still working on sync reliability.",
-          image: "/images/devmap-time-tracking.png",
         },
         {
           title: "Project Lists",
           text: "Simple project and task organization with drag-drop sorting. Needs better state management.",
-          image: "/images/devmap-project-management.png",
         },
         {
           title: "Progress Charts",
           text: "Basic charts showing time spent on different technologies. First attempt at using Recharts.",
-          image: "/images/devmap-learning-progress.png",
         },
         {
           title: "Time Estimates",
           text: "Basic comparison of estimated vs actual time spent. Helps learn estimation skills.",
-          image: "/images/devmap-estimation-insights.png",
         },
       ],
       challenges: [
@@ -2640,11 +2630,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           ],
         },
       ],
-      additionalImages: [
-        "/images/devmap-dashboard.png",
-        "/images/devmap-project-view.png",
-        "/images/devmap-analytics.png",
-      ],
+      additionalImages: [],
     },
   },
   {
@@ -3003,12 +2989,10 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Image Editing",
           text: "Basic image manipulation using DALL-E's edit and variation endpoints.",
-          image: "/images/chat3.png",
         },
         {
           title: "Message History",
           text: "Local storage-based chat history with image context preservation.",
-          image: "/images/chat4.png",
         },
       ],
       challenges: [
@@ -3106,7 +3090,6 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "React Journey",
           text: "CV application, memory game, and shopping cart. Learning React hooks, state management, and component lifecycle.",
-          image: "/images/project-img10.png",
         },
         {
           title: "Backend Basics",
@@ -3252,32 +3235,26 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         {
           title: "Fibonacci Spiral",
           text: "A mesmerizing visual representation of a Fibonacci spiral in a galaxy-like formation. Includes adjustable parameters for node size, distance, color, and zoom speed.",
-          image: "/images/path/to/fib_spiral_image.png",
         },
         {
           title: "Matrix Rainfall Effect",
           text: "An animated Matrix-style rainfall effect with customizable parameters including character density, replacement probability, color, and font.",
-          image: "/images/path/to/matrix_rainfall_image.png",
         },
         {
           title: "Plane Curves Visualization",
           text: "Interactive visualization of various plane curves including Hypotrochoid, Epitrochoid, Lissajous, Rose Curve, and Spirograph. Customize parameters like radii, frequencies, and number of circles, with real-time updates through a GUI.",
-          image: "/images/path/to/plane_curves_image.png",
         },
         {
           title: "Third Person Controls",
           text: "An example of third-person controls in the three.js JavaScript library, featuring a 3D model that can be controlled interactively.",
-          image: "/images/path/to/third_person_controls_image.png",
         },
         {
           title: "Interactive Map Visualization",
           text: "An interactive map visualization of Omega 365 Advantage holiday house locations worldwide, using jQuery, Bootstrap, and WebGL Earth.",
-          image: "/images/path/to/interactive_map_image.png",
         },
         {
           title: "Coulomb’s Law Simulation",
           text: "A Coulomb’s law simulation that visualizes the forces between charged particles. Includes features like teleportation, bounds enforcement, and various physics principles.",
-          image: "/images/path/to/coulombs_law_image.png",
         },
       ],
       challenges: [
