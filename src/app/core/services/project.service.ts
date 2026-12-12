@@ -1,5 +1,5 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { projectData, Project } from '../../data/projectData';
+import { projectData } from '../../data/projectData';
 import { filterProjectsByTech, sortProjectsByDate } from '../../data/techUtils';
 import { BrowserPlatformService } from './browser-platform.service';
 import { CARD_SIZES, cardSrcset, toWebp } from '../../shared/utils/webp';
