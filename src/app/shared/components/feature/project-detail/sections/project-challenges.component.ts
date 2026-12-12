@@ -52,7 +52,7 @@ import { ChallengeDetail } from '@data/projectData';
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .challenge-list {
       list-style: none;
@@ -83,7 +83,7 @@ import { ChallengeDetail } from '@data/projectData';
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.85rem;
       font-weight: 600;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
       background: hsl(var(--primary) / 0.1);
       border: 1px solid hsl(var(--primary) / 0.3);
     }

@@ -78,12 +78,12 @@ const ONGOING = 'wheko';
       font-size: 1.2rem;
       font-weight: 600;
     }
-    .recent-link:hover .recent-name { color: hsl(var(--primary)); }
+    .recent-link:hover .recent-name { color: hsl(var(--primary-text)); }
     .recent-meta {
       font-size: 0.875rem;
       color: hsl(var(--muted-foreground));
     }
-    .recent-meta.ongoing { color: hsl(var(--primary)); }
+    .recent-meta.ongoing { color: hsl(var(--primary-text)); }
     .recent-text {
       color: hsl(var(--muted-foreground));
       font-size: 0.95rem;

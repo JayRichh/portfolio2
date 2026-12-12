@@ -58,7 +58,7 @@ export class TechBadgeComponent {
     }
 
     if (this.isActive) {
-      return `${baseClasses} bg-primary/10 text-primary border-primary/20 shadow-sm`;
+      return `${baseClasses} bg-primary/10 text-primary-text border-primary/20 shadow-sm`;
     }
 
     return `${baseClasses} bg-secondary/20 text-foreground border-border hover:bg-secondary/40 hover:border-primary/30 cursor-pointer`;

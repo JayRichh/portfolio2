@@ -29,7 +29,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
         >
           <span class="text-sm font-medium text-foreground">Scroll to explore</span>
           <svg
-            class="h-6 w-6 animate-bounce text-primary"
+            class="h-6 w-6 animate-bounce text-primary-text"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"

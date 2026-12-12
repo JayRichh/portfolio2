@@ -45,7 +45,7 @@
   &.open {
     background: hsl(var(--card));
     border-color: hsl(var(--primary));
-    color: hsl(var(--primary));
+    color: hsl(var(--primary-text));
 
     &::before {
       opacity: 1;

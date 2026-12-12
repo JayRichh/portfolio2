@@ -50,7 +50,7 @@ import { FeatureDetail } from '@data/projectData';
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .feature-list {
       list-style: none;
@@ -80,7 +80,7 @@ import { FeatureDetail } from '@data/projectData';
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .feature-title {
       font-size: clamp(1.25rem, 1.8vw, 1.5rem);

@@ -177,7 +177,7 @@ export class FilterSectionComponent {
     const baseClasses = 'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-all';
 
     if (this.sortByRecent) {
-      return `${baseClasses} border-primary bg-primary/10 text-primary`;
+      return `${baseClasses} border-primary bg-primary/10 text-primary-text`;
     }
 
     return `${baseClasses} border-border bg-card text-foreground hover:border-primary/50`;

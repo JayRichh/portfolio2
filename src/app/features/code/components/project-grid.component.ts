@@ -28,7 +28,7 @@ import { CODE_CONSTANTS } from '../constants/code.constants';
           <div
             class="col-span-full flex flex-col items-center justify-center py-16"
             >
-            <h3 class="text-xl font-semibold text-primary">
+            <h3 class="text-xl font-semibold text-primary-text">
               No Projects Found
             </h3>
             <p class="mt-2 text-muted-foreground">

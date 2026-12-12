@@ -235,7 +235,7 @@
   }
 
   &.active {
-    color: hsl(var(--primary));
+    color: hsl(var(--primary-text));
 
     &::after {
       transform: scaleY(1);
@@ -261,7 +261,7 @@
 
   &.active {
     background: hsl(var(--accent) / 0.2);
-    color: hsl(var(--primary));
+    color: hsl(var(--primary-text));
     font-weight: 600;
   }
 }

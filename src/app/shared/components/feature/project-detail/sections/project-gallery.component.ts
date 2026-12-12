@@ -47,7 +47,7 @@ import { Component, Input, EventEmitter, Output, ChangeDetectionStrategy } from 
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
     }
     .gallery-mosaic {
       display: grid;

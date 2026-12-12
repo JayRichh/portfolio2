@@ -72,7 +72,7 @@ type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
       }
 
       &.link {
-        color: hsl(var(--primary));
+        color: hsl(var(--primary-text));
         text-decoration: underline;
 
         &:hover {

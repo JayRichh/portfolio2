@@ -25,10 +25,12 @@
     --secondary: 26 20% 85%;
     --secondary-foreground: 20 14% 18%;
     --muted: 26 18% 92%;
-    --muted-foreground: 20 10% 35%;
+    --muted-foreground: 20 10% 32%;
 
     /* Status Colors */
     --destructive: 4 75% 45%;
+    --primary-text: 25 50% 31%;
+    --destructive-text: 4 75% 36%;
     --destructive-foreground: 26 35% 98%;
     --success: 142 55% 42%;
     --success-foreground: 26 35% 98%;
@@ -69,6 +71,8 @@
     --muted-foreground: 26 18% 68%;
 
     --destructive: 4 65% 58%;
+    --primary-text: 25 35% 68%;
+    --destructive-text: 4 65% 74%;
     --destructive-foreground: 20 8% 10%;
     --success: 142 40% 58%;
     --success-foreground: 20 8% 10%;
@@ -103,11 +107,13 @@
     --secondary: 199 21% 92%;
     --secondary-foreground: 210 15% 25%;
     --muted: 210 28% 90%;
-    --muted-foreground: 210 10% 40%;
+    --muted-foreground: 210 10% 33%;
     --accent: 158 55% 35%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 4 70% 55%;
+    --primary-text: 158 60% 23%;
+    --destructive-text: 4 70% 36%;
     --destructive-foreground: 0 0% 100%;
     --success: 142 64% 40%;
     --success-foreground: 0 0% 100%;
@@ -144,6 +150,8 @@
     --accent-foreground: 0 0% 100%;
 
     --destructive: 4 70% 50%;
+    --primary-text: 158 60% 49%;
+    --destructive-text: 4 70% 76%;
     --destructive-foreground: 0 0% 100%;
     --success: 142 64% 40%;
     --success-foreground: 0 0% 100%;
@@ -181,9 +189,11 @@
     --secondary: 35 27% 80%;
     --secondary-foreground: 25 20% 25%;
     --muted: 43 73% 88%;
-    --muted-foreground: 25 20% 40%;
+    --muted-foreground: 25 20% 31%;
 
     --destructive: 4 75% 45%;
+    --primary-text: 24 54% 30%;
+    --destructive-text: 4 75% 35%;
     --destructive-foreground: 43 73% 95%;
     --success: 60 14% 40%;
     --success-foreground: 43 73% 95%;
@@ -221,6 +231,8 @@
     --muted-foreground: 43 60% 70%;
 
     --destructive: 4 65% 58%;
+    --primary-text: 24 40% 68%;
+    --destructive-text: 4 65% 72%;
     --destructive-foreground: 25 20% 8%;
     --success: 60 12% 58%;
     --success-foreground: 25 20% 8%;

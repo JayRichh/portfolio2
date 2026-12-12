@@ -73,7 +73,7 @@ export interface TocItem {
     }
     .toc-link:hover { color: hsl(var(--foreground)); }
     .toc-link.active {
-      color: hsl(var(--primary));
+      color: hsl(var(--primary-text));
       border-left-color: hsl(var(--primary));
       font-weight: 500;
     }
