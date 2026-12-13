@@ -28,9 +28,9 @@ export const projectsData: WorkProject[] = [
   {
     title: "AmpSize",
     description:
-      "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia. 84 calculators with worked steps and clause references, projects, plans and PDF reports, in seven languages, with a free Android app on Google Play.",
+      "Cable sizing and electrical calculators to AS/NZS 3008 and AS/NZS 3000 for New Zealand and Australia. 85 calculators with worked steps and clause references, projects, plans and PDF reports, in seven languages, with a free Android app on Google Play.",
     technologies: [
-      "Next.js 15",
+      "Next.js 16",
       "React",
       "TypeScript",
       "Tailwind CSS",
@@ -150,7 +150,6 @@ export const projectsData: WorkProject[] = [
       },
     ],
     links: {
-      live: "https://encompasstours.co.nz",
       code: "https://github.com/JayRichh",
     },
     theme: {
@@ -204,7 +203,6 @@ export const projectsData: WorkProject[] = [
       "Next.js 15",
       "TypeScript",
       "Tailwind CSS",
-      "Mapbox GL",
       "Mailer (SMTP)",
       "Zod",
       "reCAPTCHA",
@@ -274,7 +272,6 @@ export const projectsData: WorkProject[] = [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "reCAPTCHA",
       "Zod",
       "SMTP",
     ],
@@ -304,14 +301,14 @@ export const projectsData: WorkProject[] = [
   {
     title: "POE2 Tools",
     description:
-      "Next.js toolkit for Path of Exile 2 featuring skill tree visualization, build planning, and DPS calculations, demonstrating dynamic UI and complex integrations.",
+      "Free, open-source Path of Exile 2 tools: build planner, DPS calculators, passive skill tree, guides and patch notes. Runs in the browser with no account.",
     technologies: [
       "Next.js 15",
+      "React 18",
       "TypeScript",
       "Tailwind CSS",
-      "Supabase",
       "Framer Motion",
-      "OAuth",
+      "Vitest",
     ],
     mainImage: {
       src: "/images/poe.png",
@@ -363,7 +360,7 @@ export const projectsData: WorkProject[] = [
       },
     ],
     links: {
-      live: "https://steamshare.net",
+      live: "https://steamshare-jayrichdev.vercel.app",
       code: "https://github.com/JayRichh/steamshare",
     },
     theme: {
@@ -399,7 +396,7 @@ export const projectsData: WorkProject[] = [
       },
     ],
     links: {
-      live: "https://checkpoint-demo.vercel.app",
+      live: "https://checkpoint-self.vercel.app",
       code: "https://github.com/JayRichh/checkpoint",
     },
     theme: {

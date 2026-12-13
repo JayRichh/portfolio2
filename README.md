@@ -1,11 +1,11 @@
 # Portfolio 2.0 - Angular
 
-Modern Angular application migrated from Next.js, following 2025 best practices with standalone components, signals, and feature-based architecture.
+Modern Angular application migrated from Next.js, with standalone components, signals, and feature-based architecture.
 
 ## Tech Stack
 
-- **Angular 18+** - Latest standalone components architecture
-- **TypeScript 5** - Strict mode enabled
+- **Angular 22** - Standalone components architecture
+- **TypeScript 6** - Strict mode enabled
 - **SCSS + Tailwind CSS** - Hybrid styling approach
 - **RxJS 7** - Reactive state management
 - **Signals** - Fine-grained reactivity
@@ -57,7 +57,7 @@ src/
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ or 20+ (LTS versions recommended)
+- Node.js 22.x (the `engines` field in package.json)
 - npm 9+
 
 ### Installation
@@ -101,7 +101,7 @@ Run `npm run build` to build the project. The build artifacts will be stored in 
 - Mobile bottom navigation with safe-area support
 - Touch targets: minimum 44px (iOS standard)
 
-## Angular 2025 Best Practices
+## Angular Practices
 
 1. **Standalone Components** - No NgModules unless necessary
 2. **Signal-based Reactivity** - Fine-grained change detection
