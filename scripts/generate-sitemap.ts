@@ -21,9 +21,9 @@ const PRERENDER_PATH = resolve(__dirname, '../prerender-routes.txt');
 const newestProject = projectData.map(p => p.updatedAt).filter(Boolean).sort().at(-1);
 
 const pageUpdatedAt = {
-  home: '2026-12-12',
+  home: '2026-12-13',
   about: '2026-12-12',
-  work: '2026-12-12',
+  work: '2026-12-13',
   contact: '2026-12-12'
 };
 

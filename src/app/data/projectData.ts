@@ -51,7 +51,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/wheko-1.jpg",
     repoUrl: "",
     liveUrl: "",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-13",
     details: {
       title: "WHEKO - Co-op New Zealand RPG in Unreal Engine 5",
       description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. I am the only developer. All screenshots are in-engine frames from the current alpha build, not concept art.",
@@ -80,8 +80,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           image: "/images/wheko-3.jpg"
         },
         {
-          title: "Checks before merge",
-          text: "Every change goes through a pull request and a second review. Every system has a numeric verify step, and look work is proven by a frame beside its board."
+          title: "One check per change",
+          text: "All work lands on one main branch. A system is closed by its own check, such as a data check, a headless test or a scripted play run. Look work is proven by a frame beside its board."
         }
       ],
       challenges: [
@@ -91,11 +91,11 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
         {
           title: "Editor memory",
-          text: "Several live editors and shader workers exhausted system memory. Each editor seat now has a memory gate and a capped worker count."
+          text: "Several live editors and shader workers exhausted system memory. Now one editor holds the world map, and a memory watch guards its saves."
         },
         {
           title: "Parallel edits, one map",
-          text: "Parallel edits to one map conflict. One owner holds each area, and saved map content is the single source of truth."
+          text: "Parallel edits to one map conflict. Other edits now reach the one world editor through a queue, and world content is rebuilt from data rows by rerunnable scripts."
         }
       ],
       learnings: [
@@ -110,7 +110,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           title: "Game production",
           points: [
             { text: "Use bought packs as shipped before writing new systems." },
-            { text: "Finish one slice to a high bar before scaling it to the whole world." }
+            { text: "Prove each part on a small test stage first; the full world is the last step, not the test bench." }
           ]
         }
       ],
@@ -125,14 +125,14 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   },
   {
     title: "Kete",
-    description: "My agent manager. Runs Claude Code, Codex and Copilot sessions across repos and worktrees from one keyboard-first board.",
+    description: "My agent manager. Runs Claude Code, Codex, Cursor, Copilot, OpenCode and other agent sessions across repos and worktrees from one keyboard-first board.",
     imgUrl: "/images/kete-01-overview.png",
     repoUrl: "https://github.com/JayRichh/kete",
     liveUrl: "https://github.com/JayRichh/kete/releases",
-    updatedAt: "2026-11-21",
+    updatedAt: "2026-10-22",
     details: {
       title: "Kete - Agent Management for Coding Agents",
-      description: "Kete is the tool I built to run my own agentic workflows. It started as a Windows-native fork of nebula. It runs coding agents in git worktrees, groups them by repo and branch, and shows what needs my attention. I use it to test agent workflows and to run the WHEKO studio. It ships as a CLI, a terminal UI and a desktop app.",
+      description: "Kete is the tool I built to run my own agentic workflows. It started as a Windows-native fork of nebula. It runs coding agents in git worktrees, groups them by repo and branch, and shows what needs my attention. I use it to test agent workflows. It ships as a CLI, a terminal UI and a desktop app.",
       technologies: [
         "Rust",
         "Tokio",
@@ -199,10 +199,10 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/ampsize-home.webp",
     repoUrl: "",
     liveUrl: "https://ampsize.nz",
-    updatedAt: "2026-10-14",
+    updatedAt: "2026-10-16",
     details: {
       title: "AmpSize - Cable Sizing and Electrical Calculators",
-      description: "AmpSize runs 84 calculators that show worked steps and name the clause or table behind each result. Guides work one case from end to end, and learn pages explain one idea each. Signed-in users save calculations, group them into projects, draw a plan and export PDF reports. The site reads in seven languages, and the Android app is free on Google Play (https://play.google.com/store/apps/details?id=nz.ampsize.app). Every standards table carries a verification status. First release built between 17 and 19 September 2026; 68 releases by 14 October 2026.",
+      description: "AmpSize runs 85 calculators that show worked steps and name the clause or table behind each result. Guides work one case from end to end, and learn pages explain one idea each. Signed-in users save calculations, group them into projects, draw a plan and export PDF reports. The site reads in seven languages, and the Android app is free on Google Play (https://play.google.com/store/apps/details?id=nz.ampsize.app). Every standards table carries a verification status. First release built between 17 and 19 September 2026; release v84 by 16 October 2026.",
       technologies: [
         "Next.js 16",
         "React",
@@ -216,7 +216,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
       ],
       features: [
         {
-          title: "84 calculators with worked steps",
+          title: "85 calculators with worked steps",
           text: "The engine sizes cables and checks voltage drop, loop impedance, fault rating, conduit fill, max demand, motors and more. Every calculator prints the intermediate values, not just the answer, so a reviewer can follow the arithmetic."
         },
         {
@@ -296,12 +296,12 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio2",
     liveUrl: "https://jayrich.dev",
-    updatedAt: "2026-04-30",
+    updatedAt: "2026-12-13",
     details: {
       title: "Web Portfolio",
-      description: "A personal site that doubles as a sandbox for whatever framework or pattern I want to try next. The visible screenshots are from the very first build; the current version is a full Angular 18 rewrite with server rendering, structured data, and a self-contained contact API. The shape of the site has stayed roughly the same across rebuilds — what changes each time is the architecture underneath.",
+      description: "A personal site that doubles as a sandbox for whatever framework or pattern I want to try next. The visible screenshots are from the very first build; the current version is a full Angular 22 rewrite with server rendering, structured data, and a self-contained contact API. The shape of the site has stayed roughly the same across rebuilds — what changes each time is the architecture underneath.",
       technologies: [
-        "Angular 18",
+        "Angular 22",
         "TypeScript",
         "SCSS",
         "Tailwind CSS",
@@ -573,7 +573,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/eweb4.webp",
     repoUrl: "",
     liveUrl: "https://elitescreens.co.nz",
-    updatedAt: "2025-06-04",
+    updatedAt: "2026-12-13",
     details: {
       title: "Elite Garage Screens - NZ Business Website",
       description:
@@ -583,7 +583,6 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         "TypeScript",
         "Tailwind CSS",
         "Mailer (SMTP)",
-        "Mapbox GL",
         "reCAPTCHA",
         "Zod",
         "Framer Motion",
@@ -678,7 +677,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/toolimg2.webp",
     repoUrl: "https://github.com/JayRichh/jayrichh.github.io",
     liveUrl: "https://jayrichh.github.io/",
-    updatedAt: "2026-01-20",
+    updatedAt: "2026-01-28",
     details: {
       title: "Web Tools - Developer Utilities",
       description:
@@ -1054,8 +1053,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/encompass-hero.jpg",
     heroImgUrl: "/images/encompass-hero.webp",
     repoUrl: "https://github.com/JayRichh",
-    liveUrl: "https://encompasstours.co.nz",
-    updatedAt: "2024-11-19",
+    liveUrl: "",
+    updatedAt: "2026-10-02",
     details: {
       title: "Encompass Tours",
       description:
@@ -1092,7 +1091,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
         {
           title: "Interactive Maps",
-          text: "Tour route visualization using Mapbox GL JS with custom styling. Cached route data and vector tiles for offline support.",
+          text: "Tour route maps drawn with Leaflet, which needs no map token.",
         },
       ],
       challenges: [
@@ -1153,23 +1152,23 @@ const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "POE2 Tools",
     description:
-      "Next.js toolkit for Path of Exile 2 featuring skill tree visualization, build planning, and DPS calculations. Uses Supabase for auth/data and integrates with POE API for character syncing.",
+      "Free, open-source Path of Exile 2 tools: build planner, DPS calculators, passive skill tree, guides and patch notes. Runs in the browser with no account.",
     imgUrl: "/images/poe.png",
     repoUrl: "https://github.com/JayRichh/poe2",
     liveUrl: "https://poe2.dev",
-    updatedAt: "2024-12-19",
+    updatedAt: "2026-12-13",
     details: {
       title: "POE2 Tools",
       description:
-        "Next.js application providing essential tools for Path of Exile 2 players. Features skill tree planning with node visualization, build management with POE account integration, and detailed DPS calculations.",
+        "Next.js application with tools for Path of Exile 2 players: a build planner, DPS, speed and currency calculators, an interactive passive skill tree, ascendancy and mechanics pages, guides, and patch notes with an RSS feed. Builds are saved in the browser and shared by link, so no account is needed.",
       technologies: [
         "Next.js 15",
+        "React 18",
         "TypeScript",
         "Tailwind CSS",
-        "Supabase",
         "Python (Tree Scanner)",
         "Framer Motion",
-        "POE OAuth",
+        "Vitest",
       ],
       features: [
         {
@@ -1179,17 +1178,17 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         },
         {
           title: "DPS Calculator",
-          text: "Dual weapon damage calculator supporting physical, elemental and chaos damage types. Includes global modifiers, real-time updates, and calculation history tracking. Visualizes damage type distribution for build analysis.",
+          text: "Compares weapons and shows the DPS change between them, with a breakdown by damage type, crit and penetration. You type in weapon stats and modifiers; the calculation runs in the browser.",
           image: "/images/poe2.png",
         },
         {
-          title: "Build Management",
-          text: "Build planning system with template support and build sharing. Integrates with POE accounts for character data syncing. Uses server-side rendering for optimal performance and includes public/private visibility options.",
+          title: "Build Planner",
+          text: "Equipment, skills and passives in one place, with notes and import/export. Builds are stored in the browser and shared as a compressed link.",
           image: "/images/poe3.png",
         },
         {
-          title: "Authentication System",
-          text: "Supabase authentication with email verification and password reset. Includes POE OAuth for account linking and protected routes. Features seamless session management and auth state syncing.",
+          title: "Guides, Mechanics and Patch Notes",
+          text: "Ascendancy pages, a mechanics reference, guides, and patch notes and news with an RSS feed.",
         },
       ],
       challenges: [
@@ -1219,17 +1218,6 @@ const rawProjects: Omit<Project, 'slug'>[] = [
           ],
         },
         {
-          title: "Authentication Patterns",
-          points: [
-            {
-              text: "Built secure auth flows with Supabase including email verification and session management",
-            },
-            {
-              text: "Integrated POE OAuth with proper token refresh and error handling",
-            },
-          ],
-        },
-        {
           title: "Performance Optimization",
           points: [
             {
@@ -1251,7 +1239,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/golfhero.png",
     repoUrl: "https://github.com/JayRichh/golf2go",
     liveUrl: "https://golf2go.co.nz",
-    updatedAt: "2024-12-04",
+    updatedAt: "2026-12-13",
     details: {
       title: "Golf2Go - Professional Mini Golf Services",
       description:
@@ -1260,7 +1248,6 @@ const rawProjects: Omit<Project, 'slug'>[] = [
         "Next.js",
         "TypeScript",
         "Tailwind CSS",
-        "reCAPTCHA",
         "Zod",
         "SMTP",
       ],
@@ -1346,7 +1333,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/steam4.jpg",
     heroImgUrl: "/images/steam4.webp",
     repoUrl: "https://github.com/JayRichh/steamshare",
-    liveUrl: "https://steamshare.net",
+    liveUrl: "https://steamshare-jayrichdev.vercel.app",
     updatedAt: "2024-11-22",
     details: {
       title: "SteamShare - Steam Screenshot Platform",
@@ -1446,7 +1433,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
       "Trip planning app built with Next.js. Handles timelines, budgets, and activity tracking.",
     imgUrl: "/images/tiki1.png",
     repoUrl: "",
-    liveUrl: "https://tiki.tours",
+    liveUrl: "",
     updatedAt: "2025-01-10",
     details: {
       title: "Tiki Tours",
@@ -1895,7 +1882,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/otf-vue1.webp",
     repoUrl: "https://github.com/JayRichh/otf-vue",
     liveUrl: "http://otf-vue.vercel.app",
-    updatedAt: "2024-01-25",
+    updatedAt: "2024-06-09",
     details: {
       title: "Off The Floor - Vue Learning Project",
       description:
@@ -2372,7 +2359,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/v2.webp",
     repoUrl: "https://github.com/JayRichh/v-2",
     liveUrl: "",
-    updatedAt: "2024-09-10",
+    updatedAt: "2024-10-08",
     details: {
       title: "V2 - Audio Visualization Testing",
       description:
@@ -3334,8 +3321,8 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/main1.jpg",
     heroImgUrl: "/images/main1.webp",
     repoUrl: "https://github.com/JayRichh/portfolio",
-    liveUrl: "https://jayrich.dev",
-    updatedAt: "2024-11-18",
+    liveUrl: "https://portfolio-jayrichdev.vercel.app",
+    updatedAt: "2025-11-28",
     details: {
       title: "Portfolio Website",
       description:
