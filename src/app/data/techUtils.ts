@@ -1,6 +1,6 @@
 export const universalRelaxation = (tech: string): string => {
   const techMap: Record<string, string[]> = {
-    "Angular": ["Angular", "Angular 18", "Angular 18+"],
+    "Angular": ["Angular", "Angular 18", "Angular 18+", "Angular 22"],
     ".NET": [".NET", ".NET Core", "ASP.NET", "ASP.NET Core"],
     "Vue.js": ["Vue", "Vue3", "Vue 3", "VueJS", "Vue 2"],
     React: ["React.js", "ReactJS", "React 18"],
