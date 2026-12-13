@@ -202,7 +202,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     updatedAt: "2026-10-16",
     details: {
       title: "AmpSize - Cable Sizing and Electrical Calculators",
-      description: "AmpSize runs 85 calculators that show worked steps and name the clause or table behind each result. Guides work one case from end to end, and learn pages explain one idea each. Signed-in users save calculations, group them into projects, draw a plan and export PDF reports. The site reads in seven languages, and the Android app is free on Google Play (https://play.google.com/store/apps/details?id=nz.ampsize.app). Every standards table carries a verification status. First release built between 17 and 19 September 2026; 84 releases by 16 October 2026.",
+      description: "AmpSize runs 85 calculators that show worked steps and name the clause or table behind each result. Guides work one case from end to end, and learn pages explain one idea each. Signed-in users save calculations, group them into projects, draw a plan and export PDF reports. The site reads in seven languages, and the Android app is free on Google Play (https://play.google.com/store/apps/details?id=nz.ampsize.app). Every standards table carries a verification status. First release built between 17 and 19 September 2026; release v84 by 16 October 2026.",
       technologies: [
         "Next.js 16",
         "React",
@@ -677,7 +677,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     heroImgUrl: "/images/toolimg2.webp",
     repoUrl: "https://github.com/JayRichh/jayrichh.github.io",
     liveUrl: "https://jayrichh.github.io/",
-    updatedAt: "2026-10-24",
+    updatedAt: "2026-01-28",
     details: {
       title: "Web Tools - Developer Utilities",
       description:
@@ -960,7 +960,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     imgUrl: "/images/ascii1.png",
     repoUrl: "https://github.com/JayRichh/ascii/",
     liveUrl: "https://jayrichh.github.io/ascii/",
-    updatedAt: "2026-10-24",
+    updatedAt: "2025-01-26",
     details: {
       title: "ASCII Art Generator",
       description:
