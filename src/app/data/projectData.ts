@@ -47,14 +47,14 @@ export interface Project {
 const rawProjects: Omit<Project, 'slug'>[] = [
   {
     title: "WHEKO",
-    description: "Co-op open-world RPG set in New Zealand, built in Unreal Engine 5. One developer.",
+    description: "Co-op open-world RPG set in New Zealand, built in Unreal Engine 5.",
     imgUrl: "/images/wheko-1.jpg",
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2026-12-13",
     details: {
       title: "WHEKO - Co-op New Zealand RPG in Unreal Engine 5",
-      description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. I am the only developer. All screenshots are in-engine frames from the current alpha build, not concept art.",
+      description: "WHEKO is a co-op open-world RPG set on a stylised New Zealand coast. Players fish, sail, build and explore beaches, bush and small settlements. All screenshots are in-engine frames from the current alpha build, not concept art.",
       technologies: [
         "Unreal Engine 5",
         "C++",
