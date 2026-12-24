@@ -3,6 +3,7 @@ import { createWriteStream, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { projectData } from '../src/app/data/projectData';
+import { mixes } from '../src/app/data/mixes.generated';
 import { SITE_URL } from '../src/app/core/site-url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -36,6 +37,7 @@ const staticRoutes: RouteEntry[] = [
   { url: '/about', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.about },
   { url: '/code', changefreq: EnumChangefreq.WEEKLY, priority: 0.9, lastmod: newestProject },
   { url: '/work', changefreq: EnumChangefreq.MONTHLY, priority: 0.7, lastmod: pageUpdatedAt.work },
+  { url: '/mixes', changefreq: EnumChangefreq.MONTHLY, priority: 0.7, lastmod: mixes[0]?.publishedAt },
   { url: '/contact', changefreq: EnumChangefreq.MONTHLY, priority: 0.8, lastmod: pageUpdatedAt.contact }
 ];
 

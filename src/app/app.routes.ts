@@ -53,6 +53,20 @@ const workMeta: RouteMeta = {
   ]
 };
 
+const mixesMeta: RouteMeta = {
+  meta: {
+    title: 'DJ Mixes',
+    description: 'DJ mixes by Jayden Richardson: organic house, dub, techno, trance and jungle, with full tracklists, played over a windswept meadow.',
+    ogTitle: 'DJ Mixes - Jayden Richardson',
+    ogDescription: 'Organic house, dub, techno, trance and jungle mixes with full tracklists.',
+    canonical: '/mixes'
+  },
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Mixes', url: '/mixes' }
+  ]
+};
+
 const contactMeta: RouteMeta = {
   meta: {
     title: 'Get In Touch',
@@ -99,6 +113,11 @@ export const routes: Routes = [
     path: 'work',
     loadComponent: () => import('./features/work/pages/work-page/work-page.component').then(m => m.WorkPageComponent),
     data: workMeta
+  },
+  {
+    path: 'mixes',
+    loadComponent: () => import('./features/mixes/pages/mixes-page/mixes-page.component').then(m => m.MixesPageComponent),
+    data: mixesMeta
   },
   {
     path: 'contact',

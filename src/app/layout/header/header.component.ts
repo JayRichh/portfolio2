@@ -41,6 +41,7 @@ export class HeaderComponent implements OnInit {
     { label: 'About', path: '/about' },
     { label: 'Code', path: '/code' },
     { label: 'Work', path: '/work' },
+    { label: 'Mixes', path: '/mixes' },
     { label: 'Contact', path: '/contact' },
   ];
 
