@@ -5,7 +5,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "prebuild": "npm run generate:github && npm run generate:sitemap && npm run check:webp",
+    "prebuild": "npm run generate:github && npm run generate:mixes && npm run generate:sitemap && npm run check:webp",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
@@ -17,6 +17,7 @@
     "dev": "concurrently \"npm start\" \"npm run server\"",
     "generate:sitemap": "tsx scripts/generate-sitemap.ts",
     "generate:github": "tsx scripts/generate-github-snapshot.ts",
+    "generate:mixes": "tsx scripts/generate-mixes.ts",
     "generate:webp": "tsx scripts/generate-webp.ts",
     "check:webp": "tsx scripts/generate-webp.ts --check"
   },

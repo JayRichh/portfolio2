@@ -1,0 +1,299 @@
+.stage {
+  --ink: #fffaf0;
+  --ink-shade: rgb(10 12 24 / 0.68);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6.5rem 1.25rem 1.5rem;
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.stage.ink-dark {
+  --ink: #10202a;
+  --ink-shade: rgb(255 250 235 / 0.6);
+}
+
+.meadow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+// Evens out the sky behind the text only. The rest of the scene is left alone.
+.meadow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 47rem 42rem at 4% 17rem, var(--ink-shade) 20%, transparent);
+}
+
+.now {
+  max-width: 34rem;
+  text-shadow: 0 1px 10px var(--ink-shade);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.style {
+  margin: 0.9rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.artists {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  min-height: 3rem;
+}
+
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: var(--radius);
+  background: #b3262e;
+  color: #fffaf0;
+  font-weight: 700;
+  text-shadow: none;
+  transition: background-color 0.2s ease-out;
+}
+
+.play:hover { background: #962029; }
+
+.length {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.out {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-radius: var(--radius);
+  background: var(--ink-shade);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.out:hover { text-decoration-thickness: 2px; }
+
+.player {
+  width: 100%;
+  max-width: 30rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.playing {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.skies {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(2.75rem, 1fr));
+  gap: 0.5rem;
+}
+
+.sky {
+  height: 2.75rem;
+  border: 2px solid rgb(255 250 240 / 0.55);
+  border-radius: 0.35rem;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease-out;
+}
+
+.sky:hover { border-color: #fffaf0; }
+
+.sky[aria-pressed='true'] {
+  border: 3px solid #fffaf0;
+}
+
+.sky:focus-visible,
+.play:focus-visible,
+.out:focus-visible {
+  outline: 3px solid #fffaf0;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #10202a;
+}
+
+.below {
+  display: grid;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 5rem;
+}
+
+.below > section { min-width: 0; }
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin: 0.5rem 0 1.5rem;
+  color: hsl(var(--muted-foreground));
+
+  a {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.tracks,
+.mixes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  margin-left: -0.75rem;
+  border-radius: 0.4rem;
+  text-align: left;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.track.untimed { display: flex; }
+
+button.track:hover { background: hsl(var(--muted)); }
+
+.time {
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.current .track {
+  background: hsl(var(--muted));
+  font-weight: 700;
+}
+
+.current .time { color: hsl(var(--primary-text)); }
+
+.mix {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  column-gap: 1rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin-left: -0.75rem;
+  border-radius: 0.5rem;
+  text-align: left;
+}
+
+.mix:hover,
+.mix[aria-pressed='true'] { background: hsl(var(--muted)); }
+
+.thumb {
+  grid-row: 1 / span 3;
+  height: 3rem;
+  border-radius: 0.35rem;
+}
+
+.mix-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.mix-style {
+  grid-column: 2;
+  grid-row: 2;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.mix-meta {
+  grid-column: 2;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .meadow::after { background: linear-gradient(var(--ink-shade) 45%, transparent 66%); }
+}
+
+@media (min-width: 768px) {
+  .stage { padding: 7rem 3rem 2rem; }
+
+  .skies {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(2.75rem, 4.5rem);
+    justify-content: start;
+    align-items: end;
+  }
+
+  .sky { transform-origin: bottom; }
+  .sky[aria-pressed='true'] { transform: scale(1.18); margin: 0 0.4rem; }
+
+  .below { padding: 6rem 3rem 7rem; }
+}
+
+@media (min-width: 1024px) {
+  .below { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 5rem; }
+  .below > section:last-child { position: sticky; top: 6rem; align-self: start; }
+}
+
+@media (min-width: 560px) {
+  .mix { grid-template-columns: 4rem 1fr auto; }
+  .thumb { grid-row: 1 / span 2; }
+  .mix-meta { grid-column: 3; grid-row: 1; }
+}
+
+// Short, wide screens: a phone on its side.
+@media (max-height: 560px) and (min-width: 600px) {
+  .stage { padding-top: 5rem; }
+  .name { font-size: 2.25rem; }
+  .actions { margin-top: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky, .play { transition: none; }
+}

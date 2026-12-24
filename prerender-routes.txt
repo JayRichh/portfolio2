@@ -2,6 +2,7 @@
 /about
 /code
 /work
+/mixes
 /contact
 /code/wheko
 /code/kete
