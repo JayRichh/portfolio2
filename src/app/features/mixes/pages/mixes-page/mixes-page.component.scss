@@ -1,6 +1,6 @@
 .stage {
   --ink: #fffaf0;
-  --ink-shade: rgb(10 12 24 / 0.68);
+  --ink-shade: rgb(10 12 24 / 0.6);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -24,17 +24,21 @@
   z-index: -1;
 }
 
-// Evens out the sky behind the text only. The rest of the scene is left alone.
-.meadow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 47rem 42rem at 4% 17rem, var(--ink-shade) 20%, transparent);
-}
-
 .now {
+  position: relative;
+  width: fit-content;
   max-width: 34rem;
   text-shadow: 0 1px 10px var(--ink-shade);
+}
+
+// Evens out the sky behind the text and nowhere else.
+.now::before {
+  content: '';
+  position: absolute;
+  inset: -7rem -13rem -6rem;
+  z-index: -1;
+  background: var(--ink-shade);
+  mask: radial-gradient(closest-side, #000 50%, transparent);
 }
 
 .name {
@@ -116,6 +120,19 @@
 
 .playing {
   margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.pick { max-width: 100%; }
+
+.hint {
+  width: fit-content;
+  margin: 0 0 0.6rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.35rem;
+  background: rgb(10 12 24 / 0.72);
+  color: #fffaf0;
+  font-size: 0.9375rem;
   font-weight: 600;
 }
 
@@ -253,10 +270,6 @@ button.track:hover { background: hsl(var(--muted)); }
   color: hsl(var(--muted-foreground));
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 767px) {
-  .meadow::after { background: linear-gradient(var(--ink-shade) 45%, transparent 66%); }
 }
 
 @media (min-width: 768px) {

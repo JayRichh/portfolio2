@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, NgZone, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, NgZone, signal, untracked, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { mixes } from '@data/mixes.generated';
@@ -8,7 +8,7 @@ import type { MeadowScene } from '../../components/meadow/meadow.renderer';
 import { formatTime, splitTitle } from '../../mix-parse';
 import type { Mix, MixTrack } from '../../mix.model';
 import { moodFor } from '../../moods';
-import { loadWidgetApi, SoundCloudWidget } from '../../soundcloud-widget';
+import { loadWidgetApi, SoundCloudWidget, widgetApi } from '../../soundcloud-widget';
 
 const entries = mixes.map(mix => {
   const mood = moodFor(mix);
@@ -36,12 +36,16 @@ export class MixesPageComponent {
   readonly entries = entries;
   readonly formatTime = formatTime;
   readonly selected = signal(entries[0]);
+  /** The sky button under the pointer or focus. */
+  readonly hinted = signal<(typeof entries)[number] | null>(null);
   /** The mix loaded in the SoundCloud player, or null before the first play. */
   readonly loaded = signal<Mix | null>(null);
   readonly playing = signal(false);
   readonly positionMs = signal(0);
 
+  private readonly frame = viewChild<ElementRef<HTMLIFrameElement>>('frame');
   private widget: SoundCloudWidget | null = null;
+  private started = false;
   private pendingSeekMs: number | null = null;
   private destroyed = false;
 
@@ -66,13 +70,17 @@ export class MixesPageComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => { this.destroyed = true; });
+    effect(() => {
+      const frame = this.frame()?.nativeElement;
+      if (frame) untracked(() => this.connect(frame));
+    });
   }
 
   /** Changes the sky. If something is already playing, the new mix takes over. */
   select(mix: (typeof entries)[number]): void {
     if (mix === this.selected()) return;
     this.selected.set(mix);
-    if (this.loaded()) this.play();
+    if (this.loaded()) void this.play();
   }
 
   selectFromList(mix: (typeof entries)[number]): void {
@@ -80,40 +88,47 @@ export class MixesPageComponent {
     this.stage().nativeElement.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
-  play(fromSeconds: number | null = null): void {
+  async play(fromSeconds: number | null = null): Promise<void> {
+    const mix = this.selected();
     const seekMs = fromSeconds === null ? null : fromSeconds * 1000;
-    if (this.loaded() === this.selected() && this.widget) {
-      if (seekMs !== null) {
-        this.widget.seekTo(seekMs);
-        this.positionMs.set(seekMs);
-      }
-      this.widget.play();
+    if (this.loaded() === mix) {
+      if (seekMs !== null) this.positionMs.set(seekMs);
+      // The player ignores a seek until it has started, so hold it for the first PLAY.
+      if (!this.started) this.pendingSeekMs = seekMs ?? this.pendingSeekMs;
+      else if (seekMs !== null) this.widget?.seekTo(seekMs);
+      this.widget?.play();
       return;
     }
-    this.widget = null;
-    this.playing.set(false);
-    this.positionMs.set(seekMs ?? 0);
     this.pendingSeekMs = seekMs;
-    this.loaded.set(this.selected());
+    // The API must be listening before the player frame exists, or its ready message is lost.
+    // If the API is blocked or slow, the player still works on its own.
+    await loadWidgetApi().catch(() => null);
+    if (this.destroyed || mix !== this.selected()) return;
+    this.widget = null;
+    this.started = false;
+    this.playing.set(false);
+    this.positionMs.set(this.pendingSeekMs ?? 0);
+    this.loaded.set(mix);
   }
 
   playTrack(track: MixTrack): void {
-    this.play(track.at);
+    void this.play(track.at);
   }
 
-  /** Runs when the player frame has loaded. The player works alone if the API script is blocked. */
-  async connect(frame: HTMLIFrameElement): Promise<void> {
+  private connect(frame: HTMLIFrameElement): void {
+    // Play removes its own button, so hand keyboard focus to the player that replaced it.
+    if (document.activeElement === document.body) frame.focus({ preventScroll: true });
     const mix = this.loaded();
-    const api = await loadWidgetApi().catch(() => null);
-    if (!api || this.destroyed || mix !== this.loaded()) return;
+    const api = widgetApi();
+    if (!api) return;
     const widget = api.Widget(frame);
     const on = (event: string, run: (e?: { currentPosition: number }) => void) =>
-      widget.bind(event, e => this.zone.run(() => { if (mix === this.loaded()) run(e); }));
+      widget.bind(event, e => this.zone.run(() => { if (!this.destroyed && mix === this.loaded()) run(e); }));
 
     on(api.Widget.Events.READY, () => { this.widget = widget; });
     on(api.Widget.Events.PLAY, () => {
       this.playing.set(true);
-      // A seek sent before playback starts is ignored by the player.
+      this.started = true;
       if (this.pendingSeekMs !== null) widget.seekTo(this.pendingSeekMs);
       this.pendingSeekMs = null;
     });

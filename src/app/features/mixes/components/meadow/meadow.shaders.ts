@@ -36,6 +36,10 @@ vec4 project(vec3 p) {
 }
 float pixel(float dist) { return 2.0 * dist / (uF * uRes.y); }
 vec3 fogged(vec3 c, float dist) { return mix(uHorizon, c, exp(-uFog * dist)); }
+// 0 where the page sets its text (top left, or the top half on a phone), so nothing drifts across it.
+float clearAir(vec2 at) {
+  return uRes.x > uRes.y ? max(smoothstep(-0.25, 0.05, at.x), 1.0 - smoothstep(-0.2, -0.1, at.y)) : 1.0 - smoothstep(-0.15, 0.0, at.y);
+}
 float sunlit(vec4 clip) { return exp(-abs(clip.x / clip.w - uSun.x) * 2.2); }
 `;
 
@@ -55,12 +59,14 @@ void main() { gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2
 
 export const SKY_FRAGMENT = `${FRAGMENT}
 uniform sampler2D uWave;
-uniform float uProgress;
+uniform float uProgress, uOpen;
 float wave(float u) { return texture(uWave, vec2(u, 0.5)).r; }
 void main() {
   vec2 p = gl_FragCoord.xy / uRes * 2.0 - 1.0;
   float aspect = uRes.x / uRes.y, u = p.x * 0.5 + 0.5;
   float up = p.y - uHor;
+  // The mix spans the open water; the tree stands to the right of it.
+  float along = u / uOpen;
   float d = length(vec2((p.x - uSun.x) * aspect, up - uSun.y));
   vec3 c;
   if (up > 0.0) {
@@ -73,15 +79,15 @@ void main() {
     c = mix(c, uSunC, 0.55 * exp(-d * 4.2));
     if (d < 0.085) c = uSunC;
     // Two island ranges: the near one is the mix's own waveform.
-    float behind = 0.05 + 0.10 * wave(u * 0.6 + 0.23);
+    float behind = 0.05 + 0.10 * wave(fract(along * 0.45 + 0.23));
     if (up < behind) c = mix(uRidge, uHorizon, 0.62);
-    float h = 0.012 + 0.21 * wave(u);
+    float h = 0.012 + 0.21 * wave(along > 1.0 ? 2.0 - along : along);
     if (up < h) {
-      bool played = u < uProgress;
+      float played = (1.0 - smoothstep(uProgress - 0.025, uProgress + 0.025, along)) * step(0.001, uProgress);
       c = mix(uRidge, uHorizon, 0.12 + 0.38 * (1.0 - up / h));
       c *= 0.9 + 0.2 * noise(vec2(u * 90.0, up * 60.0));
-      if (played) c = mix(c, uSunC, 0.3);
-      if (up > h - 4.0 / uRes.y) c = mix(c, uSunC, played ? 0.95 : 0.3);
+      c = mix(c, uSunC, 0.3 * played);
+      if (up > h - 4.0 / uRes.y) c = mix(c, uSunC, mix(0.3, 0.95, played));
     }
     c = mix(c, uHorizon, clamp(uFog * 9.0, 0.0, 0.72) * (1.0 - smoothstep(0.0, 0.3, up)));
   } else {
@@ -209,6 +215,10 @@ void main() {
     tint = mix(uSunC, vec3(0.86, 1.0, 0.45), uNight);
     size = pixel(-w.z) * mix(0.55, step(0.35, sin(uTime * (0.8 + seed) + seed * 80.0)), uNight);
   }
+  if (kind == 7) {
+    vec4 at = project(w);
+    size *= step(0.5, clearAir(at.xy / at.w));
+  }
   w.xy += q * shape * size;
   gl_Position = project(w);
   vec3 ambient = mix(vec3(1.0), mix(uHorizon, uSunC, 0.6), 0.5) * (1.0 - 0.52 * uNight);
@@ -242,12 +252,13 @@ void main() {
     if (r > 0.62 + 0.42 * leaf) discard;
     c *= 0.62 + 0.62 * leaf + 0.2 * vUv.y;
   } else if (vKind == 5) {
-    // A burst of stamens with pollen at the tips.
-    float ray = hash(vec2(floor(a * 3.4), floor(vSeed * 97.0)));
-    float reach = 0.62 + 0.38 * ray;
-    if (r > reach) discard;
-    c *= 0.55 + 0.6 * r + 0.25 * ray;
-    if (r > reach - 0.14 && ray > 0.6) c = mix(c, vec3(1.0, 0.8, 0.4) * max(c.r, 0.3), 0.6);
+    // A domed brush: fine stamens fanning up and out, sparse at the ends, a few tipped with pollen.
+    float fan = atan(vUv.x, vUv.y + 0.7);
+    float ray = hash(vec2(floor(fan * 11.0), floor(vSeed * 97.0)));
+    float reach = length(vec2(vUv.x, vUv.y + 0.7)) / 1.55;
+    if (abs(fan) > 1.25 || reach > 0.6 + 0.4 * ray || (reach > 0.5 && ray < 0.4)) discard;
+    c *= 0.5 + 0.55 * reach + 0.35 * ray;
+    if (reach > 0.82 && ray > 0.86) c = mix(c, vec3(1.0, 0.82, 0.42) * max(c.r, 0.3), 0.7);
   }
   if (vKind == 8) {
     float body = sqrt(max(0.0, 1.0 - vUv.y * vUv.y)) * (0.75 - 0.35 * vUv.y);
@@ -262,21 +273,20 @@ export const WISP_VERTEX = `${VERTEX}
 in vec4 aWisp;
 out float vA;
 vec3 path(float u) {
-  float th = smoothstep(-0.8, 0.8, u - (aWisp.y - 0.2) * 7.0) * 6.2832, r = 0.26 + 0.26 * aWisp.z;
-  return vec3(u + r * sin(th), 0.55 + 2.3 * aWisp.x + 0.2 * sin(u * 0.7 + aWisp.y * 9.0) + r * (1.0 - cos(th)), -4.0 - 11.0 * aWisp.z + u * 0.12);
+  float th = smoothstep(-0.4, 0.4, u - (aWisp.y - 0.5) * 9.0) * 6.2832, r = 0.11 + 0.08 * aWisp.x;
+  // Half run low over the near grass, half pass behind the tree.
+  bool low = aWisp.z < 0.5;
+  return vec3(u + r * sin(th), (low ? 0.4 + 0.35 * aWisp.x : 0.9 + 1.6 * aWisp.x) + 0.1 * sin(u * 0.9 + aWisp.y * 9.0) + r * (1.0 - cos(th)), low ? -4.0 - 6.0 * aWisp.z : -11.8 - 6.0 * (aWisp.z - 0.5));
 }
 void main() {
   float s = float(gl_VertexID / 2) / 47.0, side = float(gl_VertexID % 2) * 2.0 - 1.0;
   float life = fract(uPhase * (0.035 + 0.02 * aWisp.y) + aWisp.w);
-  float u = life * 26.0 - 11.0 - (1.0 - s) * (3.4 + 2.5 * aWisp.x);
+  float u = life * 26.0 - 11.0 - (1.0 - s) * (1.5 + 1.3 * aWisp.x);
   vec3 p = path(u), q = path(u + 0.05);
   vec2 n = normalize(vec2(p.y - q.y, q.x - p.x));
-  p.xy += n * side * max(0.02 * sin(3.1416 * s), pixel(-p.z) * 0.55);
+  p.xy += n * side * pixel(-p.z) * 0.5;
   gl_Position = project(p);
-  // Keep the air clear where the page sets its text: top left, or the top half on a phone.
-  vec2 at = gl_Position.xy / gl_Position.w;
-  float clear = uRes.x > uRes.y ? max(smoothstep(-0.25, 0.1, at.x), smoothstep(-0.1, -0.2, at.y)) : smoothstep(0.05, -0.1, at.y);
-  vA = clear * sin(3.1416 * s) * sin(3.1416 * life) * clamp(0.25 + uWind * 0.6, 0.0, 0.8);
+  vA = clearAir(gl_Position.xy / gl_Position.w) * sin(3.1416 * s) * sin(3.1416 * life) * clamp(0.3 + uWind * 0.4, 0.0, 0.62);
 }`;
 
 export const WISP_FRAGMENT = `${FRAGMENT}

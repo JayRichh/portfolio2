@@ -83,9 +83,11 @@ function growTree(): { trunk: number[]; sprites: number[] } {
   const near = (t: Rgb, r: number): Rgb => [t[0] + (rnd() - 0.5) * r, t[1] + (rnd() - 0.32) * r * 0.62, t[2] + (rnd() - 0.5) * r];
   for (const t of tips) {
     for (let i = 0; i < 15; i++) put(near(t, 1.5), 0.24 + rnd() * 0.16, 4);
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 15; i++) {
       const p = near(t, 1.65);
-      if (p[1] > mid[1] - 0.75 + rnd() * 0.7) put([p[0], Math.min(p[1] + 0.14, t[1] + 0.3), p[2] + 0.4], 0.11 + rnd() * 0.1, 5);
+      if (p[1] < mid[1] - 0.75 + rnd() * 0.7) continue;
+      const head: Rgb = [p[0], Math.min(p[1] + 0.12, t[1] + 0.52), p[2] + 0.4];
+      for (let j = 0; j < 5; j++) put(near(head, 0.42), 0.085 + rnd() * 0.05, 5);
     }
     if (rnd() < 0.7) put(near(t, 1.2), 0.03, 6);
   }
@@ -116,6 +118,9 @@ export class MeadowRenderer {
   private swayTarget = 0;
   private aspect = 0;
   private horizon = 0;
+  /** Share of the width that is open water, left of the tree. The mix is drawn across it. */
+  private open = 1;
+  private smoothing = 1;
   private tree: [number, number, number, number] = [0, 0, 0, 1];
   private raf = 0;
   private last = 0;
@@ -211,6 +216,7 @@ export class MeadowRenderer {
     if (Math.abs(aspect - this.aspect) > 0.02) {
       this.aspect = aspect;
       this.plant();
+      this.ease(1);
     }
     this.draw();
   }
@@ -222,7 +228,11 @@ export class MeadowRenderer {
     for (const key of COLOUR_KEYS) {
       this.colours[key] = hex(mood[COLOURS[key]]).map((v, i) => to(this.colours[key]?.[i], v)) as Rgb;
     }
-    for (const key of SCALARS) this.scalars[key] = to(this.scalars[key], key === 'sunX' && progress !== null ? progress : mood[key]);
+    // Once a mix is playing the sun is its playhead, so it stays clear of the hills.
+    const sunX = progress === null ? Math.min(mood.sunX, this.open - 0.06) : progress * this.open;
+    const sunY = progress === null ? mood.sunY : Math.max(mood.sunY, 0.27);
+    const target = { ...mood, sunX, sunY };
+    for (const key of SCALARS) this.scalars[key] = to(this.scalars[key], target[key]);
     this.progress = to(this.progress, progress ?? 0);
     this.sway = to(this.sway, this.swayTarget);
 
@@ -231,7 +241,13 @@ export class MeadowRenderer {
     const loud = playing && progress !== null ? 0.45 + 1.1 * at(Math.floor(progress * ridge.length)) : 1;
     this.wind = to(this.wind, mood.wind * loud);
 
-    this.wave = Array.from(ridge, (_, i) => to(this.wave[i], (at(i - 1) + 2 * at(i) + at(i + 1)) / 4));
+    const reach = this.smoothing;
+    const hill = (i: number) => {
+      let sum = 0, weight = 0;
+      for (let j = -reach; j <= reach; j++) { const w = reach + 1 - Math.abs(j); sum += w * at(i + j); weight += w; }
+      return Math.min(1, Math.max(0, (sum / weight - 0.3) * 1.9)); // averaging flattens the hills, so stretch them back
+    };
+    this.wave = Array.from(ridge, (_, i) => to(this.wave[i], hill(i)));
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, this.waveTexture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, this.wave.length, 1, 0, gl.RED, gl.UNSIGNED_BYTE, Uint8Array.from(this.wave, v => v * 255));
@@ -244,6 +260,7 @@ export class MeadowRenderer {
     gl.disable(gl.DEPTH_TEST);
     this.use(programs.sky);
     gl.uniform1f(this.uniform(programs.sky, 'uProgress'), this.progress);
+    gl.uniform1f(this.uniform(programs.sky, 'uOpen'), this.open);
     gl.bindVertexArray(this.empty);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -292,10 +309,12 @@ export class MeadowRenderer {
     const { aspect } = this;
     const wide = aspect > 1;
     this.horizon = wide ? 0.02 : -0.3;
+    this.open = wide ? 0.53 : 0.5;
+    this.smoothing = wide ? 3 : 7;
     const half = (z: number) => (z * aspect) / FOCAL;
     const treeZ = wide ? 10.5 : 13;
-    const treeX = half(treeZ) * (wide ? 0.52 : 0.42);
-    this.tree = [treeX, groundHeight(treeX, -treeZ), -treeZ, wide ? 1 : 0.7];
+    const treeX = half(treeZ) * (wide ? 0.56 : 0.78);
+    this.tree = [treeX, groundHeight(treeX, -treeZ), -treeZ, wide ? 1 : 0.64];
 
     const rnd = random(77);
     const spot = (near: number, far: number): [number, number] => {
@@ -307,7 +326,7 @@ export class MeadowRenderer {
     for (let i = 0; i < count; i++) blades.push(...spot(1.5, FAR), rnd(), 0);
     const sprites: number[] = [];
     // Toetoe stands between the text and the tree, never behind the text.
-    for (const [across, z] of wide ? [[0.02, -9], [0.14, -14], [0.9, -7], [-0.1, -18]] : [[-0.62, -12], [-0.3, -17]]) {
+    for (const [across, z] of wide ? [[0.02, -9], [0.14, -14], [0.9, -7], [-0.1, -18]] : [[-0.05, -15]]) {
       for (let i = 0; i < 13; i++) {
         const x = across * half(-z) + (rnd() - 0.5) * 1.1, pz = z + (rnd() - 0.5) * 0.7, seed = rnd();
         blades.push(x, pz, seed, 1);

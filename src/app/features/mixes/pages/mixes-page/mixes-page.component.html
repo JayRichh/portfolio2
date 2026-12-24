@@ -17,7 +17,6 @@
             allow="autoplay; encrypted-media"
             [src]="url"
             [title]="'SoundCloud player: ' + mix.title"
-            (load)="connect(frame)"
           ></iframe>
         }
       } @else {
@@ -34,18 +33,24 @@
     }
   </div>
 
-  <div class="skies" role="group" aria-label="Choose a mix">
-    @for (mix of entries; track mix.id) {
-      <button
-        type="button"
-        class="sky"
-        [style.background]="mix.swatch"
-        [attr.aria-pressed]="mix === selected()"
-        [attr.aria-label]="mix.name + ', ' + mix.style"
-        [title]="mix.name"
-        (click)="select(mix)"
-      ></button>
-    }
+  <div class="pick">
+    <p class="hint" aria-hidden="true">{{ hinted()?.name ?? 'Choose a mix' }}</p>
+    <div class="skies" role="group" aria-label="Choose a mix">
+      @for (mix of entries; track mix.id) {
+        <button
+          type="button"
+          class="sky"
+          [style.background]="mix.swatch"
+          [attr.aria-pressed]="mix === selected()"
+          [attr.aria-label]="mix.name + ', ' + mix.style"
+          (mouseenter)="hinted.set(mix)"
+          (mouseleave)="hinted.set(null)"
+          (focus)="hinted.set(mix)"
+          (blur)="hinted.set(null)"
+          (click)="select(mix)"
+        ></button>
+      }
+    </div>
   </div>
 </section>
 
