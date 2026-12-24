@@ -22,6 +22,9 @@ export const entries = mixes.map(mix => {
 
 export type MixEntry = (typeof entries)[number];
 
+/** Shared by every page for the visit. SoundCloud's own default is full volume, so start lower. */
+const volume = signal(55);
+
 @Component({
   selector: 'app-mix-stage',
   imports: [MeadowComponent, RouterLink],
@@ -43,8 +46,7 @@ export class MixStageComponent {
   readonly loaded = signal<Mix | null>(null);
   readonly playing = signal(false);
   readonly positionMs = signal(0);
-  /** Starts at a comfortable level: SoundCloud's own default is full volume. */
-  readonly volume = signal(55);
+  readonly volume = volume;
   /** The player is listening, so the volume slider will work. */
   readonly connected = signal(false);
 
@@ -120,9 +122,9 @@ export class MixStageComponent {
     void this.play(track.at);
   }
 
-  setVolume(volume: number): void {
-    this.volume.set(volume);
-    this.widget?.setVolume(volume);
+  setVolume(level: number): void {
+    this.volume.set(level);
+    this.widget?.setVolume(level);
   }
 
   private connect(frame: HTMLIFrameElement): void {
