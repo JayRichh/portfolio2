@@ -1,5 +1,7 @@
 <div class="theme-selector-wrapper">
   <button
+    #trigger
+    type="button"
     (click)="toggleDropdown()"
     class="theme-trigger"
     [class.open]="isOpen()"
@@ -38,7 +40,8 @@
                 (click)="selectThemeAndMode(themeOption.value, 'light', $event)"
                 class="mode-btn"
                 [class.active]="isActive(themeOption.value, 'light')"
-                [attr.aria-label]="'Light mode'"
+                [attr.aria-label]="themeOption.label + ', light'"
+                [attr.aria-pressed]="isActive(themeOption.value, 'light')"
                 type="button"
                 >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -50,7 +53,8 @@
                 (click)="selectThemeAndMode(themeOption.value, 'dark', $event)"
                 class="mode-btn"
                 [class.active]="isActive(themeOption.value, 'dark')"
-                [attr.aria-label]="'Dark mode'"
+                [attr.aria-label]="themeOption.label + ', dark'"
+                [attr.aria-pressed]="isActive(themeOption.value, 'dark')"
                 type="button"
                 >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">

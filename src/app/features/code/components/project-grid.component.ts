@@ -1,95 +1,51 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-
-import { trigger, transition, style, animate } from '@angular/animations';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Project } from '@data/projectData';
 import { ProjectCardComponent } from './project-card.component';
-import { ProjectCardSkeletonComponent } from './project-card-skeleton.component';
-import { CODE_CONSTANTS } from '../constants/code.constants';
 
 @Component({
-    selector: 'app-project-grid',
-    imports: [ProjectCardComponent, ProjectCardSkeletonComponent],
-    template: `
-    @if (!mounted || isLoading) {
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 pt-2">
-        @for (skeleton of skeletonArray; track skeleton) {
-          <app-project-card-skeleton
-            />
-        }
-      </div>
-    }
-    
-    @if (mounted && !isLoading) {
-      <div
-        class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 pt-2"
-        [class.no-animation]="!shouldAnimate"
-        >
-        @if (filteredProjects.length === 0) {
-          <div
-            class="col-span-full flex flex-col items-center justify-center py-16"
-            >
-            <h3 class="text-xl font-semibold text-primary-text">
-              No Projects Found
-            </h3>
-            <p class="mt-2 text-muted-foreground">
-              Try adjusting your filters to find more projects.
-            </p>
-          </div>
-        }
-        @for (project of filteredProjects; track project.slug) {
-          <app-project-card
-            [class.project-card-wrapper]="shouldAnimate"
-            [class.project-card-wrapper-no-anim]="!shouldAnimate"
-            [@fadeInUp]="shouldAnimate ? '' : null"
-            [project]="project"
-            [priority]="$index < 3"
-            (selectProject)="onSelectProject($event)"
-            />
-        }
-      </div>
-    }
-    `,
-    styles: [`
-    :host {
-      display: block;
+  selector: 'app-project-grid',
+  imports: [ProjectCardComponent],
+  template: `
+    <div class="grid">
+      @for (project of projects(); track project.slug) {
+        <app-project-card
+          [project]="project"
+          [selected]="selected()"
+          [priority]="$index < 4"
+          [lead]="$first && !selected().length"
+        />
+      } @empty {
+        <div class="none">
+          <h2>No project uses {{ selected().join(' and ') }}</h2>
+          <button type="button" (click)="cleared.emit()">Show all projects</button>
+        </div>
+      }
+    </div>
+  `,
+  styles: [`
+    :host { display: block; }
+
+    .grid { display: grid; gap: 0.75rem; }
+
+    .none { grid-column: 1 / -1; padding: 4rem 0; }
+    .none h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+    .none button {
+      min-height: 2.75rem;
+      padding: 0 1.25rem;
+      border-radius: var(--radius);
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      font-weight: 600;
     }
 
-    app-project-card.project-card-wrapper {
-      will-change: transform, opacity;
-    }
-
-    app-project-card.project-card-wrapper-no-anim {
-      opacity: 1;
-    }
-
-    .no-animation {
-      animation: none !important;
-    }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1536px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   `],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('fadeInUp', [
-            transition(':enter', [
-                style({ opacity: 0 }),
-                animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1 }))
-            ]),
-            transition(':leave', [
-                animate('200ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 0 }))
-            ])
-        ])
-    ]
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProjectGridComponent {
-  @Input() isLoading = false;
-  @Input() filteredProjects: Project[] = [];
-  @Input() shouldAnimate = true;
-  @Input() mounted = true;
-  @Output() selectProject = new EventEmitter<Project>();
-
-  readonly skeletonArray = Array(CODE_CONSTANTS.GRID_BREAKPOINTS.DESKTOP * 2);
-
-  onSelectProject(project: Project): void {
-    this.selectProject.emit(project);
-  }
-
+  readonly projects = input.required<readonly Project[]>();
+  readonly selected = input.required<readonly string[]>();
+  readonly cleared = output<void>();
 }

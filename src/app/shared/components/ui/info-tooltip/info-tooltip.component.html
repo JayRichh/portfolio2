@@ -1,10 +1,10 @@
-<div class="info-tooltip-trigger"
+<button type="button" class="info-tooltip-trigger"
      [attr.aria-label]="content()"
      (mouseenter)="showTooltip()"
      (mouseleave)="hideTooltip()"
      (focus)="showTooltip()"
      (blur)="hideTooltip()"
-     tabindex="0">
+     (keydown.escape)="hideTooltip()">
   <svg class="info-icon" [class]="'icon-' + size()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="10"/>
     <path d="M12 16v-4"/>
@@ -12,8 +12,8 @@
   </svg>
 
   @if (isVisible()) {
-    <div class="info-tooltip-content" role="tooltip">
+    <span class="info-tooltip-content" role="tooltip">
       {{ content() }}
-    </div>
+    </span>
   }
-</div>
+</button>

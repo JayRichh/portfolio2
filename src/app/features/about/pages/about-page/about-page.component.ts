@@ -3,6 +3,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TopSectionComponent } from '../../components/top-section/top-section.component';
 import { TimelineComponent } from '../../components/timeline/timeline.component';
 import { HobbiesComponent } from '../../components/hobbies/hobbies.component';
+import { MixPreviewComponent } from '../../components/mix-preview/mix-preview.component';
 import { SocialLinksComponent } from '../../components/social-links/social-links.component';
 import { ScrollIndicatorComponent } from '../../components/scroll-indicator/scroll-indicator.component';
 import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/explore-nav/explore-nav.component';
@@ -13,6 +14,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
     TopSectionComponent,
     TimelineComponent,
     HobbiesComponent,
+    MixPreviewComponent,
     SocialLinksComponent,
     ScrollIndicatorComponent,
     ExploreNavComponent
@@ -22,6 +24,7 @@ import { ExploreNavComponent, ExploreNavLink } from '@shared/components/feature/
       <app-top-section />
       <app-timeline />
       <app-hobbies />
+      <app-mix-preview />
       <app-social-links />
       <app-explore-nav [links]="navLinks" />
       <app-scroll-indicator />

@@ -1,171 +1,185 @@
-import { Component, Input, Output, EventEmitter, signal, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Project } from '@data/projectData';
-import { TechBadgeComponent } from './tech-badge.component';
-import { CODE_CONSTANTS } from '../constants/code.constants';
-import { ProjectService } from '../../../core/services/project.service';
-import { CARD_SIZES, cardSrcset, toWebp } from '@shared/utils/webp';
+import { universalRelaxation } from '@data/techUtils';
+import { CARD_SIZES, cardSrcset, LEAD_CARD_SIZES, toWebp } from '@shared/utils/webp';
+
+const TECH_SHOWN = 4;
 
 @Component({
-    selector: 'app-project-card',
-    imports: [RouterModule, TechBadgeComponent],
-    template: `
-    <div
-      class="group relative overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-all duration-300 hover:scale-[1.02] hover:border-primary/50 hover:shadow-lg cursor-pointer flex flex-col w-full"
-      (click)="onProjectSelect()"
-      >
-      <div class="relative aspect-video w-full overflow-hidden bg-muted">
-        <img
-          [attr.loading]="priority ? 'eager' : 'lazy'"
-          [attr.fetchpriority]="priority ? 'high' : null"
-          [attr.srcset]="cardSrcset(project.imgUrl)"
-          [attr.sizes]="cardSizes"
-          [src]="toWebp(project.imgUrl)"
-          [alt]="project.title"
-          class="h-full w-full object-cover"
-          (load)="onImageLoad()"
-          (error)="onImageError()"
-          width="640"
-          height="360"
-          decoding="async"
+  selector: 'app-project-card',
+  imports: [RouterModule, DatePipe],
+  template: `
+    <article class="card">
+      <div class="art">
+        @if (failed()) {
+          <span class="no-art">Image unavailable</span>
+        } @else {
+          <img
+            [attr.loading]="priority() ? 'eager' : 'lazy'"
+            [attr.fetchpriority]="lead() ? 'high' : null"
+            [attr.sizes]="lead() ? leadSizes : cardSizes"
+            [attr.srcset]="srcset()"
+            [src]="src()"
+            [class.contain]="project().imgFit === 'contain'"
+            alt=""
+            width="640"
+            height="360"
+            decoding="async"
+            (error)="failed.set(true)"
           />
-          @if (imageError()) {
-            <div
-              class="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground"
-              >
-              <span>Image unavailable</span>
-            </div>
+        }
+      </div>
+
+      <div class="body">
+        <h2><a class="title" [routerLink]="['/code', project().slug]">{{ project().title }}</a></h2>
+        <p class="text">{{ project().description }}</p>
+        <ul class="tech" aria-label="Built with">
+          @for (tech of techs(); track tech.name) {
+            <li [class.match]="tech.match">{{ tech.name }}</li>
           }
-    
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
-            <div class="flex flex-wrap gap-2">
-              @if (project.liveUrl) {
-                <button
-                  type="button"
-                  aria-label="Live Demo"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-95"
-                  (click)="openLink($event, project.liveUrl)"
-                  >
-                  <span class="hidden xs:inline">Live Demo</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" x2="21" y1="14" y2="3"/>
-                  </svg>
-                </button>
-              }
-    
-              @if (project.repoUrl) {
-                <button
-                  type="button"
-                  aria-label="Repository"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground transition-all hover:bg-secondary/80 active:scale-95"
-                  (click)="openLink($event, project.repoUrl)"
-                  >
-                  <span class="hidden xs:inline">Repository</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-                    <path d="M9 18c-4.51 2-5-2-7-2"/>
-                  </svg>
-                </button>
-              }
-    
-              <button
-                  type="button"
-                  aria-label="Details"
-                  class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground transition-all hover:bg-accent/80 active:scale-95"
-                (click)="onProjectSelect()"
-                >
-                <span class="hidden xs:inline">Details</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M12 16v-4"/>
-                  <path d="M12 8h.01"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-    
-        <div class="p-4 xs:p-6 flex flex-col flex-1">
-          <h2 class="mb-2 line-clamp-1 text-xl font-semibold text-foreground">
-            <a [routerLink]="['/code', project.slug]" (click)="$event.stopPropagation()" class="hover:text-primary-text transition-colors">{{ project.title }}</a>
-          </h2>
-          <p class="mb-4 line-clamp-2 text-base text-muted-foreground flex-1">
-            {{ project.description }}
-          </p>
-    
-          <div class="flex flex-wrap gap-2">
-            @for (tech of displayTechnologies; track tech) {
-              <app-tech-badge
-                [tech]="tech"
-                [isClickable]="false"
-                />
-            }
-            @if (remainingTechCount > 0) {
-              <span
-                class="inline-flex items-center px-3 py-1.5 text-sm text-muted-foreground"
-                >
-                +{{ remainingTechCount }} more
-              </span>
-            }
-          </div>
+          @if (more() > 0) { <li>+{{ more() }}</li> }
+        </ul>
+        <div class="foot">
+          <time [attr.datetime]="project().updatedAt">{{ project().updatedAt | date: 'MMM y' }}</time>
+          @if (project().liveUrl) {
+            <a [href]="project().liveUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Live site: ' + project().title">Live site</a>
+          }
+          @if (project().repoUrl) {
+            <a [href]="project().repoUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Code: ' + project().title">Code</a>
+          }
         </div>
       </div>
-    `,
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styles: [`
-    :host {
-      display: flex;
+    </article>
+  `,
+  styles: [`
+    :host { display: block; min-width: 0; }
+
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
       height: 100%;
+      overflow: hidden;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      background: hsl(var(--card));
+      transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
     }
-  `]
+    .card:hover { border-color: hsl(var(--primary) / 0.6); box-shadow: 0 6px 18px rgb(0 0 0 / 0.08); }
+    .card:has(.title:focus-visible) { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+
+    .art { position: relative; overflow: hidden; background: hsl(var(--muted)); }
+    .art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .art .contain { object-fit: contain; object-position: center; padding: 8%; background: #fff; }
+    .no-art {
+      display: grid;
+      height: 100%;
+      place-items: center;
+      padding: 0.5rem;
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .body { display: flex; flex-direction: column; min-width: 0; padding: 0.85rem 1rem 0.35rem; }
+
+    h2 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+    /* The title link covers the card, so the whole card is one target with one name. */
+    .title::after { content: ''; position: absolute; inset: 0; }
+    .title:focus-visible { box-shadow: none; }
+    .card:hover .title { color: hsl(var(--primary-text)); }
+
+    .text {
+      display: -webkit-box;
+      margin: 0.3rem 0 0;
+      overflow: hidden;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.5;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+
+    .tech {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.9rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .tech .match { color: hsl(var(--primary-text)); font-weight: 700; }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      gap: 0 1.25rem;
+      min-height: 2.75rem;
+      margin-top: auto;
+      font-size: 0.9375rem;
+    }
+    .foot time { margin-right: auto; color: hsl(var(--muted-foreground)); }
+    .foot a {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.25em;
+    }
+    .foot a:hover { color: hsl(var(--primary-text)); text-decoration-thickness: 2px; }
+
+    @media (min-width: 640px) {
+      .card { grid-template-columns: none; grid-template-rows: auto 1fr; }
+      .art { aspect-ratio: 16 / 9; }
+      .body { padding: 1.1rem 1.25rem 0.5rem; }
+      h2 { font-size: 1.25rem; }
+      .tech { display: flex; }
+      .foot { padding-top: 0.4rem; }
+    }
+
+    /* The first project takes two columns. */
+    :host(.lead) .card { grid-template-columns: none; }
+    :host(.lead) .art { aspect-ratio: 16 / 9; }
+    :host(.lead) .tech { display: flex; }
+    @media (min-width: 640px) {
+      :host(.lead) { grid-column: span 2; }
+      :host(.lead) .card { grid-template: 1fr / minmax(0, 1.45fr) minmax(0, 1fr); }
+      :host(.lead) .art { aspect-ratio: auto; min-height: 19rem; }
+      :host(.lead) .art img { position: absolute; inset: 0; object-position: center; }
+      :host(.lead) .body { padding: 1.75rem 1.75rem 0.9rem; }
+      :host(.lead) h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+      :host(.lead) .text { margin-top: 0.75rem; font-size: 1.0625rem; -webkit-line-clamp: 5; line-clamp: 5; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  `],
+  host: { '[class.lead]': 'lead()' },
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ProjectCardComponent implements OnInit {
-  @Input() project!: Project;
-  @Input() priority = false;
-  @Output() selectProject = new EventEmitter<Project>();
+export class ProjectCardComponent {
+  readonly project = input.required<Project>();
+  readonly selected = input<readonly string[]>([]);
+  readonly priority = input(false);
+  readonly lead = input(false);
 
-  private readonly projectService = inject(ProjectService);
-  readonly toWebp = toWebp;
-  readonly cardSrcset = cardSrcset;
+  readonly failed = signal(false);
   readonly cardSizes = CARD_SIZES;
+  readonly leadSizes = LEAD_CARD_SIZES;
+  readonly src = computed(() => toWebp(this.project().imgUrl));
+  readonly srcset = computed(() => cardSrcset(this.project().imgUrl));
 
-  readonly imageLoaded = signal(false);
-  readonly imageError = signal(false);
-
-  ngOnInit(): void {
-    if (this.projectService.isImageLoaded(this.project.imgUrl)) {
-      this.imageLoaded.set(true);
-    }
-  }
-
-  onImageLoad(): void {
-    this.imageLoaded.set(true);
-    this.projectService.markImageLoaded(this.project.imgUrl);
-  }
-
-  onImageError(): void {
-    this.imageError.set(true);
-  }
-
-  get displayTechnologies(): string[] {
-    return this.project.details.technologies.slice(0, CODE_CONSTANTS.DISPLAY.TECH_LIMIT);
-  }
-
-  get remainingTechCount(): number {
-    const total = this.project.details.technologies.length;
-    const displayed = CODE_CONSTANTS.DISPLAY.TECH_LIMIT;
-    return Math.max(0, total - displayed);
-  }
-
-  onProjectSelect(): void {
-    this.selectProject.emit(this.project);
-  }
-
-  openLink(event: Event, url: string): void {
-    event.stopPropagation();
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
+  /** Filtered technologies come first, so a match is always visible on the card. */
+  readonly techs = computed(() => this.project().details.technologies
+    .map(name => ({ name, match: this.selected().includes(universalRelaxation(name)) }))
+    .sort((a, b) => Number(b.match) - Number(a.match))
+    .slice(0, TECH_SHOWN));
+  readonly more = computed(() => this.project().details.technologies.length - this.techs().length);
 }

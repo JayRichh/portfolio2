@@ -2,6 +2,8 @@ export interface SoundCloudWidget {
   bind(event: string, listener: (e?: { currentPosition: number }) => void): void;
   play(): void;
   seekTo(milliseconds: number): void;
+  /** 0 to 100. */
+  setVolume(volume: number): void;
 }
 
 export interface SoundCloudApi {
