@@ -14,7 +14,6 @@ import { TechBadgeComponent } from '@features/code/components/tech-badge.compone
           @for (tech of project.details.technologies; track tech) {
             <app-tech-badge
               [tech]="tech"
-              [isClickable]="false"
               />
           }
         </div>

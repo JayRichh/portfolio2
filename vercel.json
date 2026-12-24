@@ -53,6 +53,9 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/showcase/:path*", "destination": "/code", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|_vercel/).*)",

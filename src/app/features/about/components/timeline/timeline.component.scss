@@ -95,7 +95,7 @@
 }
 
 .timeline-icon {
-  color: hsl(var(--primary));
+  color: hsl(var(--primary-text));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +169,7 @@
 .timeline-year {
   font-size: 0.875rem;
   font-weight: 700;
-  color: hsl(var(--primary));
+  color: hsl(var(--primary-text));
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 0.5rem;

@@ -1,89 +1,31 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-
-import { trigger, transition, style, animate } from '@angular/animations';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-    selector: 'app-hero-section',
-    imports: [],
-    template: `
-    <section class="relative flex min-h-screen items-center justify-center overflow-hidden bg-background">
-      <div class="relative z-10 flex flex-col items-center px-4 text-center">
-        <h1
-          class="mb-6 text-5xl font-bold text-foreground sm:text-7xl md:text-8xl lg:text-9xl pb-2"
-        >
-          Work experience
-        </h1>
-        <p
-          class="mb-12 max-w-2xl text-lg text-muted-foreground sm:text-xl"
-        >
-          Explore a few professional work and side projects
-        </p>
-        <button
-          @fadeInUp
-          type="button"
-          (click)="scrollToProjects()"
-          class="group flex flex-col items-center gap-3 rounded-lg px-6 py-3 transition-all hover:bg-accent"
-        >
-          <span class="text-sm font-medium text-foreground">Scroll to explore</span>
-          <svg
-            class="h-6 w-6 animate-bounce text-primary-text"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 14l-7 7m0 0l-7-7m7 7V3"
-            />
-          </svg>
-        </button>
-      </div>
-    </section>
+  selector: 'app-hero-section',
+  template: `
+    <header>
+      <h1>Work experience</h1>
+      <p>Client sites, products and side projects.</p>
+    </header>
   `,
-    styles: [`
-    :host {
-      display: block;
+  styles: [`
+    header {
+      max-width: 90rem;
+      margin: 0 auto;
+      padding: 7.5rem 1rem 1rem;
     }
-
-    @keyframes bounce {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-10px);
-      }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
-
-    .animate-bounce {
-      animation: bounce 2s infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .animate-bounce {
-        animation: none;
-      }
-    }
+    p { max-width: 60ch; margin: 0.75rem 0 0; color: hsl(var(--muted-foreground)); font-size: 1.0625rem; line-height: 1.55; }
+    @media (min-width: 640px) { header { padding-inline: 2rem; } }
+    @media (min-width: 1024px) { header { padding-inline: 4rem; } }
   `],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('fadeInUp', [
-            transition(':enter', [
-                style({ opacity: 0, transform: 'translateY(20px)' }),
-                animate('600ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1, transform: 'translateY(0)' }))
-            ])
-        ])
-    ]
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class HeroSectionComponent {
-  scrollToProjects(): void {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({
-        top: window.innerHeight,
-        behavior: 'smooth'
-      });
-    }
-  }
-}
+export class HeroSectionComponent {}

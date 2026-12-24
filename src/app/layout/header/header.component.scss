@@ -56,10 +56,6 @@
   filter: brightness(0) saturate(100%);
   transition: filter 0.2s ease;
 
-  @media (prefers-color-scheme: dark) {
-    filter: invert(1) brightness(1.1);
-  }
-
   html.dark & {
     filter: invert(1) brightness(1.1);
   }
@@ -81,10 +77,6 @@
   object-fit: contain;
   filter: brightness(0) saturate(100%);
   transition: filter 0.2s ease;
-
-  @media (prefers-color-scheme: dark) {
-    filter: invert(1) brightness(1.1);
-  }
 
   html.dark & {
     filter: invert(1) brightness(1.1);

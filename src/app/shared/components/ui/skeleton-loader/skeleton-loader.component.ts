@@ -25,7 +25,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
     .skeleton-shimmer {
       position: absolute;
       top: 0;
-      left: -100%;
+      left: 0;
       width: 100%;
       height: 100%;
       background: linear-gradient(
@@ -39,10 +39,10 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
     @keyframes shimmer {
       0% {
-        left: -100%;
+        transform: translateX(-100%);
       }
       100% {
-        left: 100%;
+        transform: translateX(100%);
       }
     }
   `]

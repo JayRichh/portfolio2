@@ -13,6 +13,7 @@ export interface MeadowScene {
 }
 
 type Rgb = [number, number, number];
+type Programs = Record<'sky' | 'ground' | 'grass' | 'trunk' | 'sprite' | 'wisp', WebGLProgram>;
 interface Batch { readonly vao: WebGLVertexArrayObject; readonly buffer: WebGLBuffer; count: number; }
 
 const FOCAL = 2.14; // 50 degree vertical field of view
@@ -94,9 +95,21 @@ function growTree(): { trunk: number[]; sprites: number[] } {
   return { trunk, sprites };
 }
 
+/** Starts compiling without waiting for the result. */
+function link(gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram {
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  return program;
+}
+
 export class MeadowRenderer {
-  private readonly gl: WebGL2RenderingContext;
-  private readonly programs: Record<'sky' | 'ground' | 'grass' | 'trunk' | 'sprite' | 'wisp', WebGLProgram>;
   private readonly uniforms = new Map<WebGLProgram, Map<string, WebGLUniformLocation>>();
   private readonly empty: WebGLVertexArrayObject;
   private readonly ground: Batch;
@@ -126,18 +139,34 @@ export class MeadowRenderer {
   private last = 0;
 
   /** With `still` set, the meadow is one frame that redraws only when the mix or the size changes. */
-  constructor(private readonly canvas: HTMLCanvasElement, private scene: MeadowScene, private readonly still: boolean) {
+  static async create(canvas: HTMLCanvasElement, scene: MeadowScene, still: boolean): Promise<MeadowRenderer> {
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) throw new Error('WebGL2 is not available');
-    this.gl = gl;
-    this.programs = {
-      sky: this.program(SKY_VERTEX, SKY_FRAGMENT),
-      ground: this.program(GROUND_VERTEX, GROUND_FRAGMENT),
-      grass: this.program(GRASS_VERTEX, FLAT_FRAGMENT),
-      trunk: this.program(TRUNK_VERTEX, FLAT_FRAGMENT),
-      sprite: this.program(SPRITE_VERTEX, SPRITE_FRAGMENT),
-      wisp: this.program(WISP_VERTEX, WISP_FRAGMENT)
+    // Browsers only track completion for programs linked after this is switched on.
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const programs: Programs = {
+      sky: link(gl, SKY_VERTEX, SKY_FRAGMENT),
+      ground: link(gl, GROUND_VERTEX, GROUND_FRAGMENT),
+      grass: link(gl, GRASS_VERTEX, FLAT_FRAGMENT),
+      trunk: link(gl, TRUNK_VERTEX, FLAT_FRAGMENT),
+      sprite: link(gl, SPRITE_VERTEX, SPRITE_FRAGMENT),
+      wisp: link(gl, WISP_VERTEX, WISP_FRAGMENT)
     };
+    // Asking for a result early makes the page wait for the compiler, so ask only once all are done.
+    while (parallel && !gl.isContextLost() && !Object.values(programs).every(p => gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR))) {
+      await new Promise(resolve => setTimeout(resolve, 16));
+    }
+    return new MeadowRenderer(canvas, gl, programs, scene, still);
+  }
+
+  private constructor(
+    private readonly canvas: HTMLCanvasElement,
+    private readonly gl: WebGL2RenderingContext,
+    private readonly programs: Programs,
+    private scene: MeadowScene,
+    private readonly still: boolean
+  ) {
+    for (const program of Object.values(programs)) this.inspect(program);
     this.empty = gl.createVertexArray();
 
     const { trunk, sprites } = growTree();
@@ -368,17 +397,8 @@ export class MeadowRenderer {
     return out;
   }
 
-  private program(vertex: string, fragment: string): WebGLProgram {
+  private inspect(program: WebGLProgram): void {
     const { gl } = this;
-    const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-      const shader = gl.createShader(type)!;
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-      gl.deleteShader(shader);
-    }
-    gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       const logs = gl.getAttachedShaders(program)?.map(s => gl.getShaderInfoLog(s)).join('\n');
       throw new Error(`Meadow shader failed: ${gl.getProgramInfoLog(program)}\n${logs}`);
@@ -389,7 +409,6 @@ export class MeadowRenderer {
       locations.set(name, gl.getUniformLocation(program, name)!);
     }
     this.uniforms.set(program, locations);
-    return program;
   }
 
   private uniform(program: WebGLProgram, name: string): WebGLUniformLocation | null {

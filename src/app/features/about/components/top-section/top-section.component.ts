@@ -7,7 +7,6 @@ import { ContributionCalendarComponent } from './charts/contribution-calendar.co
 import { LanguageDonutComponent } from './charts/language-donut.component';
 import { LanguageDonutSkeletonComponent } from './charts/skeletons/language-donut-skeleton.component';
 import { ContributionCalendarSkeletonComponent } from './charts/skeletons/contribution-calendar-skeleton.component';
-import { LoadingProgressComponent } from './loading-progress/loading-progress.component';
 
 @Component({
     selector: 'app-top-section',
@@ -15,8 +14,7 @@ import { LoadingProgressComponent } from './loading-progress/loading-progress.co
     ContributionCalendarComponent,
     LanguageDonutComponent,
     LanguageDonutSkeletonComponent,
-    ContributionCalendarSkeletonComponent,
-    LoadingProgressComponent
+    ContributionCalendarSkeletonComponent
 ],
     templateUrl: './top-section.component.html',
     styleUrl: './top-section.component.scss',
@@ -41,7 +39,6 @@ export class TopSectionComponent implements OnInit {
   readonly isLoadingLanguages = this.githubService.isLoadingLanguages;
   readonly yearError = this.githubService.yearError;
   readonly languageError = this.githubService.languageError;
-  readonly anyLoading = this.githubService.isLoading;
   readonly earliestAvailableYear = this.githubService.earliestAvailableYear;
 
   private readonly MIN_YEAR = 2008;

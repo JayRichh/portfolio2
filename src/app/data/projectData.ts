@@ -38,6 +38,8 @@ export interface Project {
   description: string;
   imgUrl: string;
   heroImgUrl?: string;
+  /** Logos are shown whole; screenshots fill the card. */
+  imgFit?: 'contain';
   repoUrl: string;
   liveUrl: string;
   details: ProjectDetail;
@@ -375,6 +377,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Cirro IoT Platform",
     description: "Full-stack IoT geotechnical monitoring platform with real-time sensor data processing, analytics dashboards, and automated alerting system.",
     imgUrl: "/images/cirro-logo.svg",
+    imgFit: 'contain',
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2026-01-15",
@@ -466,6 +469,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "Team-based riddle platform for daily brain challenges and friendly competition.",
     imgUrl: "/images/riddlittext.png",
+    imgFit: 'contain',
     repoUrl: "https://github.com/jayrichh/riddlit",
     liveUrl: "https://riddl.it",
     updatedAt: "2025-07-18",
@@ -770,6 +774,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     title: "Omega 365 Platform",
     description: "Enterprise software development across planning, quality control, and platform migration using .NET, Vue 3, and T-SQL. Features AI-powered planning assistant and large-scale modernization work.",
     imgUrl: "/images/Omega365_Logo_Circle_RGB.png",
+    imgFit: 'contain',
     repoUrl: "",
     liveUrl: "",
     updatedAt: "2025-09-01",
@@ -2451,6 +2456,7 @@ const rawProjects: Omit<Project, 'slug'>[] = [
     description:
       "A Pomodoro Timer Chrome Extension built with React, TypeScript, and Vite to help manage time effectively. Featuring customizable timers, task management, and theme options.",
     imgUrl: "/images/pomodev-logo.png",
+    imgFit: 'contain',
     repoUrl: "https://github.com/JayRichh/pomodev",
     liveUrl: "",
     updatedAt: "2024-09-01",

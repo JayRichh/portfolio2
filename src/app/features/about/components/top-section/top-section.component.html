@@ -9,9 +9,7 @@
           intuitive user interfaces.
         </p>
 
-        @if (anyLoading()) {
-          <app-loading-progress [label]="loadingLabel()" />
-        }
+        <p class="sr-only" role="status">{{ loadingLabel() }}</p>
       </div>
 
       <div class="chart-card pie-chart">

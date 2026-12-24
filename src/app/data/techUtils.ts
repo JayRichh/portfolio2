@@ -1,3 +1,5 @@
+import { techCategories } from './techCategories';
+
 export const universalRelaxation = (tech: string): string => {
   const techMap: Record<string, string[]> = {
     "Angular": ["Angular", "Angular 18", "Angular 18+", "Angular 22"],
@@ -96,6 +98,34 @@ export const filterProjectsByTech = <
         .includes(universalRelaxation(tech)),
     ),
   );
+};
+
+export interface TechFacet {
+  readonly name: string;
+  /** Projects left if this is added to the current filters. */
+  readonly count: number;
+}
+
+/** The filters worth offering: known technologies that some project uses, most used first. */
+export const techFacets = <T extends { details: { technologies: string[] } }>(
+  projects: T[],
+  selectedTech: string[],
+): TechFacet[] => {
+  const tally = (list: T[]) => {
+    const counts = new Map<string, number>();
+    for (const project of list) {
+      for (const tech of new Set(project.details.technologies.map(universalRelaxation))) {
+        counts.set(tech, (counts.get(tech) ?? 0) + 1);
+      }
+    }
+    return counts;
+  };
+  const all = tally(projects);
+  const left = tally(filterProjectsByTech(projects, selectedTech));
+  return [...new Set(Object.values(techCategories).flat().map(universalRelaxation))]
+    .filter((name) => all.has(name))
+    .sort((a, b) => all.get(b)! - all.get(a)!)
+    .map((name) => ({ name, count: left.get(name) ?? 0 }));
 };
 
 // Framework priority system for determining primary framework

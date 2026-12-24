@@ -71,7 +71,7 @@
 }
 
 .hero-contact-link {
-  color: hsl(var(--primary));
+  color: hsl(var(--primary-text));
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -110,7 +110,7 @@
 }
 
 .hero-nav-link:hover {
-  color: hsl(var(--primary));
+  color: hsl(var(--primary-text));
   transform: translateX(8px);
 }
 

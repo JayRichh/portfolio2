@@ -1,6 +1,6 @@
 <div class="donut-chart-container">
   <div class="chart-header">
-    <h3>Code Composition</h3>
+    <h2>Code Composition</h2>
     <app-info-tooltip
       [content]="'Byte-share of languages across all current repositories, public and private (not filtered by year). Line and file counts are estimates based on language-specific averages.'"
     />
@@ -27,7 +27,7 @@
     </div>
 
     <div class="stats-section">
-      <div class="stats-scroll-container">
+      <div class="stats-scroll-container" tabindex="0" role="region" aria-label="Languages">
         <div class="stats-grid">
           @for (lang of fullList(); track lang.name) {
             <div
